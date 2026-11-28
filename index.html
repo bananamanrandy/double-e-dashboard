@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14213d">
+<title>Double E Command Center</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16202c;--mut:#5b6775;--line:#dde1e6;--brand:#14213d;--acc:#fca311;--red:#c62828;--grn:#2e7d32;--amb:#b26a00;--blu:#1565c0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blu)}
+header{background:var(--brand);color:#fff;padding:12px 14px calc(8px);position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:18px}header .sub{font-size:12px;opacity:.85}
+header .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header button{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:6px;padding:4px 9px;font-size:12px}
+nav{display:flex;overflow-x:auto;gap:6px;padding:8px 0 4px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:#ffffff1f;color:#fff;border:0;border-radius:18px;padding:7px 13px;font-size:14px;white-space:nowrap}
+nav button.on{background:var(--acc);color:#14213d;font-weight:700}
+nav button.tony.on{background:#ffd166}
+main{max-width:1100px;margin:0 auto;padding:12px}
+h2{margin:6px 0 10px;font-size:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.m b{display:block;font-size:22px}.m span{font-size:12px;color:var(--mut)}
+.m.on{outline:2px solid var(--acc)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ctl input,.ctl select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+.ctl input{flex:1 1 180px}.ctl select{flex:0 1 auto}
+.cnt{font-size:12px;color:var(--mut);margin:0 0 6px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{background:#eef0f3;cursor:pointer;user-select:none;white-space:nowrap;font-size:13px}
+th.s::after{content:" \25B2"}th.s.d::after{content:" \25BC"}
+tr.click{cursor:pointer}tr.det td{background:#fafbfc}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600;background:#e8eaed;color:#333;white-space:nowrap}
+.p-overdue,.p-danger{background:#fde4e4;color:var(--red)}.p-inprogress,.p-warn,.p-indev{background:#fff1d6;color:var(--amb)}
+.p-done,.p-ok,.p-runningdaily{background:#e0f3e2;color:var(--grn)}.p-waitingonjosh{background:#fff1d6;color:var(--amb)}.p-unclear{background:#e8eaed}
+.p-notstarted{background:#e3ecfa;color:var(--blu)}
+.tel{display:inline-block;padding:2px 0;font-weight:600;text-decoration:none}
+.tel::before{content:"\260E\FE0F ";font-size:12px}
+.w{border-left:5px solid var(--line)}.w.tony{border-left-color:var(--red);background:#fff8f8}
+.w small{color:var(--mut);display:block;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.04em}
+.kv{margin:4px 0;font-size:14px}.kv b{color:var(--mut);font-weight:600}
+pre.md{white-space:pre-wrap;word-wrap:break-word;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:0;max-height:70vh;overflow:auto}
+.banner{background:#14213d;color:#fff;border-radius:10px;padding:12px;margin-bottom:10px}
+.banner b{color:#ffd166}
+#lock{max-width:380px;margin:12vh auto;padding:0 16px;text-align:center}
+#lock input{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;margin:10px 0}
+#lock button{width:100%;font:inherit;padding:12px;border:0;border-radius:8px;background:var(--brand);color:#fff;font-weight:700}
+#err{color:var(--red);min-height:22px;font-size:14px}
+.hide{display:none!important}
+@media(max-width:640px){
+ table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
+ table{border:0;background:transparent}
+ tr{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:4px 2px}
+ tr.det{margin-top:-10px;border-top:0;border-radius:0 0 10px 10px}
+ td{border:0;padding:4px 10px}
+ td:empty{display:none}
+ td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:12px;font-weight:600}
+ td.main{font-weight:600;font-size:15px}td.main::before{content:""}
+}
+</style></head><body>
+<div id="lock">
+ <h1>Double E Command Center</h1>
+ <p style="color:#5b6775">Private. Enter the password.</p>
+ <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Password" autofocus>
+ <label style="font-size:14px;display:block;text-align:left;margin:0 0 10px"><input id="rem" type="checkbox" checked style="width:auto;margin:0 6px 0 0">Remember on this device</label>
+ <button type="submit">Unlock</button></form><div id="err"></div>
+</div>
+<div id="app" class="hide">
+<header><div class="row"><div><h1>Double E Command Center</h1><div class="sub" id="upd"></div></div><button id="out">Lock</button></div>
+<nav id="nav"></nav></header>
+<main id="main"></main>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const b2u=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const hex=u=>[...u].map(x=>x.toString(16).padStart(2,"0")).join("");
+const unhex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+const KEYNAME="dee_k1";
+let ENC=null;
+async function deriveHex(pw,p){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b2u(p.salt),iterations:p.iter},base,256);
+  return hex(new Uint8Array(bits));
+}
+async function decrypt(keyHex,p){
+  const k=await crypto.subtle.importKey("raw",unhex(keyHex),"AES-GCM",false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b2u(p.iv)},k,b2u(p.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function load(){ if(!ENC){const r=await fetch("payload.enc.json?"+Date.now(),{cache:"no-store"});ENC=await r.json();} return ENC; }
+async function tryStored(){
+  const k=localStorage.getItem(KEYNAME); if(!k) return false;
+  try{ const p=await load(); start(await decrypt(k,p)); return true;}catch(e){ localStorage.removeItem(KEYNAME); return false;}
+}
+$("#lf").addEventListener("submit",async e=>{
+  e.preventDefault(); $("#err").textContent="Checking..."; 
+  try{
+    const p=await load(); const kh=await deriveHex($("#pw").value,p);
+    const data=await decrypt(kh,p);
+    if($("#rem").checked) localStorage.setItem(KEYNAME,kh);
+    $("#pw").value=""; start(data);
+  }catch(x){ $("#err").textContent="Wrong password."; }
+});
+$("#out").onclick=()=>{localStorage.removeItem(KEYNAME);location.reload();};
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+const digits=s=>s.replace(/\D/g,"");
+function tels(s){ if(!s) return ""; return String(s).split(/\s*\/\s*/).map(x=>{const d=digits(x);return d.length>=10?`<a class="tel" href="tel:+1${d.slice(-10)}">${esc(x.trim())}</a>`:esc(x)}).join("<br>"); }
+function pill(s){const c="p-"+String(s).toLowerCase().replace(/[^a-z]/g,"");return `<span class="pill ${c}">${esc(s)}</span>`}
+function linkText(s){ return md(s).replace(/(\(?\d{3}\)?[ -]\d{3}-\d{4})/g,(m)=>{const d=digits(m);return d.length==10?`<a class="tel" href="tel:+1${d}">${m}</a>`:m}); }
+
+/* generic table: cols [{k,h,r?(row)->html,v?(row)->sortval, main?}], opts {filter:{label,get,options?}, search(row)->text, detail(row)->html, sort:k, desc} */
+function table(host,rows,cols,o={}){
+  let q="",f="all",sk=o.sort||cols[0].k,desc=!!o.desc,open=new Set();
+  const root=document.createElement("div");host.appendChild(root);
+  const opts=o.filter?(o.filter.options||[...new Set(rows.map(o.filter.get))].filter(Boolean).sort()):[];
+  root.innerHTML=`<div class="ctl"><input type="search" placeholder="Search" aria-label="Search">${o.filter?`<select aria-label="Filter"><option value="all">${esc(o.filter.label)}: all</option>${opts.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:""}<select class="sortsel" aria-label="Sort">${cols.map(c=>`<option value="${c.k}">Sort: ${esc(c.h)}</option>`).join("")}</select><select class="dirsel"><option value="a">Ascending</option><option value="d">Descending</option></select></div><div class="cnt"></div><div class="tbl"></div>`;
+  const $q=root.querySelector("input"),$f=root.querySelector("select:not(.sortsel):not(.dirsel)"),$s=root.querySelector(".sortsel"),$d=root.querySelector(".dirsel"),$t=root.querySelector(".tbl"),$c=root.querySelector(".cnt");
+  $s.value=sk;$d.value=desc?"d":"a";
+  function draw(){
+    let rs=rows.filter(r=>(f==="all"||o.filter.get(r)===f)&&(!q||(o.search?o.search(r):JSON.stringify(r)).toLowerCase().includes(q)));
+    const col=cols.find(c=>c.k===sk);const val=r=>{let v=col.v?col.v(r):r[col.k];return v==null?"":v};
+    rs=rs.map((r,i)=>[r,i]).sort((a,b)=>{let x=val(a[0]),y=val(b[0]);
+      if(x===""&&y!=="")return 1;if(y===""&&x!=="")return -1;
+      const c=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});
+      return (desc?-c:c)||a[1]-b[1]}).map(x=>x[0]);
+    $c.textContent=rs.length+" of "+rows.length;
+    $t.innerHTML=`<table><thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.k===sk?"s"+(desc?" d":""):""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rs.map((r,i)=>{const id="r"+rows.indexOf(r);
+      return `<tr class="${o.detail?"click":""}" data-i="${id}">${cols.map(c=>`<td data-l="${esc(c.h)}" class="${c.main?"main":""}">${c.r?c.r(r):esc(r[c.k])}</td>`).join("")}</tr>`+(o.detail&&open.has(id)?`<tr class="det"><td colspan="${cols.length}">${o.detail(r)}</td></tr>`:"")}).join("")}</tbody></table>`;
+    $t.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sk===k)desc=!desc;else{sk=k;desc=false}$s.value=sk;$d.value=desc?"d":"a";draw()});
+    if(o.detail)$t.querySelectorAll("tr.click").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a"))return;const id=tr.dataset.i;open.has(id)?open.delete(id):open.add(id);draw()});
+  }
+  $q.oninput=()=>{q=$q.value.trim().toLowerCase();draw()};
+  if($f)$f.onchange=()=>{f=$f.value;draw()};
+  $s.onchange=()=>{sk=$s.value;draw()};$d.onchange=()=>{desc=$d.value==="d";draw()};
+  draw();
+  return {setFilter(v){f=v;if($f)$f.value=v;draw()}};
+}
+
+/* ---------- tabs ---------- */
+let DATA;
+function start(d){
+  DATA=d;$("#lock").classList.add("hide");$("#app").classList.remove("hide");
+  $("#upd").textContent="Last updated "+d.built+" (data as of "+d.generated+")";
+  const tabs=[["waiting","Waiting on Josh",tabWaiting],["tony","Tony's Task List",tabTony,"tony"],["permits","Collin Sale Permits",tabPermits],["notes","NOTES Prospects",tabNotes],["all","All lists & bots",tabAll],["reports","Reports & audits",tabReports]];
+  const nav=$("#nav");nav.innerHTML="";
+  tabs.forEach(([id,label,fn,cls])=>{const b=document.createElement("button");b.textContent=label;if(cls)b.className=cls;b.dataset.id=id;b.onclick=()=>show(id);nav.appendChild(b)});
+  function show(id){
+    location.hash=id;nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+    const m=$("#main");m.innerHTML="";const t=tabs.find(x=>x[0]===id)||tabs[0];t[2](m);window.scrollTo(0,0);
+  }
+  window.__show=show;
+  show((location.hash||"").slice(1)||"waiting");
+}
+function tabWaiting(m){
+  const w=DATA.waiting,n=w.filter(x=>x.tony).length;
+  m.innerHTML=`<h2>Waiting on Josh</h2><div class="banner"><b>${n}</b> things for Tony are listed first. Tony's list is top priority.</div><div class="ctl"><input type="search" id="wq" placeholder="Search"><select id="wf"><option value="all">All</option><option value="tony">Tony only</option><option value="other">Everything else</option></select></div><div id="wl"></div>`;
+  const draw=()=>{const q=$("#wq").value.toLowerCase(),f=$("#wf").value;
+    $("#wl").innerHTML=w.filter(x=>(f==="all"||(f==="tony")===x.tony)&&(x.what+x.frm).toLowerCase().includes(q)).map(x=>`<div class="card w ${x.tony?"tony":""}"><small>${esc(x.frm)}</small>${linkText(x.what)}</div>`).join("")||'<div class="card">Nothing matches.</div>'};
+  $("#wq").oninput=draw;$("#wf").onchange=draw;draw();
+}
+function tabTony(m){
+  const T=DATA.tony,its=T.items;const cnt=s=>its.filter(i=>i.status===s).length;
+  m.innerHTML=`<h2>Tony's Task List</h2><div class="banner"><b>Top priority.</b> ${md(T.why||"")}<div class="kv" style="color:#fff">${(T.contacts||[]).map(c=>esc(c[0])+": <a style='color:#ffd166' class='tel' href='tel:+1"+digits(c[1]).slice(-10)+"'>"+esc(c[1])+"</a>").join(" &nbsp; ")}</div></div><div class="metrics" id="tm"></div><details class="card" open><summary><b>Biggest risks</b></summary><div style="margin-top:6px">${T.risks.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details><div id="tt"></div><details class="card"><summary><b>What I could not check</b></summary><div style="margin-top:6px">${T.limits.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details>`;
+  const st=["Overdue","In Progress","Not Started","Unclear","Done"];
+  let tb;
+  const mm=$("#tm");mm.innerHTML=st.map(s=>`<button class="m" data-s="${s}"><b>${cnt(s)}</b><span>${s}</span></button>`).join("");
+  mm.querySelectorAll("button").forEach(b=>b.onclick=()=>{const on=b.classList.contains("on");mm.querySelectorAll("button").forEach(x=>x.classList.remove("on"));if(!on)b.classList.add("on");tb.setFilter(on?"all":b.dataset.s)});
+  tb=table($("#tt"),its,[
+    {k:"rank",h:"Priority",r:i=>pill(i.status),v:i=>i.rank},
+    {k:"id",h:"ID",r:i=>`<b>${esc(i.id)}</b>`},
+    {k:"title",h:"Task",main:true,r:i=>esc(i.title)},
+    {k:"due",h:"Due",r:i=>esc((i.due||"").slice(0,80))},
+    {k:"asked",h:"Asked",r:i=>esc(i.asked)},
+    {k:"owner",h:"Owner",r:i=>esc((i.owner||"").slice(0,60))}],
+   {filter:{label:"Status",get:i=>i.status,options:st},sort:"rank",
+    search:i=>[i.id,i.title,i.words,i.detail,i.next,i.owner,i.due].join(" "),
+    detail:i=>`${i.words?`<div class="kv"><b>Tony's words:</b> ${linkText(i.words)}</div>`:""}<div class="kv"><b>Status:</b> ${linkText(i.detail)}</div><div class="kv"><b>Next step:</b> ${linkText(i.next)}</div><div class="kv"><b>Owner:</b> ${esc(i.owner)}</div><div class="kv"><b>Due:</b> ${esc(i.due)}</div>`});
+  const h=document.createElement("div");h.className="cnt";h.textContent="Tap a task to open the details. "+(T.built?"List built "+T.built+".":"");$("#tt").prepend(h);
+}
+function tabPermits(m){
+  const P=DATA.permits;
+  m.innerHTML=`<h2>Collin Sale Permits</h2><div class="metrics"><div class="m"><b>${P.length}</b><span>Permits</span></div><div class="m"><b>${P.filter(x=>x.phone).length}</b><span>With a phone</span></div><div class="m"><b>${P.filter(x=>!x.phone).length}</b><span>No phone</span></div><div class="m"><b>${P.filter(x=>x.estate).length}</b><span>Estate</span></div></div><div id="pt"></div>`;
+  table($("#pt"),P,[{k:"address",h:"Address",main:true},{k:"person",h:"Person"},{k:"phone",h:"Phone",r:r=>tels(r.phone)},{k:"estate",h:"Estate",r:r=>r.estate?pill("Estate"):""}],
+   {filter:{label:"Show",get:r=>(r.phone?"Has phone":"No phone")+(r.estate?" / Estate":""),options:null},search:r=>[r.address,r.person,r.phone].join(" ")});
+}
+function tabNotes(m){
+  const N=DATA.notes;
+  m.innerHTML=`<h2>NOTES Craigslist prospects</h2><div class="metrics"><div class="m"><b>${N.length}</b><span>Prospects</span></div><div class="m"><b>${N.filter(x=>/^Needs/.test(x.status)).length}</b><span>Need your Reply click</span></div><div class="m"><b>${N.filter(x=>/^Emailed/.test(x.status)).length}</b><span>Emailed</span></div><div class="m"><b>${N.filter(x=>/exted/.test(x.status)).length}</b><span>Texted</span></div></div><div id="nt"></div>`;
+  table($("#nt"),N,[{k:"lead",h:"Lead",main:true},{k:"city",h:"City"},{k:"status",h:"Status",r:r=>/^Needs/.test(r.status)?'<span class="pill p-warn">'+esc(r.status)+"</span>":esc(r.status)},{k:"url",h:"Post",r:r=>r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open</a>`:""}],
+   {filter:{label:"Status",get:r=>r.status},search:r=>[r.lead,r.city,r.status].join(" ")});
+}
+function tabAll(m){
+  m.innerHTML=`<h2>All lists, bots and projects</h2><div id="wt"></div><h2 style="margin-top:20px">Cloud copies</h2><div id="lk"></div><h2 style="margin-top:20px">Bots</h2><div id="bt"></div><h2 style="margin-top:20px">All workspace folders</h2><div id="ft"></div>`;
+  table($("#wt"),DATA.workstreams,[{k:"name",h:"Workstream",main:true},{k:"status",h:"Status",r:r=>pill(r.status)},{k:"updated",h:"Last updated"},{k:"headline",h:"Latest numbers"},{k:"what",h:"What it is"},{k:"path",h:"Where it lives"}],
+   {filter:{label:"Status",get:r=>r.status},sort:"updated",desc:true,search:r=>Object.values(r).join(" ")});
+  $("#lk").innerHTML=DATA.links.map(l=>`<div class="card"><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></div>`).join("");
+  table($("#bt"),DATA.bots,[{k:"bot",h:"Bot",main:true},{k:"does",h:"What it does"}],{search:r=>r.bot+r.does});
+  table($("#ft"),DATA.folders,[{k:"folder",h:"Folder",main:true},{k:"updated",h:"Last updated"}],{sort:"updated",desc:true,search:r=>r.folder});
+}
+function tabReports(m){
+  m.innerHTML=`<h2>Recent reports and audits</h2><div id="rt"></div>`;
+  table($("#rt"),DATA.reports,[{k:"updated",h:"Updated",r:r=>esc(r.updated)},{k:"bot",h:"From"},{k:"title",h:"Report",main:true},{k:"file",h:"File"}],
+   {filter:{label:"From",get:r=>r.bot},sort:"updated",desc:true,search:r=>r.title+" "+r.body+" "+r.file,
+    detail:r=>r.body?`<pre class="md">${esc(r.body)}</pre>`:`<div class="kv">Full text is not published here. File: ${esc(r.file)} on the box.</div>`});
+}
+(async()=>{ if(!(await tryStored())) $("#pw").focus(); })();
+</script></body></html>
