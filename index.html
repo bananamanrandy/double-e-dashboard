@@ -140,6 +140,13 @@ details summary{cursor:pointer;min-height:32px}
 .next .kv{color:#d8e6ff}.next .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .next .btn.ghost{background:rgba(56,189,255,.14);color:#fff;border:1px solid rgba(90,170,255,.4)}
 .next .btn.amb{background:linear-gradient(180deg,#ffbe3d,#ff9a00);color:#1b1000}
+ .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:6px}
+a.btn:hover{filter:brightness(1.1)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.acts .btn.ghost,.next .btn.ghost{background:rgba(56,189,255,.14);color:#fff;border:1px solid rgba(90,170,255,.4)}
+.wrow{cursor:pointer;padding:14px 16px}.wrow:hover{border-color:rgba(90,200,255,.6)}
+.wrow .wt{font-size:17px;font-weight:800;color:#fff;margin:2px 0 4px;line-height:1.3}
+.next{cursor:pointer}
 .back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;color:var(--acc);font-weight:700;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;padding:0}
 @media(max-width:1100px){.hc{grid-column:span 6}.hc.big{grid-column:span 12}.hc.wide{grid-column:span 12;flex-direction:row;min-height:300px}.hc.wide .art{flex:0 0 46%;order:2;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}.hc.wide .tx{padding:22px 8px 20px 22px}}
 @media(max-width:700px){main{padding:12px}.home{gap:14px}.hc,.hc.big,.hc.wide{grid-column:span 12;flex-direction:column;min-height:0}
@@ -272,7 +279,8 @@ function start(d){
     const nx=NEXT[id]&&NEXT[id]();const hd=document.createElement("div");
     hd.innerHTML=`<button class="back" type="button">\u2190 Home</button>`+(nx?`<div class="next ${nx.urg?"urg":""}"><small>Do this next</small><div class="big">${nx.big}</div>${nx.sub?`<div class="kv">${nx.sub}</div>`:""}${nx.btns?`<div class="btns">${nx.btns}</div>`:""}</div>`:"");
     hd.querySelector(".back").onclick=()=>show("home");m.prepend(hd);
-    hd.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>ACT[b.dataset.act]&&ACT[b.dataset.act]());
+    hd.querySelectorAll("[data-act]").forEach(b=>b.onclick=e=>{e.stopPropagation();ACT[b.dataset.act]&&ACT[b.dataset.act]()});
+    const nb=hd.querySelector(".next");if(nb)nb.addEventListener("click",e=>{if(e.target.closest("a,button"))return;const f=nb.querySelector(".btns a,.btns button");f&&f.click()});
     if(window.__after){const f=window.__after;window.__after=null;setTimeout(f,0)}
     window.scrollTo(0,0);
   }
@@ -292,18 +300,28 @@ const boldPart=s=>{const m=String(s).match(/\*\*(.+?)\*\*/);return m?m[1]:firstS
 function waitSorted(){return DATA.waiting.slice().sort((a,b)=>(b.tony?1:0)-(a.tony?1:0))}
 function topPermit(){return DATA.permits.filter(p=>p.phone).sort((a,b)=>(b.score==null?-99:b.score)-(a.score==null?-99:a.score))[0]}
 const telA=(ph,lab)=>{const d=digits(String(ph).split("/")[0]);return d.length>=10?`<a class="tel" href="tel:+1${d.slice(-10)}">${esc(lab||String(ph).split("/")[0].trim())}</a>`:esc(ph)};
+const CHAT=()=>["Answer Dave in chat",DATA.chat||"grokbot://app/v1/agent?id=e2b16133-ba8d-438b-ad93-bcb46764c842"];
+function actBtn(a,i){const [l,h]=a;if(!h)return "";const cls="btn"+(i?" ghost":"");
+  if(h[0]==="#")return `<a class="${cls}" href="${esc(h)}" data-go="${esc(h.slice(1))}">${esc(l)} →</a>`;
+  if(/^grokbot:/.test(h))return `<a class="${cls}" href="${esc(h)}">${esc(l)} →</a>`;
+  return `<a class="${cls}" href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(l)} →</a>`}
+const acts=L=>L.filter(a=>a&&a[1]).map(actBtn).join("");
+function itemActs(w){if(w.act&&w.act.length)return w.act;const L=[...String(w.what).matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)].slice(0,2).map(m=>["Open "+m[1],m[2]]);
+  const t=[...String(w.what).matchAll(/\(?\d{3}\)?[ -]\d{3}-\d{4}/g)].slice(0,1).map(m=>["Call "+m[0],"tel:+1"+digits(m[0])]);return [...L,...t,CHAT()]}
+function splitItem(w){const m=String(w.what).match(/^\*\*(.+?)\*\*\s*(.*)$/s);if(m)return [m[1],m[2]];const f=firstSent(w.what);return [f,String(w.what).slice(f.length).replace(/^\.\s*/,"")]}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!window.__show)return;const id=a.getAttribute("href").slice(1);if(!id)return;e.preventDefault();e.stopPropagation();window.__show(id)},true);
 const ACT={tonyOverdue(){window.__after=()=>{const b=document.querySelector('#tm button[data-s="Overdue"]');if(b&&!b.classList.contains("on"))b.click();const t=document.querySelector("#tt");t&&t.scrollIntoView({behavior:"smooth",block:"start"})};window.__show("tony")},
   tonyTop8(){window.__show("tony")}};
 const NEXT={
  tony(){const S=tonyStats(),T=DATA.tony,c=T.contacts[0];return {urg:S.over.length>0,big:`Call Tony first: ${telA(c[1])}`,
    sub:`${T.note?esc(T.note)+" ":""}His HighLevel has Do Not Disturb on until he gives the OK, so that one call clears his top 8. ${S.over.length?`<span class="urgtxt">${S.over.length} overdue:</span> ${S.over.map(i=>esc(i.title)).join("; ")}.`:""}`,
-   btns:(S.over.length?`<button class="btn amb" data-act="tonyOverdue">Show the ${S.over.length} overdue</button>`:"")+(T.calls_sheet?`<a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(T.calls_sheet)}" target="_blank" rel="noopener noreferrer">Open Tony - ALL Calls Josh Needs To Make</a>`:"")}},
- waiting(){const w=waitSorted()[0];if(!w)return null;return {urg:!!w.tony,big:esc(boldPart(w.what)),sub:linkText(w.what.replace(/^\*\*.+?\*\*\s*/,""))}},
- permits(){const p=topPermit();if(!p)return null;return {big:`Call ${esc(p.person||"the owner")} at ${telA(p.phone)}`,sub:`${A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address+", TX"),p.address)}${p.score!=null?" &middot; distress score "+esc(p.score):""}${p.estate?" &middot; estate":""}. Highest-scoring permit with a phone.`}},
- pools(){const I=DATA.pool_info||{};return {big:"Your go or no-go on the full Collin County run",sub:esc(I.waiting||"")+(I.link?" "+A(I.link,"Open the full list (Google Sheet)"):"")}},
- notes(){const n=DATA.notes.filter(x=>/^Needs/.test(x.status)&&x.url);if(!n.length)return null;return {big:`Tap Reply on ${n.length} Craigslist owner-finance post${n.length>1?"s":""}`,sub:"Craigslist needs you to click Reply yourself, then NOTES sends the first email: "+n.map(x=>A(x.url,(x.city?x.city+": ":"")+(x.desc||"post"))).join("; ")+"."}},
- all(){const w=DATA.workstreams.filter(x=>/waiting on josh/i.test(x.status));if(!w.length)return null;return {big:`${w.length} list${w.length>1?"s are":" is"} waiting on you`,sub:w.map(x=>(x.link&&x.link[1]?A(x.link[1],x.name):esc(x.name))+": "+esc(x.headline)).join("<br>")}},
- reports(){const r=DATA.reports[0];if(!r)return null;return {big:"Newest: "+esc(r.title),sub:esc(r.bot)+" &middot; "+esc(r.updated)+(r.link?" &middot; "+A(r.link,"Open the Google Doc"):"")+". Tap any row below for the full text."}}
+   btns:actBtn(["Call Tony "+c[1],"tel:+1"+digits(c[1]).slice(-10)],0)+(S.over.length?`<button class="btn amb" data-act="tonyOverdue">Show the ${S.over.length} overdue →</button>`:"")+(T.calls_sheet?actBtn(["Open Tony - ALL Calls Josh Needs To Make",T.calls_sheet],1):"")}},
+ waiting(){const w=waitSorted()[0];if(!w)return null;const [t,b]=splitItem(w);return {urg:!!w.tony&&/^\*\*Overdue/.test(w.what),big:esc(t),sub:linkText(b),btns:acts(itemActs(w))}},
+ permits(){const p=topPermit();if(!p)return null;return {big:`Call ${esc(p.person||"the owner")} at ${telA(p.phone)}`,sub:`${A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address+", TX"),p.address)}${p.score!=null?" &middot; distress score "+esc(p.score):""}${p.estate?" &middot; estate":""}. Highest-scoring permit with a phone.`,btns:actBtn(["Call "+(p.person||"the owner"),"tel:+1"+digits(String(p.phone).split("/")[0]).slice(-10)],0)+actBtn(["Open the map","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address+", TX")],1)+(DATA.permit_links&&DATA.permit_links.sheet?actBtn(["Open the permit list (Sheet)",DATA.permit_links.sheet],1):"")}},
+ pools(){const I=DATA.pool_info||{};return {big:"Your go or no-go on the full Collin County run",sub:esc(I.waiting||""),btns:acts([CHAT(),["Open the full list (Sheet)",I.link]])}},
+ notes(){const n=DATA.notes.filter(x=>/^Needs/.test(x.status)&&x.url);if(!n.length)return null;return {big:`Tap Reply on ${n.length} Craigslist owner-finance post${n.length>1?"s":""}`,sub:"Craigslist needs you to click Reply yourself, then NOTES sends the first email: "+n.map(x=>A(x.url,(x.city?x.city+": ":"")+(x.desc||"post"))).join("; ")+".",btns:acts([["Open the first post",n[0].url]])}},
+ all(){const w=DATA.workstreams.filter(x=>/waiting on josh/i.test(x.status));if(!w.length)return null;return {big:`${w.length} list${w.length>1?"s are":" is"} waiting on you`,sub:w.map(x=>(x.link&&x.link[1]?A(x.link[1],x.name):esc(x.name))+": "+esc(x.headline)).join("<br>"),btns:acts([...w.filter(x=>x.link&&x.link[1]).map(x=>["Open "+x.link[0],x.link[1]]),CHAT()])}},
+ reports(){const r=DATA.reports[0];if(!r)return null;return {big:"Newest: "+esc(r.title),sub:esc(r.bot)+" &middot; "+esc(r.updated)+(r.link?" &middot; "+A(r.link,"Open the Google Doc"):"")+". Tap any row below for the full text.",btns:r.link?acts([["Open the newest report (Doc)",r.link]]):actBtn(["Answer Dave in chat",CHAT()[1]],0)}}
 };
 function homeView(m,order,tabs){
   const S=tonyStats(),T=DATA.tony,W=waitSorted(),wt=W.filter(x=>x.tony).length,P=DATA.permits,N=DATA.notes,needs=N.filter(x=>/^Needs/.test(x.status)).length,
@@ -333,9 +351,10 @@ function homeView(m,order,tabs){
 }
 function tabWaiting(m){
   const w=DATA.waiting,n=w.filter(x=>x.tony).length;
-  m.innerHTML=`<h2>Waiting on Josh</h2><div class="banner"><b>${n}</b> things for Tony are listed first. Tony comes first.</div><div class="ctl"><input type="search" id="wq" placeholder="Search"><select id="wf"><option value="all">All</option><option value="tony">Tony only</option><option value="other">Everything else</option></select></div><div id="wl"></div>`;
+  m.innerHTML=`<h2>Waiting on Josh</h2>${n?`<div class="banner"><b>${n}</b> things for Tony are listed first. Tony comes first.</div>`:""}<div class="ctl"><input type="search" id="wq" placeholder="Search"><select id="wf"><option value="all">All</option><option value="tony">Tony only</option><option value="other">Everything else</option></select></div><div id="wl"></div>`;
   const draw=()=>{const q=$("#wq").value.toLowerCase(),f=$("#wf").value;
-    $("#wl").innerHTML=waitSorted().filter(x=>(f==="all"||(f==="tony")===x.tony)&&(x.what+x.frm).toLowerCase().includes(q)).map(x=>`<div class="card w ${x.tony?"tony":""}"><small>${esc(x.frm)}</small>${linkText(x.what)}</div>`).join("")||'<div class="card">Nothing matches.</div>'};
+    $("#wl").innerHTML=waitSorted().filter(x=>(f==="all"||(f==="tony")===x.tony)&&(x.what+x.frm).toLowerCase().includes(q)).map(x=>{const [t,b]=splitItem(x);return `<div class="card w wrow ${x.tony&&/^\*\*Overdue/.test(x.what)?"tony":""}"><small>${esc(x.frm)}</small><div class="wt">${esc(t)}</div>${b?`<div class="kv">${linkText(b)}</div>`:""}<div class="acts">${acts(itemActs(x))}</div></div>`}).join("")||'<div class="card">Nothing matches.</div>';
+    $("#wl").querySelectorAll(".wrow").forEach(r=>r.addEventListener("click",e=>{if(e.target.closest("a,button"))return;const f=r.querySelector(".acts a");f&&f.click()}))};
   $("#wq").oninput=draw;$("#wf").onchange=draw;draw();
 }
 function tabTony(m){
