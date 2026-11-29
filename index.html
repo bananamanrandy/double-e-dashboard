@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#060d24">
 <title>Double E Command Center</title>
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--ink:#16202c;--mut:#5b6775;--line:#dde1e6;--brand:#14213d;--acc:#fca311;--red:#c62828;--grn:#2e7d32;--amb:#b26a00;--blu:#1565c0}
@@ -65,16 +65,98 @@ pre.md{white-space:pre-wrap;word-wrap:break-word;font:13px/1.45 ui-monospace,Men
 #nav button[draggable=true]{cursor:grab}#nav button.drag{opacity:.4}#nav button.over{outline:2px dashed var(--acc)}
 .arr{display:flex;flex-direction:column;gap:6px;margin:8px 0}.arr div{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}.arr span{flex:1}.arr button{min-width:44px;min-height:40px;font-size:18px;border:1px solid var(--line);border-radius:6px;background:#fff}
 .lnk a{display:inline-block;margin:4px 8px 4px 0}
+
+/* ===== midnight glass redesign ===== */
+:root{--bg:#050b1f;--card:rgba(16,30,66,.62);--ink:#eaf2ff;--mut:#93a7cc;--line:rgba(90,160,255,.18);--brand:#081233;--acc:#38bdff;--blu:#5cc8ff;--amb:#ffb020;--red:#ffb020;--grn:#5ee0a8}
+body{background:radial-gradient(1200px 600px at 70% -10%,#0f2a6b55,transparent 60%),radial-gradient(900px 500px at 0% 100%,#0a3a7a33,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink)}
+a{color:var(--acc)}
+header{background:rgba(5,11,31,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header h1{font-size:19px;letter-spacing:.01em}header h1 span{color:var(--acc)}
+header button{min-height:40px;border-color:rgba(120,190,255,.35)}
+nav button{background:rgba(80,150,255,.10);border:1px solid rgba(90,160,255,.18);min-height:40px}
+nav button.on,nav button.tony.on{background:var(--acc);color:#04112e}
+nav button.homeb{font-weight:700}
+main{max-width:1380px;padding:16px 20px 40px}
+h2{font-size:22px}
+.card,.m,table,tr,.arr div{background:var(--card);border-color:var(--line);color:var(--ink)}
+.card{border-radius:14px;backdrop-filter:blur(8px)}
+.m{border-radius:12px}.m span{color:var(--mut)}.m.on{outline:2px solid var(--acc)}
+th{background:rgba(20,40,90,.9);color:var(--mut)}th,td{border-color:var(--line)}
+tr.det td{background:rgba(8,18,44,.7)}
+.ctl input,.ctl select,textarea,#idea-tok,.qa input{background:rgba(8,18,44,.85);color:var(--ink);border:1px solid var(--line);min-height:44px}
+.pill{background:rgba(120,170,255,.14);color:#cfe3ff}
+.p-overdue,.p-danger{background:rgba(255,176,32,.18);color:var(--amb)}
+.p-inprogress,.p-warn,.p-indev,.p-waitingonjosh{background:rgba(56,189,255,.16);color:var(--acc)}
+.p-done,.p-ok,.p-runningdaily{background:rgba(94,224,168,.14);color:var(--grn)}
+.p-notstarted,.p-unclear,.p-answered{background:rgba(120,170,255,.12);color:#cfe3ff}
+.w{border-left:4px solid rgba(90,160,255,.4)}.w.tony{border-left-color:var(--amb);background:rgba(255,176,32,.06)}
+.w small{color:var(--mut)}.kv b{color:var(--mut)}
+.banner{background:linear-gradient(135deg,rgba(22,52,120,.75),rgba(10,24,60,.75));border:1px solid var(--line);border-radius:14px}
+.banner b{color:var(--acc)}
+#lock h1{font-size:26px}#lock input{background:rgba(8,18,44,.85);color:var(--ink);border-color:var(--line)}
+#lock button{background:var(--acc);color:#04112e;min-height:48px}
+.arr button{background:rgba(8,18,44,.85);color:var(--ink);border-color:var(--line);min-height:48px;min-width:48px}
+details summary{cursor:pointer;min-height:32px}
+/* home */
+.hello{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:2px 0 14px}
+.hello h2{margin:0;font-size:26px;font-weight:800}.hello span{color:var(--mut);font-size:14px}
+.home{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.hc{position:relative;grid-column:span 3;min-height:300px;border-radius:22px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
+ background:linear-gradient(160deg,rgba(24,46,104,.72),rgba(7,15,40,.92) 60%);border:1px solid rgba(90,170,255,.28);
+ box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 20px 50px -20px rgba(0,0,0,.8),0 0 40px -18px rgba(56,189,255,.5);transition:transform .15s,box-shadow .15s,border-color .15s;color:var(--ink);text-decoration:none}
+.hc:hover,.hc:focus-visible{transform:translateY(-3px);border-color:rgba(90,200,255,.7);box-shadow:0 0 0 1px rgba(90,200,255,.4) inset,0 24px 60px -20px rgba(0,0,0,.85),0 0 60px -10px rgba(56,189,255,.65);outline:none}
+.hc .art{flex:0 0 58%;background:#050b1f center/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+.hc .tx{flex:1;display:flex;flex-direction:column;gap:6px;padding:4px 20px 18px;position:relative}
+.hc h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;color:#fff;line-height:1.15}
+.hc .att{font-size:15px;color:#d8e6ff;line-height:1.35}
+.hc .att b{color:#fff}
+.hc .go{margin-top:auto;padding-top:6px;color:var(--acc);font-weight:700;font-size:15px}
+.hc .chip{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:14px;font:inherit;font-weight:800;font-size:17px;border:1px solid rgba(90,170,255,.4);background:rgba(56,189,255,.14);color:#fff;cursor:pointer}
+.hc .chip.urg{background:linear-gradient(180deg,#ffbe3d,#ff9a00);color:#1b1000;border:0;box-shadow:0 0 24px -4px rgba(255,170,0,.75)}
+.hc .chip.urg:hover{filter:brightness(1.08)}
+.hc .urgtxt{color:var(--amb);font-weight:700}
+.hc.big{grid-column:span 8;flex-direction:row;min-height:380px}
+.hc.big .art{flex:0 0 50%;order:2;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}
+.hc.big .tx{padding:24px 10px 22px 30px;gap:9px}
+.hc.big h3{font-size:34px}.hc.big .att{font-size:16px}
+.hc.wide{grid-column:span 4;min-height:380px}.hc.wide .art{flex-basis:55%}
+.hc .rows{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.hc .rows div{font-size:15px;color:#d8e6ff;padding:9px 12px;border-radius:12px;background:rgba(8,20,52,.6);border:1px solid rgba(90,160,255,.16)}
+.hc .rows div b{color:#fff}
+.strip{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin-top:18px}
+.mini{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer;color:var(--ink)}
+.mini:hover{border-color:rgba(90,200,255,.6)}
+.mini .dot{flex:0 0 46px;height:46px;border-radius:14px;background:radial-gradient(circle at 35% 30%,#9ff7e0,#1fb98a 55%,#0b4f4a);box-shadow:0 0 18px -2px rgba(60,230,180,.6)}
+.mini b{font-size:17px;color:#fff}.mini span{display:block;font-size:14px;color:var(--mut)}
+.qa{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.qa b{white-space:nowrap;color:#fff}.qa input{flex:1;font:inherit;padding:10px 12px;border-radius:12px;min-width:0}
+.qa button,.btn{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#04112e;font:inherit;font-weight:800;cursor:pointer}
+.qa a{white-space:nowrap}.qa .st{font-size:13px;color:var(--mut)}
+.next{border-radius:18px;padding:16px 18px;margin:0 0 14px;background:linear-gradient(135deg,rgba(30,70,150,.55),rgba(10,24,60,.8));border:1px solid rgba(90,180,255,.45);box-shadow:0 0 40px -16px rgba(56,189,255,.6)}
+.next.urg{border-color:rgba(255,176,32,.7);background:linear-gradient(135deg,rgba(90,60,10,.45),rgba(12,22,52,.85));box-shadow:0 0 40px -16px rgba(255,170,0,.6)}
+.next small{display:block;text-transform:uppercase;letter-spacing:.08em;font-weight:800;font-size:12px;color:var(--acc);margin-bottom:4px}
+.next.urg small{color:var(--amb)}
+.next .big{font-size:19px;font-weight:800;color:#fff;line-height:1.3}
+.next .kv{color:#d8e6ff}.next .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.next .btn.ghost{background:rgba(56,189,255,.14);color:#fff;border:1px solid rgba(90,170,255,.4)}
+.next .btn.amb{background:linear-gradient(180deg,#ffbe3d,#ff9a00);color:#1b1000}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;color:var(--acc);font-weight:700;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;padding:0}
+@media(max-width:1100px){.hc{grid-column:span 6}.hc.big{grid-column:span 12}.hc.wide{grid-column:span 12;flex-direction:row;min-height:300px}.hc.wide .art{flex:0 0 46%;order:2;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}.hc.wide .tx{padding:22px 8px 20px 22px}}
+@media(max-width:700px){main{padding:12px}.home{gap:14px}.hc,.hc.big,.hc.wide{grid-column:span 12;flex-direction:column;min-height:0}
+ .hc .art,.hc.big .art,.hc.wide .art{order:0;flex:0 0 auto;height:190px;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+ .hc.big .art{height:210px}.hc.big .tx,.hc.wide .tx,.hc .tx{padding:2px 18px 18px}.hc.big h3{font-size:28px}.hc h3{font-size:23px}
+ .strip{grid-template-columns:1fr}.qa{flex-wrap:wrap}.qa input{flex:1 1 100%}.qa button{flex:1}
+ .hello h2{font-size:22px}.hello span{display:none}}
 </style></head><body>
 <div id="lock">
  <h1>Double E Command Center</h1>
- <p style="color:#5b6775">Private. Enter the password.</p>
+ <p style="color:var(--mut)">Private. Enter the password.</p>
  <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Password" autofocus>
  <label style="font-size:14px;display:block;text-align:left;margin:0 0 10px"><input id="rem" type="checkbox" checked style="width:auto;margin:0 6px 0 0">Remember on this device</label>
  <button type="submit">Unlock</button></form><div id="err"></div>
 </div>
 <div id="app" class="hide">
-<header><div class="row"><div><h1>Double E Command Center</h1><div class="sub" id="upd"></div></div><button id="out">Lock</button></div>
+<header><div class="row"><div><h1>Double E <span>Command Center</span></h1><div class="sub" id="upd"></div></div><button id="out">Lock</button></div>
 <nav id="nav"></nav></header>
 <main id="main"></main>
 </div>
@@ -160,7 +242,7 @@ function start(d){
   if(window.tabIdeas) tabs.splice(2,0,["ideas","Ideas Parking Lot",window.tabIdeas]);
   if(window.DEE_IDEAS) DEE_IDEAS.sync("Josh").catch(()=>{});
   /* default order, then Josh's saved order (drag on desktop, arrows anywhere) */
-  const DEF=["tony","permits","pools","notes","ideas","waiting","all","reports"];
+  const DEF=["tony","waiting","permits","notes","all","reports","pools","ideas"];
   const ORDKEY="dee_order";
   const getOrder=()=>{let o=[];try{o=JSON.parse(localStorage.getItem(ORDKEY)||"[]")}catch(e){}const ids=tabs.map(t=>t[0]);o=o.filter(x=>ids.includes(x));DEF.concat(ids).forEach(x=>{if(ids.includes(x)&&!o.includes(x))o.push(x)});return o};
   const saveOrder=o=>{localStorage.setItem(ORDKEY,JSON.stringify(o));drawNav()};
@@ -172,6 +254,7 @@ function start(d){
       b.ondragover=e=>{e.preventDefault();b.classList.add("over")};b.ondragleave=()=>b.classList.remove("over");
       b.ondrop=e=>{e.preventDefault();const from=e.dataTransfer.getData("text/plain");if(!from||from===id)return;const o2=getOrder().filter(x=>x!==from);o2.splice(o2.indexOf(id),0,from);saveOrder(o2)};
       if(id===cur)b.classList.add("on");nav.appendChild(b)});
+    const hb=document.createElement("button");hb.textContent="\u2302 Home";hb.className="homeb"+(cur==="home"?" on":"");hb.dataset.id="home";hb.onclick=()=>show("home");nav.prepend(hb);
     const r=document.createElement("button");r.textContent="\u21C5 Reorder";r.title="Change the order of these sections";r.onclick=()=>arrange();nav.appendChild(r);
   }
   function arrange(){
@@ -183,23 +266,82 @@ function start(d){
   }
   function show(id){
     cur=id;location.hash=id;nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
-    const m=$("#main");m.innerHTML="";const t=tabs.find(x=>x[0]===id)||tabs[0];t[2](m);window.scrollTo(0,0);
+    const m=$("#main");m.innerHTML="";
+    if(id==="home"||!tabs.find(x=>x[0]===id)){cur="home";nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id==="home"));homeView(m,getOrder(),tabs);window.scrollTo(0,0);return}
+    const t=tabs.find(x=>x[0]===id);t[2](m);
+    const nx=NEXT[id]&&NEXT[id]();const hd=document.createElement("div");
+    hd.innerHTML=`<button class="back" type="button">\u2190 Home</button>`+(nx?`<div class="next ${nx.urg?"urg":""}"><small>Do this next</small><div class="big">${nx.big}</div>${nx.sub?`<div class="kv">${nx.sub}</div>`:""}${nx.btns?`<div class="btns">${nx.btns}</div>`:""}</div>`:"");
+    hd.querySelector(".back").onclick=()=>show("home");m.prepend(hd);
+    hd.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>ACT[b.dataset.act]&&ACT[b.dataset.act]());
+    if(window.__after){const f=window.__after;window.__after=null;setTimeout(f,0)}
+    window.scrollTo(0,0);
   }
   window.__show=show;
   drawNav();
-  show((location.hash||"").slice(1)||getOrder()[0]);
+  show((location.hash||"").slice(1)||"home");
+}
+
+/* ---------- home screen ---------- */
+const OPEN_ST=s=>s!=="Done"&&s!=="Answered";
+const NODUE=/^(none|n\/a|daily|ongoing|'?no rush)/i;
+function tonyStats(){const its=DATA.tony.items;const over=its.filter(i=>i.status==="Overdue");
+  const nd=its.filter(i=>i.status!=="Done"&&i.due&&!NODUE.test(i.due.trim())&&!/^before any/i.test(i.due.trim())).sort((a,b)=>a.rank-b.rank)[0]||null;
+  return {its,over,open:its.filter(i=>OPEN_ST(i.status)).length,next:nd}}
+const firstSent=s=>String(s||"").split(/\.\s/)[0].replace(/\.$/,"");
+const boldPart=s=>{const m=String(s).match(/\*\*(.+?)\*\*/);return m?m[1]:firstSent(String(s).replace(/\[([^\]]+)\]\([^)]+\)/g,"$1"))};
+function waitSorted(){return DATA.waiting.slice().sort((a,b)=>(b.tony?1:0)-(a.tony?1:0))}
+function topPermit(){return DATA.permits.filter(p=>p.phone).sort((a,b)=>(b.score==null?-99:b.score)-(a.score==null?-99:a.score))[0]}
+const telA=(ph,lab)=>{const d=digits(String(ph).split("/")[0]);return d.length>=10?`<a class="tel" href="tel:+1${d.slice(-10)}">${esc(lab||String(ph).split("/")[0].trim())}</a>`:esc(ph)};
+const ACT={tonyOverdue(){window.__after=()=>{const b=document.querySelector('#tm button[data-s="Overdue"]');if(b&&!b.classList.contains("on"))b.click();const t=document.querySelector("#tt");t&&t.scrollIntoView({behavior:"smooth",block:"start"})};window.__show("tony")},
+  tonyTop8(){window.__show("tony")}};
+const NEXT={
+ tony(){const S=tonyStats(),T=DATA.tony,c=T.contacts[0];return {urg:S.over.length>0,big:`Call Tony first: ${telA(c[1])}`,
+   sub:`${T.note?esc(T.note)+" ":""}His HighLevel has Do Not Disturb on until he gives the OK, so that one call clears his top 8. ${S.over.length?`<span class="urgtxt">${S.over.length} overdue:</span> ${S.over.map(i=>esc(i.title)).join("; ")}.`:""}`,
+   btns:(S.over.length?`<button class="btn amb" data-act="tonyOverdue">Show the ${S.over.length} overdue</button>`:"")+(T.calls_sheet?`<a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(T.calls_sheet)}" target="_blank" rel="noopener noreferrer">Open Tony - ALL Calls Josh Needs To Make</a>`:"")}},
+ waiting(){const w=waitSorted()[0];if(!w)return null;return {urg:!!w.tony,big:esc(boldPart(w.what)),sub:linkText(w.what.replace(/^\*\*.+?\*\*\s*/,""))}},
+ permits(){const p=topPermit();if(!p)return null;return {big:`Call ${esc(p.person||"the owner")} at ${telA(p.phone)}`,sub:`${A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address+", TX"),p.address)}${p.score!=null?" &middot; distress score "+esc(p.score):""}${p.estate?" &middot; estate":""}. Highest-scoring permit with a phone.`}},
+ pools(){const I=DATA.pool_info||{};return {big:"Your go or no-go on the full Collin County run",sub:esc(I.waiting||"")+(I.link?" "+A(I.link,"Open the full list (Google Sheet)"):"")}},
+ notes(){const n=DATA.notes.filter(x=>/^Needs/.test(x.status)&&x.url);if(!n.length)return null;return {big:`Tap Reply on ${n.length} Craigslist owner-finance post${n.length>1?"s":""}`,sub:"Craigslist needs you to click Reply yourself, then NOTES sends the first email: "+n.map(x=>A(x.url,(x.city?x.city+": ":"")+(x.desc||"post"))).join("; ")+"."}},
+ all(){const w=DATA.workstreams.filter(x=>/waiting on josh/i.test(x.status));if(!w.length)return null;return {big:`${w.length} list${w.length>1?"s are":" is"} waiting on you`,sub:w.map(x=>(x.link&&x.link[1]?A(x.link[1],x.name):esc(x.name))+": "+esc(x.headline)).join("<br>")}},
+ reports(){const r=DATA.reports[0];if(!r)return null;return {big:"Newest: "+esc(r.title),sub:esc(r.bot)+" &middot; "+esc(r.updated)+(r.link?" &middot; "+A(r.link,"Open the Google Doc"):"")+". Tap any row below for the full text."}}
+};
+function homeView(m,order,tabs){
+  const S=tonyStats(),T=DATA.tony,W=waitSorted(),wt=W.filter(x=>x.tony).length,P=DATA.permits,N=DATA.notes,needs=N.filter(x=>/^Needs/.test(x.status)).length,
+    wsw=DATA.workstreams.filter(x=>/waiting on josh/i.test(x.status)).length,R=DATA.reports,tp=topPermit(),I=DATA.pool_info||{};
+  const card=(id,cls,title,att,go)=>`<div class="hc ${cls}" role="link" tabindex="0" data-go="${id}" aria-label="Open ${esc(title)}"><div class="art" style="background-image:url('art/${id==="all"?"bots":id}.webp')"></div><div class="tx"><h3>${title}</h3>${att}<div class="go">${go} \u2192</div></div></div>`;
+  const C={
+   tony:card("tony","big","Tony\u2019s Task List",`<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">${S.over.length?`<button class="chip urg" data-act="tonyOverdue" aria-label="Open the ${S.over.length} overdue tasks">${S.over.length} overdue \u2192</button>`:`<span class="chip">0 overdue</span>`}<span class="att">${S.open} open of ${S.its.length}</span></div>
+     <div class="att">${S.next?`<b>Next deadline:</b> ${esc(S.next.title)} &mdash; <b>${esc(firstSent(S.next.due))}</b>`:"No dated deadline on the list."}</div>
+     <div class="rows">${T.note?`<div><b>${esc(T.note)}</b></div>`:""}${(T.top8||[]).length?`<div><b>Call first: Tony\u2019s top ${T.top8.length}</b> &middot; starts with ${esc(T.top8[0].addr)}</div>`:""}${(T.emails||[]).length?`<div><b>${T.emails.length} emails from Tony</b> on the list</div>`:""}</div>`,"Open Tony\u2019s tasks"),
+   waiting:card("waiting","wide","Waiting on Josh",`<div class="att"><b>${W.length} decisions and replies</b> need you${wt?` &middot; <span class="${W.some(x=>x.tony&&/^\*\*Overdue/.test(x.what))?"urgtxt":""}">${wt} for Tony</span>`:""}</div><div class="att">Next: ${esc(boldPart((W[0]||{}).what||""))}</div>`,"See what needs you"),
+   permits:card("permits","","Collin Sale Permits",`<div class="att"><b>${P.length} permits</b> &middot; ${P.filter(x=>x.phone).length} with a phone &middot; ${P.filter(x=>x.estate).length} estate</div>${tp?`<div class="att">Top call: ${esc(tp.address)}</div>`:""}`,"Open permits"),
+   notes:card("notes","","NOTES Prospects",`<div class="att"><b>${N.length} prospects</b>${needs?` &middot; ${needs} need your Reply click`:""}</div><div class="att">${N.filter(x=>/^Emailed/.test(x.status)).length} emailed so far</div>`,"Open prospects"),
+   all:card("all","","All Lists &amp; Bots",`<div class="att"><b>${DATA.bots.length} bots</b> &middot; ${DATA.workstreams.length} lists</div><div class="att">${wsw?`${wsw} waiting on you`:"Nothing waiting on you"}</div>`,"Open lists and bots"),
+   reports:card("reports","","Reports &amp; Audits",`<div class="att"><b>${R.length} reports</b></div>${R[0]?`<div class="att">Newest: ${esc(R[0].updated.slice(5,10).replace("-","/"))} &middot; ${esc(R[0].bot)}</div>`:""}`,"Open reports")};
+  const rest=order.filter(id=>C[id]&&id!=="tony"&&id!=="waiting");
+  const n=new Date();const hr=n.getHours();
+  m.innerHTML=`<div class="hello"><h2>${hr<12?"Good morning":hr<17?"Good afternoon":"Good evening"}, Josh</h2><span>Amber means it\u2019s overdue. Tap any card to open it.</span></div>
+  <div class="home">${C.tony}${C.waiting}${rest.map(id=>C[id]).join("")}</div>
+  <div class="strip"><div class="mini" role="link" tabindex="0" data-go="pools"><div class="dot"></div><div><b>Green Pools</b><span>${(DATA.pools||[]).length} likely green or murky pools in the Plano 75023 test &middot; no phones yet</span></div><div style="margin-left:auto;color:var(--acc);font-weight:700">\u2192</div></div>
+  <div class="qa"><b>\uD83D\uDCA1 Idea?</b><input id="qa-in" type="text" placeholder="Type it and press Enter" enterkeyhint="done" aria-label="New idea"><button id="qa-b" type="button">Add</button><a href="#ideas" data-go="ideas">All ideas</a><span class="st" id="qa-st"></span></div></div>`;
+  m.querySelectorAll("[data-go]").forEach(el=>{const go=e=>{if(e.target.closest("a:not([data-go]),[data-act],button"))return;e.preventDefault();window.__show(el.dataset.go)};el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")go(e)})});
+  m.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();ACT[b.dataset.act]()}));
+  const qi=$("#qa-in"),qs=$("#qa-st");
+  const add=async()=>{const t=qi.value.trim();if(!t||!window.DEE_IDEAS)return;const it=DEE_IDEAS.newIdea(t,"Josh");qi.value="";qs.textContent="Saving...";
+    try{await DEE_IDEAS.queue(it);const r=await DEE_IDEAS.sync("Josh");qs.textContent=r&&r.error==="nosync"?"Saved on this device. Turn on syncing in Ideas.":r&&r.error?"Saved on this device; will sync later.":"Saved and synced."}catch(e){qs.textContent="Saved on this device; will sync later."}};
+  $("#qa-b").onclick=add;qi.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();add()}});
 }
 function tabWaiting(m){
   const w=DATA.waiting,n=w.filter(x=>x.tony).length;
   m.innerHTML=`<h2>Waiting on Josh</h2><div class="banner"><b>${n}</b> things for Tony are listed first. Tony comes first.</div><div class="ctl"><input type="search" id="wq" placeholder="Search"><select id="wf"><option value="all">All</option><option value="tony">Tony only</option><option value="other">Everything else</option></select></div><div id="wl"></div>`;
   const draw=()=>{const q=$("#wq").value.toLowerCase(),f=$("#wf").value;
-    $("#wl").innerHTML=w.filter(x=>(f==="all"||(f==="tony")===x.tony)&&(x.what+x.frm).toLowerCase().includes(q)).map(x=>`<div class="card w ${x.tony?"tony":""}"><small>${esc(x.frm)}</small>${linkText(x.what)}</div>`).join("")||'<div class="card">Nothing matches.</div>'};
+    $("#wl").innerHTML=waitSorted().filter(x=>(f==="all"||(f==="tony")===x.tony)&&(x.what+x.frm).toLowerCase().includes(q)).map(x=>`<div class="card w ${x.tony?"tony":""}"><small>${esc(x.frm)}</small>${linkText(x.what)}</div>`).join("")||'<div class="card">Nothing matches.</div>'};
   $("#wq").oninput=draw;$("#wf").onchange=draw;draw();
 }
 function tabTony(m){
   const T=DATA.tony,its=T.items;const cnt=s=>its.filter(i=>i.status===s).length;
-  const t8row=r=>`<div class="kv" style="margin-top:10px"><a href="${r.map}" target="_blank"><b>${esc(r.addr)}</b></a> <small>map</small><br><b>Call:</b> ${esc(r.who)}<br><b>Phones:</b> ${r.phones.length?r.phones.map(p=>`<a class="tel" href="tel:+1${digits(p).slice(0,10)}">${esc(p)}</a>`).join(' &middot; '):'No clean phone in HighLevel'}<br><b>Back taxes:</b> ${esc(r.tax)} &nbsp; <b>MAO light:</b> ${esc(r.mao)}<br>${esc(r.why)}</div>`;m.innerHTML=`<h2>Tony's Tasks</h2>${(T.top8||[]).length?`<div class="card" style="border-left:5px solid #d00"><b>Call first: Tony's top 8 off-market houses</b><div class="kv">From <a href="${T.top8_email}" target="_blank">Tony's 11/25 email</a>, loaded in his HighLevel. Phones are the clean ones only (Do Not Call numbers left out). Tony's HighLevel notes say Do Not Disturb is on until he gives the OK, so call Tony first (<a class="tel" href="tel:+1${digits(T.contacts[0][1]).slice(-10)}">${esc(T.contacts[0][1])}</a>). Same list in <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a>.</div>${T.top8.map(t8row).join('')}</div>`:''}${(T.hl_more||[]).length?`<details class="card"><summary><b>${T.hl_more.length} more leads in the same HighLevel stage</b></summary>${T.hl_more.map(t8row).join('')}</details>`:''}<div class="banner"><b>Top priority.</b> ${md(T.why||"")}<div class="kv" style="color:#fff">${(T.contacts||[]).map(c=>esc(c[0])+": <a style='color:#ffd166' class='tel' href='tel:+1"+digits(c[1]).slice(-10)+"'>"+esc(c[1])+"</a>").join(" &nbsp; ")}</div></div>${T.calls_sheet?`<div class="card"><b>Every call Tony needs you to make, in one sheet:</b> <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a></div>`:""}${(T.emails||[]).length?`<div class="card"><b>Tony's emails waiting on an answer</b>${T.emails.map(e=>`<div class="kv" style="margin-top:8px"><a href="${e.link}" target="_blank"><b>${esc(e.subject)}</b></a> <small>${esc(e.date)}</small><br>${esc(e.ask)}</div>`).join("")}</div>`:""}<div class="metrics" id="tm"></div><details class="card" open><summary><b>Biggest risks</b></summary><div style="margin-top:6px">${T.risks.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details><div id="tt"></div><details class="card"><summary><b>What I could not check</b></summary><div style="margin-top:6px">${T.limits.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details>`;
-  const st=["Overdue","In Progress","Not Started","Unclear","Done"];
+  const t8row=r=>`<div class="kv" style="margin-top:10px"><a href="${r.map}" target="_blank"><b>${esc(r.addr)}</b></a> <small>map</small><br><b>Call:</b> ${esc(r.who)}<br><b>Phones:</b> ${r.phones.length?r.phones.map(p=>`<a class="tel" href="tel:+1${digits(p).slice(0,10)}">${esc(p)}</a>`).join(' &middot; '):'No clean phone in HighLevel'}<br><b>Back taxes:</b> ${esc(r.tax)} &nbsp; <b>MAO light:</b> ${esc(r.mao)}<br>${esc(r.why)}</div>`;m.innerHTML=`<h2>Tony's Tasks</h2>${(T.top8||[]).length?`<div class="card" style="border-left:5px solid var(--acc)"><b>Call first: Tony's top 8 off-market houses</b><div class="kv">From <a href="${T.top8_email}" target="_blank">Tony's 11/25 email</a>, loaded in his HighLevel. Phones are the clean ones only (Do Not Call numbers left out). Tony's HighLevel notes say Do Not Disturb is on until he gives the OK, so call Tony first (<a class="tel" href="tel:+1${digits(T.contacts[0][1]).slice(-10)}">${esc(T.contacts[0][1])}</a>). Same list in <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a>.</div>${T.top8.map(t8row).join('')}</div>`:''}${(T.hl_more||[]).length?`<details class="card"><summary><b>${T.hl_more.length} more leads in the same HighLevel stage</b></summary>${T.hl_more.map(t8row).join('')}</details>`:''}<div class="banner"><b>Top priority.</b> ${md(T.why||"")}<div class="kv" style="color:#fff">${(T.contacts||[]).map(c=>esc(c[0])+": <a style='color:var(--acc)' class='tel' href='tel:+1"+digits(c[1]).slice(-10)+"'>"+esc(c[1])+"</a>").join(" &nbsp; ")}</div></div>${T.calls_sheet?`<div class="card"><b>Every call Tony needs you to make, in one sheet:</b> <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a></div>`:""}${(T.emails||[]).length?`<div class="card"><b>Tony's emails waiting on an answer</b>${T.emails.map(e=>`<div class="kv" style="margin-top:8px"><a href="${e.link}" target="_blank"><b>${esc(e.subject)}</b></a> <small>${esc(e.date)}</small><br>${esc(e.ask)}</div>`).join("")}</div>`:""}<div class="metrics" id="tm"></div><details class="card" open><summary><b>Biggest risks</b></summary><div style="margin-top:6px">${T.risks.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details><div id="tt"></div><details class="card"><summary><b>What I could not check</b></summary><div style="margin-top:6px">${T.limits.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details>`;
+  const st=["Overdue","In Progress","Not Started","Unclear","Answered","Done"];
   let tb;
   const mm=$("#tm");mm.innerHTML=st.map(s=>`<button class="m" data-s="${s}"><b>${cnt(s)}</b><span>${s}</span></button>`).join("");
   mm.querySelectorAll("button").forEach(b=>b.onclick=()=>{const on=b.classList.contains("on");mm.querySelectorAll("button").forEach(x=>x.classList.remove("on"));if(!on)b.classList.add("on");tb.setFilter(on?"all":b.dataset.s)});
