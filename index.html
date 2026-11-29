@@ -62,6 +62,9 @@ pre.md{white-space:pre-wrap;word-wrap:break-word;font:13px/1.45 ui-monospace,Men
  td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:12px;font-weight:600}
  td.main{font-weight:600;font-size:15px}td.main::before{content:""}
 }
+#nav button[draggable=true]{cursor:grab}#nav button.drag{opacity:.4}#nav button.over{outline:2px dashed var(--acc)}
+.arr{display:flex;flex-direction:column;gap:6px;margin:8px 0}.arr div{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}.arr span{flex:1}.arr button{min-width:44px;min-height:40px;font-size:18px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.lnk a{display:inline-block;margin:4px 8px 4px 0}
 </style></head><body>
 <div id="lock">
  <h1>Double E Command Center</h1>
@@ -113,7 +116,8 @@ $("#out").onclick=()=>{localStorage.removeItem(KEYNAME);location.reload();};
 
 /* ---------- helpers ---------- */
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+const md=s=>esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+const A=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:"";
 const digits=s=>s.replace(/\D/g,"");
 function tels(s){ if(!s) return ""; return String(s).split(/\s*\/\s*/).map(x=>{const d=digits(x);return d.length>=10?`<a class="tel" href="tel:+1${d.slice(-10)}">${esc(x.trim())}</a>`:esc(x)}).join("<br>"); }
 function pill(s){const c="p-"+String(s).toLowerCase().replace(/[^a-z]/g,"");return `<span class="pill ${c}">${esc(s)}</span>`}
@@ -152,69 +156,97 @@ let DATA;
 function start(d){
   DATA=d;$("#lock").classList.add("hide");$("#app").classList.remove("hide");
   $("#upd").textContent="Last updated "+d.built+" (data as of "+d.generated+")";
-  const tabs=[["waiting","Waiting on Josh",tabWaiting],["tony","Tony's Task List",tabTony,"tony"],["permits","Collin Sale Permits",tabPermits],["notes","NOTES Prospects",tabNotes],["all","All lists & bots",tabAll],["reports","Reports & audits",tabReports]];
+  const tabs=[["tony","Tony's Tasks",tabTony,"tony"],["permits","Collin Sale Permits",tabPermits],["pools","Green Pools",tabPools],["notes","NOTES Prospects",tabNotes],["waiting","Waiting on Josh",tabWaiting],["all","All lists & bots",tabAll],["reports","Reports & audits",tabReports]];
   if(window.tabIdeas) tabs.splice(2,0,["ideas","Ideas Parking Lot",window.tabIdeas]);
   if(window.DEE_IDEAS) DEE_IDEAS.sync("Josh").catch(()=>{});
-  const nav=$("#nav");nav.innerHTML="";
-  tabs.forEach(([id,label,fn,cls])=>{const b=document.createElement("button");b.textContent=label;if(cls)b.className=cls;b.dataset.id=id;b.onclick=()=>show(id);nav.appendChild(b)});
+  /* default order, then Josh's saved order (drag on desktop, arrows anywhere) */
+  const DEF=["tony","permits","pools","notes","ideas","waiting","all","reports"];
+  const ORDKEY="dee_order";
+  const getOrder=()=>{let o=[];try{o=JSON.parse(localStorage.getItem(ORDKEY)||"[]")}catch(e){}const ids=tabs.map(t=>t[0]);o=o.filter(x=>ids.includes(x));DEF.concat(ids).forEach(x=>{if(ids.includes(x)&&!o.includes(x))o.push(x)});return o};
+  const saveOrder=o=>{localStorage.setItem(ORDKEY,JSON.stringify(o));drawNav()};
+  const nav=$("#nav");let cur=null;
+  function drawNav(){
+    nav.innerHTML="";const o=getOrder();
+    o.forEach(id=>{const t=tabs.find(x=>x[0]===id);const b=document.createElement("button");b.textContent=t[1];if(t[3])b.className=t[3];b.dataset.id=id;b.onclick=()=>show(id);b.draggable=true;
+      b.ondragstart=e=>{b.classList.add("drag");e.dataTransfer.setData("text/plain",id)};b.ondragend=()=>b.classList.remove("drag");
+      b.ondragover=e=>{e.preventDefault();b.classList.add("over")};b.ondragleave=()=>b.classList.remove("over");
+      b.ondrop=e=>{e.preventDefault();const from=e.dataTransfer.getData("text/plain");if(!from||from===id)return;const o2=getOrder().filter(x=>x!==from);o2.splice(o2.indexOf(id),0,from);saveOrder(o2)};
+      if(id===cur)b.classList.add("on");nav.appendChild(b)});
+    const r=document.createElement("button");r.textContent="\u21C5 Reorder";r.title="Change the order of these sections";r.onclick=()=>arrange();nav.appendChild(r);
+  }
+  function arrange(){
+    const m=$("#main");const o=getOrder();
+    m.innerHTML=`<h2>Reorder sections</h2><div class="cnt">Use the arrows (or drag the buttons at the top on a computer). Saved on this device.</div><div class="arr">${o.map((id,i)=>`<div><span>${esc(tabs.find(x=>x[0]===id)[1])}</span><button data-u="${i}" aria-label="Move up">\u25B2</button><button data-d="${i}" aria-label="Move down">\u25BC</button></div>`).join("")}</div><button id="rdef" class="m">Reset to default order</button>`;
+    m.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i>0){const o2=getOrder();[o2[i-1],o2[i]]=[o2[i],o2[i-1]];saveOrder(o2);arrange()}});
+    m.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;const o2=getOrder();if(i<o2.length-1){[o2[i+1],o2[i]]=[o2[i],o2[i+1]];saveOrder(o2);arrange()}});
+    $("#rdef").onclick=()=>{localStorage.removeItem(ORDKEY);drawNav();arrange()};
+  }
   function show(id){
-    location.hash=id;nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+    cur=id;location.hash=id;nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
     const m=$("#main");m.innerHTML="";const t=tabs.find(x=>x[0]===id)||tabs[0];t[2](m);window.scrollTo(0,0);
   }
   window.__show=show;
-  show((location.hash||"").slice(1)||"waiting");
+  drawNav();
+  show((location.hash||"").slice(1)||getOrder()[0]);
 }
 function tabWaiting(m){
   const w=DATA.waiting,n=w.filter(x=>x.tony).length;
-  m.innerHTML=`<h2>Waiting on Josh</h2><div class="banner"><b>${n}</b> things for Tony are listed first. Tony's list is top priority.</div><div class="ctl"><input type="search" id="wq" placeholder="Search"><select id="wf"><option value="all">All</option><option value="tony">Tony only</option><option value="other">Everything else</option></select></div><div id="wl"></div>`;
+  m.innerHTML=`<h2>Waiting on Josh</h2><div class="banner"><b>${n}</b> things for Tony are listed first. Tony comes first.</div><div class="ctl"><input type="search" id="wq" placeholder="Search"><select id="wf"><option value="all">All</option><option value="tony">Tony only</option><option value="other">Everything else</option></select></div><div id="wl"></div>`;
   const draw=()=>{const q=$("#wq").value.toLowerCase(),f=$("#wf").value;
     $("#wl").innerHTML=w.filter(x=>(f==="all"||(f==="tony")===x.tony)&&(x.what+x.frm).toLowerCase().includes(q)).map(x=>`<div class="card w ${x.tony?"tony":""}"><small>${esc(x.frm)}</small>${linkText(x.what)}</div>`).join("")||'<div class="card">Nothing matches.</div>'};
   $("#wq").oninput=draw;$("#wf").onchange=draw;draw();
 }
 function tabTony(m){
   const T=DATA.tony,its=T.items;const cnt=s=>its.filter(i=>i.status===s).length;
-  m.innerHTML=`<h2>Tony's Task List</h2><div class="banner"><b>Top priority.</b> ${md(T.why||"")}<div class="kv" style="color:#fff">${(T.contacts||[]).map(c=>esc(c[0])+": <a style='color:#ffd166' class='tel' href='tel:+1"+digits(c[1]).slice(-10)+"'>"+esc(c[1])+"</a>").join(" &nbsp; ")}</div></div><div class="metrics" id="tm"></div><details class="card" open><summary><b>Biggest risks</b></summary><div style="margin-top:6px">${T.risks.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details><div id="tt"></div><details class="card"><summary><b>What I could not check</b></summary><div style="margin-top:6px">${T.limits.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details>`;
+  m.innerHTML=`<h2>Tony's Tasks</h2><div class="banner"><b>Top priority.</b> ${md(T.why||"")}<div class="kv" style="color:#fff">${(T.contacts||[]).map(c=>esc(c[0])+": <a style='color:#ffd166' class='tel' href='tel:+1"+digits(c[1]).slice(-10)+"'>"+esc(c[1])+"</a>").join(" &nbsp; ")}</div></div><div class="metrics" id="tm"></div><details class="card" open><summary><b>Biggest risks</b></summary><div style="margin-top:6px">${T.risks.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details><div id="tt"></div><details class="card"><summary><b>What I could not check</b></summary><div style="margin-top:6px">${T.limits.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details>`;
   const st=["Overdue","In Progress","Not Started","Unclear","Done"];
   let tb;
   const mm=$("#tm");mm.innerHTML=st.map(s=>`<button class="m" data-s="${s}"><b>${cnt(s)}</b><span>${s}</span></button>`).join("");
   mm.querySelectorAll("button").forEach(b=>b.onclick=()=>{const on=b.classList.contains("on");mm.querySelectorAll("button").forEach(x=>x.classList.remove("on"));if(!on)b.classList.add("on");tb.setFilter(on?"all":b.dataset.s)});
   tb=table($("#tt"),its,[
     {k:"rank",h:"Priority",r:i=>pill(i.status),v:i=>i.rank},
-    {k:"id",h:"ID",r:i=>`<b>${esc(i.id)}</b>`},
     {k:"title",h:"Task",main:true,r:i=>esc(i.title)},
     {k:"due",h:"Due",r:i=>esc((i.due||"").slice(0,80))},
-    {k:"asked",h:"Asked",r:i=>esc(i.asked)},
+    {k:"asked",h:"Asked",r:i=>esc((i.asked||"").split(/\.\s/)[0].replace(/\.$/,""))},
     {k:"owner",h:"Owner",r:i=>esc((i.owner||"").slice(0,60))}],
    {filter:{label:"Status",get:i=>i.status,options:st},sort:"rank",
-    search:i=>[i.id,i.title,i.words,i.detail,i.next,i.owner,i.due].join(" "),
-    detail:i=>`${i.words?`<div class="kv"><b>Tony's words:</b> ${linkText(i.words)}</div>`:""}<div class="kv"><b>Status:</b> ${linkText(i.detail)}</div><div class="kv"><b>Next step:</b> ${linkText(i.next)}</div><div class="kv"><b>Owner:</b> ${esc(i.owner)}</div><div class="kv"><b>Due:</b> ${esc(i.due)}</div>`});
+    search:i=>[i.title,i.words,i.detail,i.next,i.owner,i.due].join(" "),
+    detail:i=>`${i.words?`<div class="kv"><b>Tony's words:</b> ${linkText(i.words)}</div>`:""}<div class="kv"><b>Status:</b> ${linkText(i.detail)}</div><div class="kv"><b>Next step:</b> ${linkText(i.next)}</div><div class="kv"><b>Asked:</b> ${linkText(i.asked)}</div><div class="kv"><b>Owner:</b> ${esc(i.owner)}</div><div class="kv"><b>Due:</b> ${esc(i.due)}</div>`});
   const h=document.createElement("div");h.className="cnt";h.textContent="Tap a task to open the details. "+(T.built?"List built "+T.built+".":"");$("#tt").prepend(h);
 }
 function tabPermits(m){
   const P=DATA.permits;
-  m.innerHTML=`<h2>Collin Sale Permits</h2><div class="metrics"><div class="m"><b>${P.length}</b><span>Permits</span></div><div class="m"><b>${P.filter(x=>x.phone).length}</b><span>With a phone</span></div><div class="m"><b>${P.filter(x=>!x.phone).length}</b><span>No phone</span></div><div class="m"><b>${P.filter(x=>x.estate).length}</b><span>Estate</span></div></div><div id="pt"></div>`;
-  table($("#pt"),P,[{k:"address",h:"Address",main:true},{k:"person",h:"Person"},{k:"phone",h:"Phone",r:r=>tels(r.phone)},{k:"estate",h:"Estate",r:r=>r.estate?pill("Estate"):""}],
-   {filter:{label:"Show",get:r=>(r.phone?"Has phone":"No phone")+(r.estate?" / Estate":""),options:null},search:r=>[r.address,r.person,r.phone].join(" ")});
+  const L=DATA.permit_links||{};
+  m.innerHTML=`<h2>Collin Sale Permits</h2><div class="lnk">${A(L.distress,"Open the distress check (Google Sheet)")}${A(L.sheet,"Open the permit list (Google Sheet)")}</div><div class="cnt">Tap a row for the distress details. Sorted by distress score, highest first.</div><div class="metrics"><div class="m"><b>${P.length}</b><span>Permits</span></div><div class="m"><b>${P.filter(x=>x.phone).length}</b><span>With a phone</span></div><div class="m"><b>${P.filter(x=>!x.phone).length}</b><span>No phone</span></div><div class="m"><b>${P.filter(x=>x.estate).length}</b><span>Estate</span></div></div><div id="pt"></div>`;
+  table($("#pt"),P,[{k:"score",h:"Distress",r:r=>r.score==null?"":`<b>${r.score}</b>`,v:r=>r.score==null?"":r.score},{k:"address",h:"Address",main:true,r:r=>A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r.address+", TX"),r.address)},{k:"person",h:"Person"},{k:"phone",h:"Phone",r:r=>tels(r.phone)},{k:"estate",h:"Estate",r:r=>r.estate?pill("Estate"):""}],
+   {filter:{label:"Show",get:r=>(r.phone?"Has phone":"No phone")+(r.estate?" / Estate":""),options:null},sort:"score",desc:true,search:r=>[r.address,r.person,r.phone,r.distress].join(" "),
+    detail:r=>`<div class="kv"><b>Distress signals:</b> ${linkText(r.distress||"None found")}</div>`});
+}
+function tabPools(m){
+  const P=DATA.pools||[],I=DATA.pool_info||{};const c=I.conf||{};
+  m.innerHTML=`<h2>Green Pools (test run: Plano 75023)</h2><div class="banner"><b>Waiting on you:</b> ${esc(I.waiting||"")}</div><div class="lnk">${A(I.link,"Open the full list (Google Sheet)")}</div><div class="metrics"><div class="m"><b>${P.length}</b><span>Likely green or murky</span></div><div class="m"><b>${c.high||0}</b><span>High confidence</span></div><div class="m"><b>${c.medium||0}</b><span>Medium</span></div><div class="m"><b>${(I.found||0).toLocaleString()}</b><span>Pools checked</span></div></div><div class="cnt">From free aerial photos taken ${esc(I.photos||"")}, checked against ${(I.parcels||0).toLocaleString()} parcels. Tap a row for the owner's mailing address and what the photo showed.</div><div id="gp"></div>`;
+  table($("#gp"),P,[{k:"conf",h:"Confidence",r:r=>pill(r.conf),v:r=>({High:0,Medium:1,Low:2})[r.conf]},{k:"address",h:"Address",main:true,r:r=>A(r.map,r.address)},{k:"owner",h:"Owner"},{k:"built",h:"Built"},{k:"absentee",h:"Absentee"},{k:"sold",h:"Sold since photo"}],
+   {filter:{label:"Confidence",get:r=>r.conf,options:["High","Medium","Low"]},sort:"conf",search:r=>[r.address,r.owner,r.note,r.mailing].join(" "),
+    detail:r=>`<div class="kv"><b>Photo:</b> ${esc(r.note||"")}</div><div class="kv"><b>Owner mails to:</b> ${esc(r.mailing)}</div><div class="kv"><b>Last deed:</b> ${esc(r.last_deed||"")}${r.value?" &nbsp; <b>Value:</b> $"+esc(r.value):""}</div><div class="kv">${A(r.map,"See it on Google Maps")}</div>`});
 }
 function tabNotes(m){
   const N=DATA.notes;
   m.innerHTML=`<h2>NOTES Craigslist prospects</h2><div class="metrics"><div class="m"><b>${N.length}</b><span>Prospects</span></div><div class="m"><b>${N.filter(x=>/^Needs/.test(x.status)).length}</b><span>Need your Reply click</span></div><div class="m"><b>${N.filter(x=>/^Emailed/.test(x.status)).length}</b><span>Emailed</span></div><div class="m"><b>${N.filter(x=>/exted/.test(x.status)).length}</b><span>Texted</span></div></div><div id="nt"></div>`;
-  table($("#nt"),N,[{k:"lead",h:"Lead",main:true},{k:"city",h:"City"},{k:"status",h:"Status",r:r=>/^Needs/.test(r.status)?'<span class="pill p-warn">'+esc(r.status)+"</span>":esc(r.status)},{k:"url",h:"Post",r:r=>r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open</a>`:""}],
-   {filter:{label:"Status",get:r=>r.status},search:r=>[r.lead,r.city,r.status].join(" ")});
+  table($("#nt"),N,[{k:"desc",h:"Post",main:true,r:r=>r.url?A(r.url,r.desc||r.city):esc(r.desc)},{k:"city",h:"City"},{k:"status",h:"Status",r:r=>/^Needs/.test(r.status)?'<span class="pill p-warn">'+esc(r.status)+"</span>":esc(r.status)}],
+   {filter:{label:"Status",get:r=>r.status},search:r=>[r.desc,r.city,r.status].join(" ")});
 }
 function tabAll(m){
-  m.innerHTML=`<h2>All lists, bots and projects</h2><div id="wt"></div><h2 style="margin-top:20px">Cloud copies</h2><div id="lk"></div><h2 style="margin-top:20px">Bots</h2><div id="bt"></div><h2 style="margin-top:20px">All workspace folders</h2><div id="ft"></div>`;
-  table($("#wt"),DATA.workstreams,[{k:"name",h:"Workstream",main:true},{k:"status",h:"Status",r:r=>pill(r.status)},{k:"updated",h:"Last updated"},{k:"headline",h:"Latest numbers"},{k:"what",h:"What it is"},{k:"path",h:"Where it lives"}],
+  m.innerHTML=`<h2>All lists, bots and projects</h2><div id="wt"></div><h2 style="margin-top:20px">Cloud copies</h2><div id="lk"></div><h2 style="margin-top:20px">Bots</h2><div id="bt"></div>`;
+  table($("#wt"),DATA.workstreams,[{k:"name",h:"Workstream",main:true},{k:"status",h:"Status",r:r=>pill(r.status)},{k:"updated",h:"Last updated"},{k:"headline",h:"Latest numbers"},{k:"what",h:"What it is"},{k:"link",h:"File",r:r=>r.link&&r.link[1]?A(r.link[1],r.link[0]):""}],
    {filter:{label:"Status",get:r=>r.status},sort:"updated",desc:true,search:r=>Object.values(r).join(" ")});
   $("#lk").innerHTML=DATA.links.map(l=>`<div class="card"><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></div>`).join("");
   table($("#bt"),DATA.bots,[{k:"bot",h:"Bot",main:true},{k:"does",h:"What it does"}],{search:r=>r.bot+r.does});
-  table($("#ft"),DATA.folders,[{k:"folder",h:"Folder",main:true},{k:"updated",h:"Last updated"}],{sort:"updated",desc:true,search:r=>r.folder});
 }
 function tabReports(m){
   m.innerHTML=`<h2>Recent reports and audits</h2><div id="rt"></div>`;
-  table($("#rt"),DATA.reports,[{k:"updated",h:"Updated",r:r=>esc(r.updated)},{k:"bot",h:"From"},{k:"title",h:"Report",main:true},{k:"file",h:"File"}],
+  table($("#rt"),DATA.reports,[{k:"updated",h:"Updated",r:r=>esc(r.updated)},{k:"bot",h:"From"},{k:"title",h:"Report",main:true},{k:"link",h:"Open",r:r=>A(r.link,"Google Doc")}],
    {filter:{label:"From",get:r=>r.bot},sort:"updated",desc:true,search:r=>r.title+" "+r.body+" "+r.file,
-    detail:r=>r.body?`<pre class="md">${esc(r.body)}</pre>`:`<div class="kv">Full text is not published here. File: ${esc(r.file)} on the box.</div>`});
+    detail:r=>r.body?`<pre class="md">${esc(r.body)}</pre>`:(r.link?`<div class="kv">${A(r.link,"Open the full report (Google Doc)")}</div>`:`<div class="kv">Full text isn't published here.</div>`)});
 }
 (async()=>{ if(!(await tryStored())) $("#pw").focus(); })();
 </script></body></html>
