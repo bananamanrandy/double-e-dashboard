@@ -147,6 +147,17 @@ a.btn:hover{filter:brightness(1.1)}
 .wrow{cursor:pointer;padding:14px 16px}.wrow:hover{border-color:rgba(90,200,255,.6)}
 .wrow .wt{font-size:17px;font-weight:800;color:#fff;margin:2px 0 4px;line-height:1.3}
 .next{cursor:pointer}
+.ck{flex:0 0 44px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;vertical-align:middle}
+.ck i{width:20px;height:20px;border:2px solid rgba(120,190,255,.7);border-radius:6px;display:block;position:relative}
+.ck.on i{background:var(--acc);border-color:var(--acc)}
+.ck.on i::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #04112e;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.done{opacity:.45}.done .wt,.done td.main,.done>b,.done .t8a{text-decoration:line-through}
+.hd{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);min-height:44px;cursor:pointer;white-space:nowrap}
+.hd input{width:16px;height:16px;min-height:0;margin:0}
+.wrow{position:relative;padding-right:56px}.wrow>.ck{position:absolute;top:6px;right:6px}
+td.ckc{width:48px;padding:0 0 0 4px;vertical-align:middle}
+.t8{position:relative;padding-right:50px}.t8>.ck{position:absolute;top:-6px;right:-4px}
+@media(max-width:640px){tr{position:relative}td.ckc{position:absolute;top:2px;right:2px;width:auto;padding:0}td.main{padding-right:50px}}
 .back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;color:var(--acc);font-weight:700;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;padding:0}
 @media(max-width:1100px){.hc{grid-column:span 6}.hc.big{grid-column:span 12}.hc.wide{grid-column:span 12;flex-direction:row;min-height:300px}.hc.wide .art{flex:0 0 46%;order:2;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}.hc.wide .tx{padding:22px 8px 20px 22px}}
 @media(max-width:700px){main{padding:12px}.home{gap:14px}.hc,.hc.big,.hc.wide{grid-column:span 12;flex-direction:column;min-height:0}
@@ -212,12 +223,23 @@ function tels(s){ if(!s) return ""; return String(s).split(/\s*\/\s*/).map(x=>{c
 function pill(s){const c="p-"+String(s).toLowerCase().replace(/[^a-z]/g,"");return `<span class="pill ${c}">${esc(s)}</span>`}
 function linkText(s){ return md(s).replace(/(\(?\d{3}\)?[ -]\d{3}-\d{4})/g,(m)=>{const d=digits(m);return d.length==10?`<a class="tel" href="tel:+1${d}">${m}</a>`:m}); }
 
+/* ---------- check-off (saved on this device) ---------- */
+const DONE=(()=>{try{return JSON.parse(localStorage.getItem("dee_done")||"{}")}catch(e){return {}}})();
+const isDone=k=>!!DONE[k];
+function setDone(k,v){if(v)DONE[k]=Date.now();else delete DONE[k];localStorage.setItem("dee_done",JSON.stringify(DONE))}
+const hidden=s=>localStorage.getItem("dee_hide_"+s)==="1";
+const ckBtn=k=>`<button type="button" class="ck${isDone(k)?" on":""}" data-ck="${esc(k)}" aria-label="${isDone(k)?"Mark not done":"Mark done"}" aria-pressed="${isDone(k)}"><i></i></button>`;
+const hideTg=s=>`<label class="hd"><input type="checkbox" data-hide="${s}" ${hidden(s)?"checked":""}> Hide done</label>`;
+const wkey=x=>"w:"+String(splitItem(x)[0]).slice(0,80);
+function reDraw(el){while(el&&!el.__draw)el=el.parentElement;if(el)el.__draw();else{const y=scrollY;window.__show((location.hash||"#home").slice(1));scrollTo(0,y)}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.ck;setDone(k,!isDone(k));reDraw(b)},true);
+document.addEventListener("change",e=>{const t=e.target.closest("[data-hide]");if(!t)return;localStorage.setItem("dee_hide_"+t.dataset.hide,t.checked?"1":"0");reDraw(t)});
 /* generic table: cols [{k,h,r?(row)->html,v?(row)->sortval, main?}], opts {filter:{label,get,options?}, search(row)->text, detail(row)->html, sort:k, desc} */
 function table(host,rows,cols,o={}){
   let q="",f="all",sk=o.sort||cols[0].k,desc=!!o.desc,open=new Set();
   const root=document.createElement("div");host.appendChild(root);
   const opts=o.filter?(o.filter.options||[...new Set(rows.map(o.filter.get))].filter(Boolean).sort()):[];
-  root.innerHTML=`<div class="ctl"><input type="search" placeholder="Search" aria-label="Search">${o.filter?`<select aria-label="Filter"><option value="all">${esc(o.filter.label)}: all</option>${opts.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:""}<select class="sortsel" aria-label="Sort">${cols.map(c=>`<option value="${c.k}">Sort: ${esc(c.h)}</option>`).join("")}</select><select class="dirsel"><option value="a">Ascending</option><option value="d">Descending</option></select></div><div class="cnt"></div><div class="tbl"></div>`;
+  root.innerHTML=`<div class="ctl"><input type="search" placeholder="Search" aria-label="Search">${o.filter?`<select aria-label="Filter"><option value="all">${esc(o.filter.label)}: all</option>${opts.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:""}<select class="sortsel" aria-label="Sort">${cols.map(c=>`<option value="${c.k}">Sort: ${esc(c.h)}</option>`).join("")}</select><select class="dirsel"><option value="a">Ascending</option><option value="d">Descending</option></select>${o.check?hideTg(o.hideKey):""}</div><div class="cnt"></div><div class="tbl"></div>`;
   const $q=root.querySelector("input"),$f=root.querySelector("select:not(.sortsel):not(.dirsel)"),$s=root.querySelector(".sortsel"),$d=root.querySelector(".dirsel"),$t=root.querySelector(".tbl"),$c=root.querySelector(".cnt");
   $s.value=sk;$d.value=desc?"d":"a";
   function draw(){
@@ -227,16 +249,17 @@ function table(host,rows,cols,o={}){
       if(x===""&&y!=="")return 1;if(y===""&&x!=="")return -1;
       const c=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});
       return (desc?-c:c)||a[1]-b[1]}).map(x=>x[0]);
+    if(o.check){const K=o.check;if(hidden(o.hideKey))rs=rs.filter(r=>!isDone(K(r)));rs=[...rs.filter(r=>!isDone(K(r))),...rs.filter(r=>isDone(K(r)))]}
     $c.textContent=rs.length+" of "+rows.length;
-    $t.innerHTML=`<table><thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.k===sk?"s"+(desc?" d":""):""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rs.map((r,i)=>{const id="r"+rows.indexOf(r);
-      return `<tr class="${o.detail?"click":""}" data-i="${id}">${cols.map(c=>`<td data-l="${esc(c.h)}" class="${c.main?"main":""}">${c.r?c.r(r):esc(r[c.k])}</td>`).join("")}</tr>`+(o.detail&&open.has(id)?`<tr class="det"><td colspan="${cols.length}">${o.detail(r)}</td></tr>`:"")}).join("")}</tbody></table>`;
-    $t.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sk===k)desc=!desc;else{sk=k;desc=false}$s.value=sk;$d.value=desc?"d":"a";draw()});
-    if(o.detail)$t.querySelectorAll("tr.click").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a"))return;const id=tr.dataset.i;open.has(id)?open.delete(id):open.add(id);draw()});
+    $t.innerHTML=`<table><thead><tr>${o.check?"<th></th>":""}${cols.map(c=>`<th data-k="${c.k}" class="${c.k===sk?"s"+(desc?" d":""):""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rs.map((r,i)=>{const id="r"+rows.indexOf(r);
+      return `<tr class="${o.detail?"click":""}${o.check&&isDone(o.check(r))?" done":""}" data-i="${id}">${o.check?`<td class="ckc">${ckBtn(o.check(r))}</td>`:""}${cols.map(c=>`<td data-l="${esc(c.h)}" class="${c.main?"main":""}">${c.r?c.r(r):esc(r[c.k])}</td>`).join("")}</tr>`+(o.detail&&open.has(id)?`<tr class="det"><td colspan="${cols.length+(o.check?1:0)}">${o.detail(r)}</td></tr>`:"")}).join("")}</tbody></table>`;
+    $t.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sk===k)desc=!desc;else{sk=k;desc=false}$s.value=sk;$d.value=desc?"d":"a";draw()});
+    if(o.detail)$t.querySelectorAll("tr.click").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a,button"))return;const id=tr.dataset.i;open.has(id)?open.delete(id):open.add(id);draw()});
   }
   $q.oninput=()=>{q=$q.value.trim().toLowerCase();draw()};
   if($f)$f.onchange=()=>{f=$f.value;draw()};
   $s.onchange=()=>{sk=$s.value;draw()};$d.onchange=()=>{desc=$d.value==="d";draw()};
-  draw();
+  root.__draw=draw;draw();
   return {setFilter(v){f=v;if($f)$f.value=v;draw()}};
 }
 
@@ -297,7 +320,8 @@ function tonyStats(){const its=DATA.tony.items;const over=its.filter(i=>i.status
   return {its,over,open:its.filter(i=>OPEN_ST(i.status)).length,next:nd}}
 const firstSent=s=>String(s||"").split(/\.\s/)[0].replace(/\.$/,"");
 const boldPart=s=>{const m=String(s).match(/\*\*(.+?)\*\*/);return m?m[1]:firstSent(String(s).replace(/\[([^\]]+)\]\([^)]+\)/g,"$1"))};
-function waitSorted(){return DATA.waiting.slice().sort((a,b)=>(b.tony?1:0)-(a.tony?1:0))}
+function waitSorted(){return DATA.waiting.slice().sort((a,b)=>(isDone(wkey(a))?1:0)-(isDone(wkey(b))?1:0)||(b.tony?1:0)-(a.tony?1:0))}
+const waitOpen=()=>waitSorted().filter(x=>!isDone(wkey(x)));
 function topPermit(){return DATA.permits.filter(p=>p.phone).sort((a,b)=>(b.score==null?-99:b.score)-(a.score==null?-99:a.score))[0]}
 const telA=(ph,lab)=>{const d=digits(String(ph).split("/")[0]);return d.length>=10?`<a class="tel" href="tel:+1${d.slice(-10)}">${esc(lab||String(ph).split("/")[0].trim())}</a>`:esc(ph)};
 const CHAT=()=>["Answer Dave in chat",DATA.chat||"grokbot://app/v1/agent?id=e2b16133-ba8d-438b-ad93-bcb46764c842"];
@@ -316,7 +340,7 @@ const NEXT={
  tony(){const S=tonyStats(),T=DATA.tony,c=T.contacts[0];return {urg:S.over.length>0,big:`Call Tony first: ${telA(c[1])}`,
    sub:`${T.note?esc(T.note)+" ":""}His HighLevel has Do Not Disturb on until he gives the OK, so that one call clears his top 8. ${S.over.length?`<span class="urgtxt">${S.over.length} overdue:</span> ${S.over.map(i=>esc(i.title)).join("; ")}.`:""}`,
    btns:actBtn(["Call Tony "+c[1],"tel:+1"+digits(c[1]).slice(-10)],0)+(S.over.length?`<button class="btn amb" data-act="tonyOverdue">Show the ${S.over.length} overdue →</button>`:"")+(T.calls_sheet?actBtn(["Open Tony - ALL Calls Josh Needs To Make",T.calls_sheet],1):"")}},
- waiting(){const w=waitSorted()[0];if(!w)return null;const [t,b]=splitItem(w);return {urg:!!w.tony&&/^\*\*Overdue/.test(w.what),big:esc(t),sub:linkText(b),btns:acts(itemActs(w))}},
+ waiting(){const w=waitOpen()[0];if(!w)return null;const [t,b]=splitItem(w);return {urg:!!w.tony&&/^\*\*Overdue/.test(w.what),big:esc(t),sub:linkText(b),btns:acts(itemActs(w))}},
  permits(){const p=topPermit();if(!p)return null;return {big:`Call ${esc(p.person||"the owner")} at ${telA(p.phone)}`,sub:`${A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address+", TX"),p.address)}${p.score!=null?" &middot; distress score "+esc(p.score):""}${p.estate?" &middot; estate":""}. Highest-scoring permit with a phone.`,btns:actBtn(["Call "+(p.person||"the owner"),"tel:+1"+digits(String(p.phone).split("/")[0]).slice(-10)],0)+actBtn(["Open the map","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address+", TX")],1)+(DATA.permit_links&&DATA.permit_links.sheet?actBtn(["Open the permit list (Sheet)",DATA.permit_links.sheet],1):"")}},
  pools(){const I=DATA.pool_info||{};return {big:"Your go or no-go on the full Collin County run",sub:esc(I.waiting||""),btns:acts([CHAT(),["Open the full list (Sheet)",I.link]])}},
  notes(){const n=DATA.notes.filter(x=>/^Needs/.test(x.status)&&x.url);if(!n.length)return null;return {big:`Tap Reply on ${n.length} Craigslist owner-finance post${n.length>1?"s":""}`,sub:"Craigslist needs you to click Reply yourself, then NOTES sends the first email: "+n.map(x=>A(x.url,(x.city?x.city+": ":"")+(x.desc||"post"))).join("; ")+".",btns:acts([["Open the first post",n[0].url]])}},
@@ -324,7 +348,7 @@ const NEXT={
  reports(){const r=DATA.reports[0];if(!r)return null;return {big:"Newest: "+esc(r.title),sub:esc(r.bot)+" &middot; "+esc(r.updated)+(r.link?" &middot; "+A(r.link,"Open the Google Doc"):"")+". Tap any row below for the full text.",btns:r.link?acts([["Open the newest report (Doc)",r.link]]):actBtn(["Answer Dave in chat",CHAT()[1]],0)}}
 };
 function homeView(m,order,tabs){
-  const S=tonyStats(),T=DATA.tony,W=waitSorted(),wt=W.filter(x=>x.tony).length,P=DATA.permits,N=DATA.notes,needs=N.filter(x=>/^Needs/.test(x.status)).length,
+  const S=tonyStats(),T=DATA.tony,W=waitOpen(),wt=W.filter(x=>x.tony).length,P=DATA.permits,N=DATA.notes,needs=N.filter(x=>/^Needs/.test(x.status)).length,
     wsw=DATA.workstreams.filter(x=>/waiting on josh/i.test(x.status)).length,R=DATA.reports,tp=topPermit(),I=DATA.pool_info||{};
   const card=(id,cls,title,att,go)=>`<div class="hc ${cls}" role="link" tabindex="0" data-go="${id}" aria-label="Open ${esc(title)}"><div class="art" style="background-image:url('art/${id==="all"?"bots":id}.webp')"></div><div class="tx"><h3>${title}</h3>${att}<div class="go">${go} \u2192</div></div></div>`;
   const C={
@@ -351,15 +375,16 @@ function homeView(m,order,tabs){
 }
 function tabWaiting(m){
   const w=DATA.waiting,n=w.filter(x=>x.tony).length;
-  m.innerHTML=`<h2>Waiting on Josh</h2>${n?`<div class="banner"><b>${n}</b> things for Tony are listed first. Tony comes first.</div>`:""}<div class="ctl"><input type="search" id="wq" placeholder="Search"><select id="wf"><option value="all">All</option><option value="tony">Tony only</option><option value="other">Everything else</option></select></div><div id="wl"></div>`;
+  m.innerHTML=`<h2>Waiting on Josh</h2>${n?`<div class="banner"><b>${n}</b> things for Tony are listed first. Tony comes first.</div>`:""}<div class="ctl"><input type="search" id="wq" placeholder="Search"><select id="wf"><option value="all">All</option><option value="tony">Tony only</option><option value="other">Everything else</option></select>${hideTg("waiting")}</div><div id="wl"></div>`;
   const draw=()=>{const q=$("#wq").value.toLowerCase(),f=$("#wf").value;
-    $("#wl").innerHTML=waitSorted().filter(x=>(f==="all"||(f==="tony")===x.tony)&&(x.what+x.frm).toLowerCase().includes(q)).map(x=>{const [t,b]=splitItem(x);return `<div class="card w wrow ${x.tony&&/^\*\*Overdue/.test(x.what)?"tony":""}"><small>${esc(x.frm)}</small><div class="wt">${esc(t)}</div>${b?`<div class="kv">${linkText(b)}</div>`:""}<div class="acts">${acts(itemActs(x))}</div></div>`}).join("")||'<div class="card">Nothing matches.</div>';
+    $("#wl").innerHTML=waitSorted().filter(x=>!(hidden("waiting")&&isDone(wkey(x)))).filter(x=>(f==="all"||(f==="tony")===x.tony)&&(x.what+x.frm).toLowerCase().includes(q)).map(x=>{const [t,b]=splitItem(x);return `<div class="card w wrow ${x.tony&&/^\*\*Overdue/.test(x.what)?"tony":""}${isDone(wkey(x))?" done":""}">${ckBtn(wkey(x))}<small>${esc(x.frm)}</small><div class="wt">${esc(t)}</div>${b?`<div class="kv">${linkText(b)}</div>`:""}<div class="acts">${acts(itemActs(x))}</div></div>`}).join("")||'<div class="card">Nothing matches.</div>';
     $("#wl").querySelectorAll(".wrow").forEach(r=>r.addEventListener("click",e=>{if(e.target.closest("a,button"))return;const f=r.querySelector(".acts a");f&&f.click()}))};
-  $("#wq").oninput=draw;$("#wf").onchange=draw;draw();
+  $("#wl").__draw=draw;$("#wq").oninput=draw;$("#wf").onchange=draw;draw();
 }
 function tabTony(m){
   const T=DATA.tony,its=T.items;const cnt=s=>its.filter(i=>i.status===s).length;
-  const t8row=r=>`<div class="kv" style="margin-top:10px"><a href="${r.map}" target="_blank"><b>${esc(r.addr)}</b></a> <small>map</small><br><b>Call:</b> ${esc(r.who)}<br><b>Phones:</b> ${r.phones.length?r.phones.map(p=>`<a class="tel" href="tel:+1${digits(p).slice(0,10)}">${esc(p)}</a>`).join(' &middot; '):'No clean phone in HighLevel'}<br><b>Back taxes:</b> ${esc(r.tax)} &nbsp; <b>MAO light:</b> ${esc(r.mao)}<br>${esc(r.why)}</div>`;m.innerHTML=`<h2>Tony's Tasks</h2>${(T.top8||[]).length?`<div class="card" style="border-left:5px solid var(--acc)"><b>Call first: Tony's top 8 off-market houses</b><div class="kv">From <a href="${T.top8_email}" target="_blank">Tony's 11/25 email</a>, loaded in his HighLevel. Phones are the clean ones only (Do Not Call numbers left out). Tony's HighLevel notes say Do Not Disturb is on until he gives the OK, so call Tony first (<a class="tel" href="tel:+1${digits(T.contacts[0][1]).slice(-10)}">${esc(T.contacts[0][1])}</a>). Same list in <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a>.</div>${T.top8.map(t8row).join('')}</div>`:''}${(T.hl_more||[]).length?`<details class="card"><summary><b>${T.hl_more.length} more leads in the same HighLevel stage</b></summary>${T.hl_more.map(t8row).join('')}</details>`:''}<div class="banner"><b>Top priority.</b> ${md(T.why||"")}<div class="kv" style="color:#fff">${(T.contacts||[]).map(c=>esc(c[0])+": <a style='color:var(--acc)' class='tel' href='tel:+1"+digits(c[1]).slice(-10)+"'>"+esc(c[1])+"</a>").join(" &nbsp; ")}</div></div>${T.calls_sheet?`<div class="card"><b>Every call Tony needs you to make, in one sheet:</b> <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a></div>`:""}${(T.emails||[]).length?`<div class="card"><b>Tony's emails waiting on an answer</b>${T.emails.map(e=>`<div class="kv" style="margin-top:8px"><a href="${e.link}" target="_blank"><b>${esc(e.subject)}</b></a> <small>${esc(e.date)}</small><br>${esc(e.ask)}</div>`).join("")}</div>`:""}<div class="metrics" id="tm"></div><details class="card" open><summary><b>Biggest risks</b></summary><div style="margin-top:6px">${T.risks.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details><div id="tt"></div><details class="card"><summary><b>What I could not check</b></summary><div style="margin-top:6px">${T.limits.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details>`;
+  const t8k=r=>"c:"+r.addr,t8list=L=>{let a=L.filter(r=>!isDone(t8k(r)));const d=L.filter(r=>isDone(t8k(r)));return hidden("calls")?a:a.concat(d)};
+  const t8row=r=>`<div class="kv t8${isDone(t8k(r))?" done":""}" style="margin-top:10px">${ckBtn(t8k(r))}<a class="t8a" href="${r.map}" target="_blank"><b>${esc(r.addr)}</b></a> <small>map</small><br><b>Call:</b> ${esc(r.who)}<br><b>Phones:</b> ${r.phones.length?r.phones.map(p=>`<a class="tel" href="tel:+1${digits(p).slice(0,10)}">${esc(p)}</a>`).join(' &middot; '):'No clean phone in HighLevel'}<br><b>Back taxes:</b> ${esc(r.tax)} &nbsp; <b>MAO light:</b> ${esc(r.mao)}<br>${esc(r.why)}</div>`;m.innerHTML=`<h2>Tony's Tasks</h2>${(T.top8||[]).length?`<div class="card" style="border-left:5px solid var(--acc)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Call first: Tony's top 8 off-market houses</b>${hideTg("calls")}</div><div class="kv">From <a href="${T.top8_email}" target="_blank">Tony's 11/25 email</a>, loaded in his HighLevel. Phones are the clean ones only (Do Not Call numbers left out). Tony's HighLevel notes say Do Not Disturb is on until he gives the OK, so call Tony first (<a class="tel" href="tel:+1${digits(T.contacts[0][1]).slice(-10)}">${esc(T.contacts[0][1])}</a>). Same list in <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a>.</div>${t8list(T.top8).map(t8row).join('')}</div>`:''}${(T.hl_more||[]).length?`<details class="card"><summary><b>${T.hl_more.length} more leads in the same HighLevel stage</b></summary>${t8list(T.hl_more).map(t8row).join('')}</details>`:''}<div class="banner"><b>Top priority.</b> ${md(T.why||"")}<div class="kv" style="color:#fff">${(T.contacts||[]).map(c=>esc(c[0])+": <a style='color:var(--acc)' class='tel' href='tel:+1"+digits(c[1]).slice(-10)+"'>"+esc(c[1])+"</a>").join(" &nbsp; ")}</div></div>${T.calls_sheet?`<div class="card"><b>Every call Tony needs you to make, in one sheet:</b> <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a></div>`:""}${(T.emails||[]).length?`<div class="card"><b>Tony's emails waiting on an answer</b>${T.emails.map(e=>`<div class="kv" style="margin-top:8px"><a href="${e.link}" target="_blank"><b>${esc(e.subject)}</b></a> <small>${esc(e.date)}</small><br>${esc(e.ask)}</div>`).join("")}</div>`:""}<div class="metrics" id="tm"></div><details class="card" open><summary><b>Biggest risks</b></summary><div style="margin-top:6px">${T.risks.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details><div id="tt"></div><details class="card"><summary><b>What I could not check</b></summary><div style="margin-top:6px">${T.limits.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details>`;
   const st=["Overdue","In Progress","Not Started","Unclear","Answered","Done"];
   let tb;
   const mm=$("#tm");mm.innerHTML=st.map(s=>`<button class="m" data-s="${s}"><b>${cnt(s)}</b><span>${s}</span></button>`).join("");
@@ -371,7 +396,7 @@ function tabTony(m){
     {k:"asked",h:"Asked",r:i=>esc((i.asked||"").split(/\.\s/)[0].replace(/\.$/,""))},
     {k:"owner",h:"Owner",r:i=>esc((i.owner||"").slice(0,60))}],
    {filter:{label:"Status",get:i=>i.status,options:st},sort:"rank",
-    search:i=>[i.title,i.words,i.detail,i.next,i.owner,i.due].join(" "),
+    check:i=>"t:"+i.id,hideKey:"tony",search:i=>[i.title,i.words,i.detail,i.next,i.owner,i.due].join(" "),
     detail:i=>`${i.words?`<div class="kv"><b>Tony's words:</b> ${linkText(i.words)}</div>`:""}<div class="kv"><b>Status:</b> ${linkText(i.detail)}</div><div class="kv"><b>Next step:</b> ${linkText(i.next)}</div><div class="kv"><b>Asked:</b> ${linkText(i.asked)}</div><div class="kv"><b>Owner:</b> ${esc(i.owner)}</div><div class="kv"><b>Due:</b> ${esc(i.due)}</div>`});
   const h=document.createElement("div");h.className="cnt";h.textContent="Tap a task to open the details. "+(T.built?"List built "+T.built+".":"");$("#tt").prepend(h);
 }
@@ -380,7 +405,7 @@ function tabPermits(m){
   const L=DATA.permit_links||{};
   m.innerHTML=`<h2>Collin Sale Permits</h2><div class="lnk">${A(L.distress,"Open the distress check (Google Sheet)")}${A(L.sheet,"Open the permit list (Google Sheet)")}</div><div class="cnt">Tap a row for the distress details. Sorted by distress score, highest first.</div><div class="metrics"><div class="m"><b>${P.length}</b><span>Permits</span></div><div class="m"><b>${P.filter(x=>x.phone).length}</b><span>With a phone</span></div><div class="m"><b>${P.filter(x=>!x.phone).length}</b><span>No phone</span></div><div class="m"><b>${P.filter(x=>x.estate).length}</b><span>Estate</span></div></div><div id="pt"></div>`;
   table($("#pt"),P,[{k:"score",h:"Distress",r:r=>r.score==null?"":`<b>${r.score}</b>`,v:r=>r.score==null?"":r.score},{k:"address",h:"Address",main:true,r:r=>A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r.address+", TX"),r.address)},{k:"person",h:"Person"},{k:"phone",h:"Phone",r:r=>tels(r.phone)},{k:"estate",h:"Estate",r:r=>r.estate?pill("Estate"):""}],
-   {filter:{label:"Show",get:r=>(r.phone?"Has phone":"No phone")+(r.estate?" / Estate":""),options:null},sort:"score",desc:true,search:r=>[r.address,r.person,r.phone,r.distress].join(" "),
+   {filter:{label:"Show",get:r=>(r.phone?"Has phone":"No phone")+(r.estate?" / Estate":""),options:null},sort:"score",desc:true,check:r=>"p:"+r.address,hideKey:"permits",search:r=>[r.address,r.person,r.phone,r.distress].join(" "),
     detail:r=>`<div class="kv"><b>Distress signals:</b> ${linkText(r.distress||"None found")}</div>`});
 }
 function tabPools(m){
