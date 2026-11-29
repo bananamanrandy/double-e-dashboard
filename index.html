@@ -75,6 +75,7 @@ pre.md{white-space:pre-wrap;word-wrap:break-word;font:13px/1.45 ui-monospace,Men
 <nav id="nav"></nav></header>
 <main id="main"></main>
 </div>
+<script src="ideas.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -96,7 +97,7 @@ async function decrypt(keyHex,p){
 async function load(){ if(!ENC){const r=await fetch("payload.enc.json?"+Date.now(),{cache:"no-store"});ENC=await r.json();} return ENC; }
 async function tryStored(){
   const k=localStorage.getItem(KEYNAME); if(!k) return false;
-  try{ const p=await load(); start(await decrypt(k,p)); return true;}catch(e){ localStorage.removeItem(KEYNAME); return false;}
+  try{ const p=await load(); const d=await decrypt(k,p); window.DEE_IDEAS&&DEE_IDEAS.init(k,p.salt); start(d); return true;}catch(e){ localStorage.removeItem(KEYNAME); return false;}
 }
 $("#lf").addEventListener("submit",async e=>{
   e.preventDefault(); $("#err").textContent="Checking..."; 
@@ -104,6 +105,7 @@ $("#lf").addEventListener("submit",async e=>{
     const p=await load(); const kh=await deriveHex($("#pw").value,p);
     const data=await decrypt(kh,p);
     if($("#rem").checked) localStorage.setItem(KEYNAME,kh);
+    window.DEE_IDEAS&&DEE_IDEAS.init(kh,p.salt);
     $("#pw").value=""; start(data);
   }catch(x){ $("#err").textContent="Wrong password."; }
 });
@@ -151,6 +153,8 @@ function start(d){
   DATA=d;$("#lock").classList.add("hide");$("#app").classList.remove("hide");
   $("#upd").textContent="Last updated "+d.built+" (data as of "+d.generated+")";
   const tabs=[["waiting","Waiting on Josh",tabWaiting],["tony","Tony's Task List",tabTony,"tony"],["permits","Collin Sale Permits",tabPermits],["notes","NOTES Prospects",tabNotes],["all","All lists & bots",tabAll],["reports","Reports & audits",tabReports]];
+  if(window.tabIdeas) tabs.splice(2,0,["ideas","Ideas Parking Lot",window.tabIdeas]);
+  if(window.DEE_IDEAS) DEE_IDEAS.sync("Josh").catch(()=>{});
   const nav=$("#nav");nav.innerHTML="";
   tabs.forEach(([id,label,fn,cls])=>{const b=document.createElement("button");b.textContent=label;if(cls)b.className=cls;b.dataset.id=id;b.onclick=()=>show(id);nav.appendChild(b)});
   function show(id){
