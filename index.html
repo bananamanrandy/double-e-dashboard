@@ -1,184 +1,101 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#060d24">
+<meta name="theme-color" content="#14213d">
 <title>Double E Command Center</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--ink:#16202c;--mut:#5b6775;--line:#dde1e6;--brand:#14213d;--acc:#fca311;--red:#c62828;--grn:#2e7d32;--amb:#b26a00;--blu:#1565c0}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+:root{--bg:#f3f5f8;--card:#fff;--ink:#142033;--mut:#3e4d61;--line:#d5dce6;--brand:#14213d;--acc:#f0a202;--hold-bg:#fff4d6;--hold:#6b4300;--ok-bg:#e3f6e8;--ok:#0f6b32;--vet-bg:#e7f0fb;--vet:#0d47a1;--neutral-bg:#e8edf3;--sticky:7.6rem}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:var(--blu)}
-header{background:var(--brand);color:#fff;padding:12px 14px calc(8px);position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:18px}header .sub{font-size:12px;opacity:.85}
-header .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-header button{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:6px;padding:4px 9px;font-size:12px}
-nav{display:flex;overflow-x:auto;gap:6px;padding:8px 0 4px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
-nav button{flex:0 0 auto;background:#ffffff1f;color:#fff;border:0;border-radius:18px;padding:7px 13px;font-size:14px;white-space:nowrap}
-nav button.on{background:var(--acc);color:#14213d;font-weight:700}
-nav button.tony.on{background:#ffd166}
-main{max-width:1100px;margin:0 auto;padding:12px}
-h2{margin:6px 0 10px;font-size:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px}
-.m{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.m b{display:block;font-size:22px}.m span{font-size:12px;color:var(--mut)}
-.m.on{outline:2px solid var(--acc)}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.ctl input,.ctl select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
-.ctl input{flex:1 1 180px}.ctl select{flex:0 1 auto}
-.cnt{font-size:12px;color:var(--mut);margin:0 0 6px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
-th{background:#eef0f3;cursor:pointer;user-select:none;white-space:nowrap;font-size:13px}
-th.s::after{content:" \25B2"}th.s.d::after{content:" \25BC"}
-tr.click{cursor:pointer}tr.det td{background:#fafbfc}
-.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600;background:#e8eaed;color:#333;white-space:nowrap}
-.p-overdue,.p-danger{background:#fde4e4;color:var(--red)}.p-inprogress,.p-warn,.p-indev{background:#fff1d6;color:var(--amb)}
-.p-done,.p-ok,.p-runningdaily{background:#e0f3e2;color:var(--grn)}.p-waitingonjosh{background:#fff1d6;color:var(--amb)}.p-unclear{background:#e8eaed}
-.p-notstarted{background:#e3ecfa;color:var(--blu)}
-.tel{display:inline-block;padding:2px 0;font-weight:600;text-decoration:none}
-.tel::before{content:"\260E\FE0F ";font-size:12px}
-.w{border-left:5px solid var(--line)}.w.tony{border-left-color:var(--red);background:#fff8f8}
-.w small{color:var(--mut);display:block;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.04em}
-.kv{margin:4px 0;font-size:14px}.kv b{color:var(--mut);font-weight:600}
-pre.md{white-space:pre-wrap;word-wrap:break-word;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:0;max-height:70vh;overflow:auto}
-.banner{background:#14213d;color:#fff;border-radius:10px;padding:12px;margin-bottom:10px}
-.banner b{color:#ffd166}
-#lock{max-width:380px;margin:12vh auto;padding:0 16px;text-align:center}
-#lock input{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;margin:10px 0}
-#lock button{width:100%;font:inherit;padding:12px;border:0;border-radius:8px;background:var(--brand);color:#fff;font-weight:700}
-#err{color:var(--red);min-height:22px;font-size:14px}
+a{color:#0b4f9c}
+img{max-width:100%}
+#lock{max-width:26rem;margin:12vh auto;padding:0 16px;text-align:center}
+#lock h1{font-size:1.6rem;line-height:1.2;margin:0 0 8px}
+#lock p{color:var(--mut);margin:0}
+#lock input[type=password]{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:#fff;color:var(--ink)}
+#lock label{font-size:1rem;display:flex;align-items:center;gap:8px;text-align:left;margin:0 0 12px}
+#lock label input{width:1.1rem;height:1.1rem;margin:0}
+#lock button{width:100%;font:inherit;font-weight:700;padding:12px;border:0;border-radius:10px;background:var(--brand);color:#fff;min-height:48px}
+#err{color:#9d1c1c;min-height:1.4rem;font-size:1rem;margin-top:8px}
 .hide{display:none!important}
-@media(max-width:640px){
- table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
- table{border:0;background:transparent}
- tr{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:4px 2px}
- tr.det{margin-top:-10px;border-top:0;border-radius:0 0 10px 10px}
- td{border:0;padding:4px 10px}
- td:empty{display:none}
- td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:12px;font-weight:600}
- td.main{font-weight:600;font-size:15px}td.main::before{content:""}
-}
-#nav button[draggable=true]{cursor:grab}#nav button.drag{opacity:.4}#nav button.over{outline:2px dashed var(--acc)}
-.arr{display:flex;flex-direction:column;gap:6px;margin:8px 0}.arr div{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}.arr span{flex:1}.arr button{min-width:44px;min-height:40px;font-size:18px;border:1px solid var(--line);border-radius:6px;background:#fff}
-.lnk a{display:inline-block;margin:4px 8px 4px 0}
-
-/* ===== midnight glass redesign ===== */
-:root{--bg:#050b1f;--card:rgba(16,30,66,.62);--ink:#eaf2ff;--mut:#93a7cc;--line:rgba(90,160,255,.18);--brand:#081233;--acc:#38bdff;--blu:#5cc8ff;--amb:#ffb020;--red:#ffb020;--grn:#5ee0a8}
-body{background:radial-gradient(1200px 600px at 70% -10%,#0f2a6b55,transparent 60%),radial-gradient(900px 500px at 0% 100%,#0a3a7a33,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink)}
-a{color:var(--acc)}
-header{background:rgba(5,11,31,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header h1{font-size:19px;letter-spacing:.01em}header h1 span{color:var(--acc)}
-header button{min-height:40px;border-color:rgba(120,190,255,.35)}
-nav button{background:rgba(80,150,255,.10);border:1px solid rgba(90,160,255,.18);min-height:40px}
-nav button.on,nav button.tony.on{background:var(--acc);color:#04112e}
-nav button.homeb{font-weight:700}
-main{max-width:1380px;padding:16px 20px 40px}
-h2{font-size:22px}
-.card,.m,table,tr,.arr div{background:var(--card);border-color:var(--line);color:var(--ink)}
-.card{border-radius:14px;backdrop-filter:blur(8px)}
-.m{border-radius:12px}.m span{color:var(--mut)}.m.on{outline:2px solid var(--acc)}
-th{background:rgba(20,40,90,.9);color:var(--mut)}th,td{border-color:var(--line)}
-tr.det td{background:rgba(8,18,44,.7)}
-.ctl input,.ctl select,textarea,#idea-tok,.qa input{background:rgba(8,18,44,.85);color:var(--ink);border:1px solid var(--line);min-height:44px}
-.pill{background:rgba(120,170,255,.14);color:#cfe3ff}
-.p-overdue,.p-danger{background:rgba(255,176,32,.18);color:var(--amb)}
-.p-inprogress,.p-warn,.p-indev,.p-waitingonjosh{background:rgba(56,189,255,.16);color:var(--acc)}
-.p-done,.p-ok,.p-runningdaily{background:rgba(94,224,168,.14);color:var(--grn)}
-.p-notstarted,.p-unclear,.p-answered{background:rgba(120,170,255,.12);color:#cfe3ff}
-.w{border-left:4px solid rgba(90,160,255,.4)}.w.tony{border-left-color:var(--amb);background:rgba(255,176,32,.06)}
-.w small{color:var(--mut)}.kv b{color:var(--mut)}
-.banner{background:linear-gradient(135deg,rgba(22,52,120,.75),rgba(10,24,60,.75));border:1px solid var(--line);border-radius:14px}
-.banner b{color:var(--acc)}
-#lock h1{font-size:26px}#lock input{background:rgba(8,18,44,.85);color:var(--ink);border-color:var(--line)}
-#lock button{background:var(--acc);color:#04112e;min-height:48px}
-.arr button{background:rgba(8,18,44,.85);color:var(--ink);border-color:var(--line);min-height:48px;min-width:48px}
-details summary{cursor:pointer;min-height:32px}
-/* home */
-.hello{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:2px 0 14px}
-.hello h2{margin:0;font-size:26px;font-weight:800}.hello span{color:var(--mut);font-size:14px}
-.home{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-.hc{position:relative;grid-column:span 3;min-height:300px;border-radius:22px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
- background:linear-gradient(160deg,rgba(24,46,104,.72),rgba(7,15,40,.92) 60%);border:1px solid rgba(90,170,255,.28);
- box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 20px 50px -20px rgba(0,0,0,.8),0 0 40px -18px rgba(56,189,255,.5);transition:transform .15s,box-shadow .15s,border-color .15s;color:var(--ink);text-decoration:none}
-.hc:hover,.hc:focus-visible{transform:translateY(-3px);border-color:rgba(90,200,255,.7);box-shadow:0 0 0 1px rgba(90,200,255,.4) inset,0 24px 60px -20px rgba(0,0,0,.85),0 0 60px -10px rgba(56,189,255,.65);outline:none}
-.hc .art{flex:0 0 58%;background:#050b1f center/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
-.hc .tx{flex:1;display:flex;flex-direction:column;gap:6px;padding:4px 20px 18px;position:relative}
-.hc h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;color:#fff;line-height:1.15}
-.hc .att{font-size:15px;color:#d8e6ff;line-height:1.35}
-.hc .att b{color:#fff}
-.hc .go{margin-top:auto;padding-top:6px;color:var(--acc);font-weight:700;font-size:15px}
-.hc .chip{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:14px;font:inherit;font-weight:800;font-size:17px;border:1px solid rgba(90,170,255,.4);background:rgba(56,189,255,.14);color:#fff;cursor:pointer}
-.hc .chip.urg{background:linear-gradient(180deg,#ffbe3d,#ff9a00);color:#1b1000;border:0;box-shadow:0 0 24px -4px rgba(255,170,0,.75)}
-.hc .chip.urg:hover{filter:brightness(1.08)}
-.hc .urgtxt{color:var(--amb);font-weight:700}
-.hc.big{grid-column:span 8;flex-direction:row;min-height:380px}
-.hc.big .art{flex:0 0 50%;order:2;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}
-.hc.big .tx{padding:24px 10px 22px 30px;gap:9px}
-.hc.big h3{font-size:34px}.hc.big .att{font-size:16px}
-.hc.wide{grid-column:span 4;min-height:380px}.hc.wide .art{flex-basis:55%}
-.hc .rows{display:flex;flex-direction:column;gap:6px;margin-top:2px}
-.hc .rows div{font-size:15px;color:#d8e6ff;padding:9px 12px;border-radius:12px;background:rgba(8,20,52,.6);border:1px solid rgba(90,160,255,.16)}
-.hc .rows div b{color:#fff}
-.strip{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin-top:18px}
-.mini{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer;color:var(--ink)}
-.mini:hover{border-color:rgba(90,200,255,.6)}
-.mini .dot{flex:0 0 46px;height:46px;border-radius:14px;background:radial-gradient(circle at 35% 30%,#9ff7e0,#1fb98a 55%,#0b4f4a);box-shadow:0 0 18px -2px rgba(60,230,180,.6)}
-.mini b{font-size:17px;color:#fff}.mini span{display:block;font-size:14px;color:var(--mut)}
-.qa{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.qa b{white-space:nowrap;color:#fff}.qa input{flex:1;font:inherit;padding:10px 12px;border-radius:12px;min-width:0}
-.qa button,.btn{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#04112e;font:inherit;font-weight:800;cursor:pointer}
-.qa a{white-space:nowrap}.qa .st{font-size:13px;color:var(--mut)}
-.next{border-radius:18px;padding:16px 18px;margin:0 0 14px;background:linear-gradient(135deg,rgba(30,70,150,.55),rgba(10,24,60,.8));border:1px solid rgba(90,180,255,.45);box-shadow:0 0 40px -16px rgba(56,189,255,.6)}
-.next.urg{border-color:rgba(255,176,32,.7);background:linear-gradient(135deg,rgba(90,60,10,.45),rgba(12,22,52,.85));box-shadow:0 0 40px -16px rgba(255,170,0,.6)}
-.next small{display:block;text-transform:uppercase;letter-spacing:.08em;font-weight:800;font-size:12px;color:var(--acc);margin-bottom:4px}
-.next.urg small{color:var(--amb)}
-.next .big{font-size:19px;font-weight:800;color:#fff;line-height:1.3}
-.next .kv{color:#d8e6ff}.next .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.next .btn.ghost{background:rgba(56,189,255,.14);color:#fff;border:1px solid rgba(90,170,255,.4)}
-.next .btn.amb{background:linear-gradient(180deg,#ffbe3d,#ff9a00);color:#1b1000}
- .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:6px}
-a.btn:hover{filter:brightness(1.1)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.acts .btn.ghost,.next .btn.ghost{background:rgba(56,189,255,.14);color:#fff;border:1px solid rgba(90,170,255,.4)}
-.wrow{cursor:pointer;padding:14px 16px}.wrow:hover{border-color:rgba(90,200,255,.6)}
-.wrow .wt{font-size:17px;font-weight:800;color:#fff;margin:2px 0 4px;line-height:1.3}
-.next{cursor:pointer}
-.ck{flex:0 0 44px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;vertical-align:middle}
-.ck i{width:20px;height:20px;border:2px solid rgba(120,190,255,.7);border-radius:6px;display:block;position:relative}
-.ck.on i{background:var(--acc);border-color:var(--acc)}
-.ck.on i::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #04112e;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.done{opacity:.45}.done .wt,.done td.main,.done>b,.done .t8a{text-decoration:line-through}
-.hd{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);min-height:44px;cursor:pointer;white-space:nowrap}
-.hd input{width:16px;height:16px;min-height:0;margin:0}
-.wrow{position:relative;padding-right:56px}.wrow>.ck{position:absolute;top:6px;right:6px}
-td.ckc{width:48px;padding:0 0 0 4px;vertical-align:middle}
-.t8{position:relative;padding-right:50px}.t8>.ck{position:absolute;top:-6px;right:-4px}
-@media(max-width:640px){tr{position:relative}td.ckc{position:absolute;top:2px;right:2px;width:auto;padding:0}td.main{padding-right:50px}}
-.back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;color:var(--acc);font-weight:700;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;padding:0}
-@media(max-width:1100px){.hc{grid-column:span 6}.hc.big{grid-column:span 12}.hc.wide{grid-column:span 12;flex-direction:row;min-height:300px}.hc.wide .art{flex:0 0 46%;order:2;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}.hc.wide .tx{padding:22px 8px 20px 22px}}
-@media(max-width:700px){main{padding:12px}.home{gap:14px}.hc,.hc.big,.hc.wide{grid-column:span 12;flex-direction:column;min-height:0}
- .hc .art,.hc.big .art,.hc.wide .art{order:0;flex:0 0 auto;height:190px;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
- .hc.big .art{height:210px}.hc.big .tx,.hc.wide .tx,.hc .tx{padding:2px 18px 18px}.hc.big h3{font-size:28px}.hc h3{font-size:23px}
- .strip{grid-template-columns:1fr}.qa{flex-wrap:wrap}.qa input{flex:1 1 100%}.qa button{flex:1}
- .hello h2{font-size:22px}.hello span{display:none}}
-</style></head><body>
+header{position:sticky;top:0;z-index:10;background:var(--brand);color:#fff;padding:10px 12px 8px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0;font-size:1.15rem;line-height:1.25}
+#upd{margin:4px 0 0;font-size:.95rem;line-height:1.3;color:#d5e2f5}
+#out{background:transparent;color:#fff;border:1px solid #ffffff80;border-radius:8px;padding:8px 12px;font:inherit;min-height:44px;flex:0 0 auto}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;color:#fff;text-decoration:none;background:#ffffff1f;border-radius:999px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+nav a.on{background:var(--acc);color:#14213d;font-weight:700}
+main{max-width:40rem;margin:0 auto;padding:12px 12px 48px}
+section{scroll-margin-top:var(--sticky);margin:0 0 18px}
+h2{margin:4px 0 8px;font-size:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 8px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:1.05rem;line-height:1.3}
+.card p{margin:4px 0}
+.meta{color:var(--mut);font-size:.92rem;font-weight:600}
+.next{margin-top:6px}
+.empty{margin:0;color:var(--mut)}
+.intro{margin:0 0 8px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.85rem;font-weight:700;background:var(--neutral-bg);color:var(--ink)}
+.pill.hold{background:var(--hold-bg);color:var(--hold)}
+.pill.loaded{background:var(--ok-bg);color:var(--ok)}
+.pill.vetted{background:var(--vet-bg);color:var(--vet)}
+.tel{font-weight:700;text-decoration:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;font:inherit;min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+details.pull{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
+details.pull.off{display:none}
+details.pull summary{cursor:pointer;padding:12px;min-height:48px;list-style:none}
+details.pull summary::-webkit-details-marker{display:none}
+.sum{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.sum::before{content:"\25B8";color:var(--mut)}
+details.pull[open] .sum::before{content:"\25BE"}
+.sum b{font-size:1.02rem}
+.src{color:var(--mut);font-size:.92rem}
+.plist{padding:0 12px 12px}
+.plist .card{margin:0 0 8px}
+.plist .card:last-child{margin:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:420px){:root{--sticky:8.2rem}}
+</style>
+</head>
+<body>
 <div id="lock">
  <h1>Double E Command Center</h1>
- <p style="color:var(--mut)">Private. Enter the password.</p>
- <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Password" autofocus>
- <label style="font-size:14px;display:block;text-align:left;margin:0 0 10px"><input id="rem" type="checkbox" checked style="width:auto;margin:0 6px 0 0">Remember on this device</label>
- <button type="submit">Unlock</button></form><div id="err"></div>
+ <p>Private. Enter the password.</p>
+ <form id="lf">
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Password" autofocus>
+  <label><input id="rem" type="checkbox" checked>Remember on this device</label>
+  <button type="submit">Unlock</button>
+ </form>
+ <div id="err"></div>
 </div>
 <div id="app" class="hide">
-<header><div class="row"><div><h1>Double E <span>Command Center</span></h1><div class="sub" id="upd"></div></div><button id="out">Lock</button></div>
-<nav id="nav"></nav></header>
+<header>
+ <div class="bar">
+  <h1>Double E Command Center</h1>
+  <button id="out" type="button">Lock</button>
+ </div>
+ <p class="sub" id="upd"></p>
+ <nav id="nav" aria-label="Sections">
+  <a href="#updates">Updates</a>
+  <a href="#waiting">Waiting on Josh</a>
+  <a href="#calls">Call List</a>
+  <a href="#tony">Tony's Messages</a>
+  <a href="#pulls">Pulls</a>
+  <a href="#deals">Deals</a>
+ </nav>
+</header>
 <main id="main"></main>
 </div>
-<script src="ideas.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -200,239 +117,118 @@ async function decrypt(keyHex,p){
 async function load(){ if(!ENC){const r=await fetch("payload.enc.json?"+Date.now(),{cache:"no-store"});ENC=await r.json();} return ENC; }
 async function tryStored(){
   const k=localStorage.getItem(KEYNAME); if(!k) return false;
-  try{ const p=await load(); const d=await decrypt(k,p); window.DEE_IDEAS&&DEE_IDEAS.init(k,p.salt); start(d); return true;}catch(e){ localStorage.removeItem(KEYNAME); return false;}
+  try{ const p=await load(); await decrypt(k,p); start(); return true;}catch(e){ localStorage.removeItem(KEYNAME); return false;}
 }
 $("#lf").addEventListener("submit",async e=>{
-  e.preventDefault(); $("#err").textContent="Checking..."; 
+  e.preventDefault(); $("#err").textContent="Checking...";
   try{
     const p=await load(); const kh=await deriveHex($("#pw").value,p);
-    const data=await decrypt(kh,p);
+    await decrypt(kh,p);
     if($("#rem").checked) localStorage.setItem(KEYNAME,kh);
-    window.DEE_IDEAS&&DEE_IDEAS.init(kh,p.salt);
-    $("#pw").value=""; start(data);
+    $("#pw").value=""; start();
   }catch(x){ $("#err").textContent="Wrong password."; }
 });
 $("#out").onclick=()=>{localStorage.removeItem(KEYNAME);location.reload();};
 
-/* ---------- helpers ---------- */
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const md=s=>esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
-const A=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:"";
-const digits=s=>s.replace(/\D/g,"");
-function tels(s){ if(!s) return ""; return String(s).split(/\s*\/\s*/).map(x=>{const d=digits(x);return d.length>=10?`<a class="tel" href="tel:+1${d.slice(-10)}">${esc(x.trim())}</a>`:esc(x)}).join("<br>"); }
-function pill(s){const c="p-"+String(s).toLowerCase().replace(/[^a-z]/g,"");return `<span class="pill ${c}">${esc(s)}</span>`}
-function linkText(s){ return md(s).replace(/(\(?\d{3}\)?[ -]\d{3}-\d{4})/g,(m)=>{const d=digits(m);return d.length==10?`<a class="tel" href="tel:+1${d}">${m}</a>`:m}); }
-
-/* ---------- check-off (saved on this device) ---------- */
-const DONE=(()=>{try{return JSON.parse(localStorage.getItem("dee_done")||"{}")}catch(e){return {}}})();
-const isDone=k=>!!DONE[k];
-function setDone(k,v){if(v)DONE[k]=Date.now();else delete DONE[k];localStorage.setItem("dee_done",JSON.stringify(DONE))}
-const hidden=s=>localStorage.getItem("dee_hide_"+s)==="1";
-const ckBtn=k=>`<button type="button" class="ck${isDone(k)?" on":""}" data-ck="${esc(k)}" aria-label="${isDone(k)?"Mark not done":"Mark done"}" aria-pressed="${isDone(k)}"><i></i></button>`;
-const hideTg=s=>`<label class="hd"><input type="checkbox" data-hide="${s}" ${hidden(s)?"checked":""}> Hide done</label>`;
-const wkey=x=>"w:"+String(splitItem(x)[0]).slice(0,80);
-function reDraw(el){while(el&&!el.__draw)el=el.parentElement;if(el)el.__draw();else{const y=scrollY;window.__show((location.hash||"#home").slice(1));scrollTo(0,y)}}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.ck;setDone(k,!isDone(k));reDraw(b)},true);
-document.addEventListener("change",e=>{const t=e.target.closest("[data-hide]");if(!t)return;localStorage.setItem("dee_hide_"+t.dataset.hide,t.checked?"1":"0");reDraw(t)});
-/* generic table: cols [{k,h,r?(row)->html,v?(row)->sortval, main?}], opts {filter:{label,get,options?}, search(row)->text, detail(row)->html, sort:k, desc} */
-function table(host,rows,cols,o={}){
-  let q="",f="all",sk=o.sort||cols[0].k,desc=!!o.desc,open=new Set();
-  const root=document.createElement("div");host.appendChild(root);
-  const opts=o.filter?(o.filter.options||[...new Set(rows.map(o.filter.get))].filter(Boolean).sort()):[];
-  root.innerHTML=`<div class="ctl"><input type="search" placeholder="Search" aria-label="Search">${o.filter?`<select aria-label="Filter"><option value="all">${esc(o.filter.label)}: all</option>${opts.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:""}<select class="sortsel" aria-label="Sort">${cols.map(c=>`<option value="${c.k}">Sort: ${esc(c.h)}</option>`).join("")}</select><select class="dirsel"><option value="a">Ascending</option><option value="d">Descending</option></select>${o.check?hideTg(o.hideKey):""}</div><div class="cnt"></div><div class="tbl"></div>`;
-  const $q=root.querySelector("input"),$f=root.querySelector("select:not(.sortsel):not(.dirsel)"),$s=root.querySelector(".sortsel"),$d=root.querySelector(".dirsel"),$t=root.querySelector(".tbl"),$c=root.querySelector(".cnt");
-  $s.value=sk;$d.value=desc?"d":"a";
-  function draw(){
-    let rs=rows.filter(r=>(f==="all"||o.filter.get(r)===f)&&(!q||(o.search?o.search(r):JSON.stringify(r)).toLowerCase().includes(q)));
-    const col=cols.find(c=>c.k===sk);const val=r=>{let v=col.v?col.v(r):r[col.k];return v==null?"":v};
-    rs=rs.map((r,i)=>[r,i]).sort((a,b)=>{let x=val(a[0]),y=val(b[0]);
-      if(x===""&&y!=="")return 1;if(y===""&&x!=="")return -1;
-      const c=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});
-      return (desc?-c:c)||a[1]-b[1]}).map(x=>x[0]);
-    if(o.check){const K=o.check;if(hidden(o.hideKey))rs=rs.filter(r=>!isDone(K(r)));rs=[...rs.filter(r=>!isDone(K(r))),...rs.filter(r=>isDone(K(r)))]}
-    $c.textContent=rs.length+" of "+rows.length;
-    $t.innerHTML=`<table><thead><tr>${o.check?"<th></th>":""}${cols.map(c=>`<th data-k="${c.k}" class="${c.k===sk?"s"+(desc?" d":""):""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rs.map((r,i)=>{const id="r"+rows.indexOf(r);
-      return `<tr class="${o.detail?"click":""}${o.check&&isDone(o.check(r))?" done":""}" data-i="${id}">${o.check?`<td class="ckc">${ckBtn(o.check(r))}</td>`:""}${cols.map(c=>`<td data-l="${esc(c.h)}" class="${c.main?"main":""}">${c.r?c.r(r):esc(r[c.k])}</td>`).join("")}</tr>`+(o.detail&&open.has(id)?`<tr class="det"><td colspan="${cols.length+(o.check?1:0)}">${o.detail(r)}</td></tr>`:"")}).join("")}</tbody></table>`;
-    $t.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sk===k)desc=!desc;else{sk=k;desc=false}$s.value=sk;$d.value=desc?"d":"a";draw()});
-    if(o.detail)$t.querySelectorAll("tr.click").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a,button"))return;const id=tr.dataset.i;open.has(id)?open.delete(id):open.add(id);draw()});
+function safeUrl(u){
+  try{ const x=new URL(u); if(x.protocol==="https:"||x.protocol==="http:") return x.href; }catch(e){}
+  return "";
+}
+function phoneHtml(p){
+  if(!p) return "";
+  const d=String(p).replace(/\D/g,"");
+  if(d.length<10) return `<p><b>Phone:</b> ${esc(p)}</p>`;
+  return `<p><a class="tel" href="tel:+1${d.slice(-10)}">${esc(p)}</a></p>`;
+}
+function pill(s){
+  if(!s) return "";
+  const k=String(s).toLowerCase();
+  const cls=k.includes("hold")?"hold":(k.includes("loaded")?"loaded":(k.includes("vetted")&&!k.includes("not")?"vetted":""));
+  return `<span class="pill ${cls}">${esc(s)}</span>`;
+}
+function lines(it){
+  const date=it.date?`<div class="meta">${esc(it.date)}</div>`:"";
+  const name=it.name?`<p>${esc(it.name)}</p>`:"";
+  const detail=it.detail?`<p>${esc(it.detail)}</p>`:"";
+  const next=it.next?`<p class="next"><b>Next:</b> ${esc(it.next)}</p>`:"";
+  const href=safeUrl(it.href);
+  const link=href?`<p><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.link||"Open")}</a></p>`:"";
+  return date+name+detail+next+phoneHtml(it.phone)+link+(it.status?`<p>${pill(it.status)}</p>`:"");
+}
+function cards(arr){
+  if(!arr||!arr.length) return '<p class="empty">Nothing yet</p>';
+  return arr.map(it=>`<article class="card"><h3>${esc(it.title||"")}</h3>${lines(it)}</article>`).join("");
+}
+function countText(p){
+  if(p.count!=null&&p.count!=="") return String(p.count);
+  return p.countLabel||"—";
+}
+let PULLS=[];
+function drawPulls(which){
+  const host=$("#pull-list"); if(!host) return;
+  host.innerHTML=PULLS.map(p=>{
+    const items=(p.items&&p.items.length)?p.items.map(it=>`<article class="card"><h3>${esc(it.title||"")}</h3>${it.detail?`<p>${esc(it.detail)}</p>`:""}</article>`).join(""):'<p class="empty">Nothing yet</p>';
+    const off=which!=="all"&&p.id!==which?" off":"";
+    const open=which!=="all"&&p.id===which?" open":"";
+    return `<details class="pull${off}" data-pull="${esc(p.id)}"${open}><summary><span class="sum"><b>${esc(p.label||p.id)}</b><span>${esc(countText(p))}</span>${pill(p.status)}<span class="src">${esc(p.source||"")}</span></span></summary><div class="plist">${items}</div></details>`;
+  }).join("")||'<p class="empty">Nothing yet</p>';
+}
+function render(data){
+  data=data||{};
+  $("#upd").innerHTML="Last updated:<br>"+esc(data.updated||"");
+  const calls=data.calls||[];
+  const callBody=!calls.length&&!data.callsIntro?'<p class="empty">Nothing yet</p>':`${data.callsIntro?`<p class="intro">${esc(data.callsIntro)}</p>`:""}${calls.length?cards(calls):""}`;
+  PULLS=data.pulls||[];
+  const chips=['<button type="button" data-pull="all" aria-pressed="true">All</button>'].concat(PULLS.map(p=>`<button type="button" data-pull="${esc(p.id)}">${esc(p.label||p.id)}</button>`)).join("");
+  $("#main").innerHTML=`
+  <section id="updates"><h2>Updates</h2>${cards(data.updates)}</section>
+  <section id="waiting"><h2>Waiting on Josh</h2>${cards(data.waiting)}</section>
+  <section id="calls"><h2>Call List</h2>${callBody}</section>
+  <section id="tony"><h2>Tony's Messages</h2>${cards(data.tony)}</section>
+  <section id="pulls"><h2>Pulls</h2><div class="chips" id="pull-chips">${chips}</div><div id="pull-list"></div></section>
+  <section id="deals"><h2>Deals</h2>${cards(data.deals)}</section>`;
+  drawPulls("all");
+  fitSticky();
+  $("#pull-chips").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    $("#pull-chips").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    drawPulls(b.dataset.pull);
+  });
+  markTab();
+  const id=(location.hash||"").slice(1);
+  const el=id&&document.getElementById(id);
+  if(el) el.scrollIntoView();
+}
+window.DEE_RENDER=render;
+function markTab(){
+  const id=(location.hash||"#updates").slice(1);
+  const nav=document.querySelector("#nav");
+  document.querySelectorAll("#nav a").forEach(a=>{
+    const on=a.getAttribute("href")==="#"+id;
+    a.classList.toggle("on", on);
+    if(on) nav.scrollLeft=Math.max(0, a.offsetLeft-12);
+  });
+}
+window.addEventListener("hashchange",markTab);
+function fitSticky(){
+  const h=document.querySelector("#app header");
+  if(h && !$("#app").classList.contains("hide")) document.documentElement.style.setProperty("--sticky",(h.offsetHeight+8)+"px");
+}
+window.addEventListener("resize",fitSticky);
+async function start(){
+  $("#lock").classList.add("hide"); $("#app").classList.remove("hide");
+  fitSticky();
+  try{
+    const r=await fetch("data.json?"+Date.now(),{cache:"no-store"});
+    if(!r.ok) throw new Error(String(r.status));
+    render(await r.json());
+  }catch(e){
+    $("#upd").textContent="";
+    $("#main").innerHTML='<p class="empty">Could not load the latest update.</p>';
   }
-  $q.oninput=()=>{q=$q.value.trim().toLowerCase();draw()};
-  if($f)$f.onchange=()=>{f=$f.value;draw()};
-  $s.onchange=()=>{sk=$s.value;draw()};$d.onchange=()=>{desc=$d.value==="d";draw()};
-  root.__draw=draw;draw();
-  return {setFilter(v){f=v;if($f)$f.value=v;draw()}};
-}
-
-/* ---------- tabs ---------- */
-let DATA;
-function start(d){
-  DATA=d;$("#lock").classList.add("hide");$("#app").classList.remove("hide");
-  $("#upd").textContent="Last updated "+d.built+" (data as of "+d.generated+")";
-  const tabs=[["tony","Tony's Tasks",tabTony,"tony"],["permits","Collin Sale Permits",tabPermits],["pools","Green Pools",tabPools],["notes","NOTES Prospects",tabNotes],["waiting","Waiting on Josh",tabWaiting],["all","All lists & bots",tabAll],["reports","Reports & audits",tabReports]];
-  if(window.tabIdeas) tabs.splice(2,0,["ideas","Ideas Parking Lot",window.tabIdeas]);
-  if(window.DEE_IDEAS) DEE_IDEAS.sync("Josh").catch(()=>{});
-  /* default order, then Josh's saved order (drag on desktop, arrows anywhere) */
-  const DEF=["tony","waiting","permits","notes","all","reports","pools","ideas"];
-  const ORDKEY="dee_order";
-  const getOrder=()=>{let o=[];try{o=JSON.parse(localStorage.getItem(ORDKEY)||"[]")}catch(e){}const ids=tabs.map(t=>t[0]);o=o.filter(x=>ids.includes(x));DEF.concat(ids).forEach(x=>{if(ids.includes(x)&&!o.includes(x))o.push(x)});return o};
-  const saveOrder=o=>{localStorage.setItem(ORDKEY,JSON.stringify(o));drawNav()};
-  const nav=$("#nav");let cur=null;
-  function drawNav(){
-    nav.innerHTML="";const o=getOrder();
-    o.forEach(id=>{const t=tabs.find(x=>x[0]===id);const b=document.createElement("button");b.textContent=t[1];if(t[3])b.className=t[3];b.dataset.id=id;b.onclick=()=>show(id);b.draggable=true;
-      b.ondragstart=e=>{b.classList.add("drag");e.dataTransfer.setData("text/plain",id)};b.ondragend=()=>b.classList.remove("drag");
-      b.ondragover=e=>{e.preventDefault();b.classList.add("over")};b.ondragleave=()=>b.classList.remove("over");
-      b.ondrop=e=>{e.preventDefault();const from=e.dataTransfer.getData("text/plain");if(!from||from===id)return;const o2=getOrder().filter(x=>x!==from);o2.splice(o2.indexOf(id),0,from);saveOrder(o2)};
-      if(id===cur)b.classList.add("on");nav.appendChild(b)});
-    const hb=document.createElement("button");hb.textContent="\u2302 Home";hb.className="homeb"+(cur==="home"?" on":"");hb.dataset.id="home";hb.onclick=()=>show("home");nav.prepend(hb);
-    const r=document.createElement("button");r.textContent="\u21C5 Reorder";r.title="Change the order of these sections";r.onclick=()=>arrange();nav.appendChild(r);
-  }
-  function arrange(){
-    const m=$("#main");const o=getOrder();
-    m.innerHTML=`<h2>Reorder sections</h2><div class="cnt">Use the arrows (or drag the buttons at the top on a computer). Saved on this device.</div><div class="arr">${o.map((id,i)=>`<div><span>${esc(tabs.find(x=>x[0]===id)[1])}</span><button data-u="${i}" aria-label="Move up">\u25B2</button><button data-d="${i}" aria-label="Move down">\u25BC</button></div>`).join("")}</div><button id="rdef" class="m">Reset to default order</button>`;
-    m.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i>0){const o2=getOrder();[o2[i-1],o2[i]]=[o2[i],o2[i-1]];saveOrder(o2);arrange()}});
-    m.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;const o2=getOrder();if(i<o2.length-1){[o2[i+1],o2[i]]=[o2[i],o2[i+1]];saveOrder(o2);arrange()}});
-    $("#rdef").onclick=()=>{localStorage.removeItem(ORDKEY);drawNav();arrange()};
-  }
-  function show(id){
-    cur=id;location.hash=id;nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
-    const m=$("#main");m.innerHTML="";
-    if(id==="home"||!tabs.find(x=>x[0]===id)){cur="home";nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id==="home"));homeView(m,getOrder(),tabs);window.scrollTo(0,0);return}
-    const t=tabs.find(x=>x[0]===id);t[2](m);
-    const nx=NEXT[id]&&NEXT[id]();const hd=document.createElement("div");
-    hd.innerHTML=`<button class="back" type="button">\u2190 Home</button>`+(nx?`<div class="next ${nx.urg?"urg":""}"><small>Do this next</small><div class="big">${nx.big}</div>${nx.sub?`<div class="kv">${nx.sub}</div>`:""}${nx.btns?`<div class="btns">${nx.btns}</div>`:""}</div>`:"");
-    hd.querySelector(".back").onclick=()=>show("home");m.prepend(hd);
-    hd.querySelectorAll("[data-act]").forEach(b=>b.onclick=e=>{e.stopPropagation();ACT[b.dataset.act]&&ACT[b.dataset.act]()});
-    const nb=hd.querySelector(".next");if(nb)nb.addEventListener("click",e=>{if(e.target.closest("a,button"))return;const f=nb.querySelector(".btns a,.btns button");f&&f.click()});
-    if(window.__after){const f=window.__after;window.__after=null;setTimeout(f,0)}
-    window.scrollTo(0,0);
-  }
-  window.__show=show;
-  drawNav();
-  show((location.hash||"").slice(1)||"home");
-}
-
-/* ---------- home screen ---------- */
-const OPEN_ST=s=>s!=="Done"&&s!=="Answered";
-const NODUE=/^(none|n\/a|daily|ongoing|'?no rush)/i;
-function tonyStats(){const its=DATA.tony.items;const over=its.filter(i=>i.status==="Overdue");
-  const nd=its.filter(i=>i.status!=="Done"&&i.due&&!NODUE.test(i.due.trim())&&!/^before any/i.test(i.due.trim())).sort((a,b)=>a.rank-b.rank)[0]||null;
-  return {its,over,open:its.filter(i=>OPEN_ST(i.status)).length,next:nd}}
-const firstSent=s=>String(s||"").split(/\.\s/)[0].replace(/\.$/,"");
-const boldPart=s=>{const m=String(s).match(/\*\*(.+?)\*\*/);return m?m[1]:firstSent(String(s).replace(/\[([^\]]+)\]\([^)]+\)/g,"$1"))};
-function waitSorted(){return DATA.waiting.slice().sort((a,b)=>(isDone(wkey(a))?1:0)-(isDone(wkey(b))?1:0)||(b.tony?1:0)-(a.tony?1:0))}
-const waitOpen=()=>waitSorted().filter(x=>!isDone(wkey(x)));
-function topPermit(){return DATA.permits.filter(p=>p.phone).sort((a,b)=>(b.score==null?-99:b.score)-(a.score==null?-99:a.score))[0]}
-const telA=(ph,lab)=>{const d=digits(String(ph).split("/")[0]);return d.length>=10?`<a class="tel" href="tel:+1${d.slice(-10)}">${esc(lab||String(ph).split("/")[0].trim())}</a>`:esc(ph)};
-const CHAT=()=>["Answer Dave in chat",DATA.chat||"grokbot://app/v1/agent?id=e2b16133-ba8d-438b-ad93-bcb46764c842"];
-function actBtn(a,i){const [l,h]=a;if(!h)return "";const cls="btn"+(i?" ghost":"");
-  if(h[0]==="#")return `<a class="${cls}" href="${esc(h)}" data-go="${esc(h.slice(1))}">${esc(l)} →</a>`;
-  if(/^grokbot:/.test(h))return `<a class="${cls}" href="${esc(h)}">${esc(l)} →</a>`;
-  return `<a class="${cls}" href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(l)} →</a>`}
-const acts=L=>L.filter(a=>a&&a[1]).map(actBtn).join("");
-function itemActs(w){if(w.act&&w.act.length)return w.act;const L=[...String(w.what).matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)].slice(0,2).map(m=>["Open "+m[1],m[2]]);
-  const t=[...String(w.what).matchAll(/\(?\d{3}\)?[ -]\d{3}-\d{4}/g)].slice(0,1).map(m=>["Call "+m[0],"tel:+1"+digits(m[0])]);return [...L,...t,CHAT()]}
-function splitItem(w){const m=String(w.what).match(/^\*\*(.+?)\*\*\s*(.*)$/s);if(m)return [m[1],m[2]];const f=firstSent(w.what);return [f,String(w.what).slice(f.length).replace(/^\.\s*/,"")]}
-document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!window.__show)return;const id=a.getAttribute("href").slice(1);if(!id)return;e.preventDefault();e.stopPropagation();window.__show(id)},true);
-const ACT={tonyOverdue(){window.__after=()=>{const b=document.querySelector('#tm button[data-s="Overdue"]');if(b&&!b.classList.contains("on"))b.click();const t=document.querySelector("#tt");t&&t.scrollIntoView({behavior:"smooth",block:"start"})};window.__show("tony")},
-  tonyTop8(){window.__show("tony")}};
-const NEXT={
- tony(){const S=tonyStats(),T=DATA.tony,c=T.contacts[0];return {urg:S.over.length>0,big:`Call Tony first: ${telA(c[1])}`,
-   sub:`${T.note?esc(T.note)+" ":""}His HighLevel has Do Not Disturb on until he gives the OK, so that one call clears his top 8. ${S.over.length?`<span class="urgtxt">${S.over.length} overdue:</span> ${S.over.map(i=>esc(i.title)).join("; ")}.`:""}`,
-   btns:actBtn(["Call Tony "+c[1],"tel:+1"+digits(c[1]).slice(-10)],0)+(S.over.length?`<button class="btn amb" data-act="tonyOverdue">Show the ${S.over.length} overdue →</button>`:"")+(T.calls_sheet?actBtn(["Open Tony - ALL Calls Josh Needs To Make",T.calls_sheet],1):"")}},
- waiting(){const w=waitOpen()[0];if(!w)return null;const [t,b]=splitItem(w);return {urg:!!w.tony&&/^\*\*Overdue/.test(w.what),big:esc(t),sub:linkText(b),btns:acts(itemActs(w))}},
- permits(){const p=topPermit();if(!p)return null;return {big:`Call ${esc(p.person||"the owner")} at ${telA(p.phone)}`,sub:`${A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address+", TX"),p.address)}${p.score!=null?" &middot; distress score "+esc(p.score):""}${p.estate?" &middot; estate":""}. Highest-scoring permit with a phone.`,btns:actBtn(["Call "+(p.person||"the owner"),"tel:+1"+digits(String(p.phone).split("/")[0]).slice(-10)],0)+actBtn(["Open the map","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.address+", TX")],1)+(DATA.permit_links&&DATA.permit_links.sheet?actBtn(["Open the permit list (Sheet)",DATA.permit_links.sheet],1):"")}},
- pools(){const I=DATA.pool_info||{};return {big:"Your go or no-go on the full Collin County run",sub:esc(I.waiting||""),btns:acts([CHAT(),["Open the full list (Sheet)",I.link]])}},
- notes(){const n=DATA.notes.filter(x=>/^Needs/.test(x.status)&&x.url);if(!n.length)return null;return {big:`Tap Reply on ${n.length} Craigslist owner-finance post${n.length>1?"s":""}`,sub:"Craigslist needs you to click Reply yourself, then NOTES sends the first email: "+n.map(x=>A(x.url,(x.city?x.city+": ":"")+(x.desc||"post"))).join("; ")+".",btns:acts([["Open the first post",n[0].url]])}},
- all(){const w=DATA.workstreams.filter(x=>/waiting on josh/i.test(x.status));if(!w.length)return null;return {big:`${w.length} list${w.length>1?"s are":" is"} waiting on you`,sub:w.map(x=>(x.link&&x.link[1]?A(x.link[1],x.name):esc(x.name))+": "+esc(x.headline)).join("<br>"),btns:acts([...w.filter(x=>x.link&&x.link[1]).map(x=>["Open "+x.link[0],x.link[1]]),CHAT()])}},
- reports(){const r=DATA.reports[0];if(!r)return null;return {big:"Newest: "+esc(r.title),sub:esc(r.bot)+" &middot; "+esc(r.updated)+(r.link?" &middot; "+A(r.link,"Open the Google Doc"):"")+". Tap any row below for the full text.",btns:r.link?acts([["Open the newest report (Doc)",r.link]]):actBtn(["Answer Dave in chat",CHAT()[1]],0)}}
-};
-function homeView(m,order,tabs){
-  const S=tonyStats(),T=DATA.tony,W=waitOpen(),wt=W.filter(x=>x.tony).length,P=DATA.permits,N=DATA.notes,needs=N.filter(x=>/^Needs/.test(x.status)).length,
-    wsw=DATA.workstreams.filter(x=>/waiting on josh/i.test(x.status)).length,R=DATA.reports,tp=topPermit(),I=DATA.pool_info||{};
-  const card=(id,cls,title,att,go)=>`<div class="hc ${cls}" role="link" tabindex="0" data-go="${id}" aria-label="Open ${esc(title)}"><div class="art" style="background-image:url('art/${id==="all"?"bots":id}.webp')"></div><div class="tx"><h3>${title}</h3>${att}<div class="go">${go} \u2192</div></div></div>`;
-  const C={
-   tony:card("tony","big","Tony\u2019s Task List",`<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">${S.over.length?`<button class="chip urg" data-act="tonyOverdue" aria-label="Open the ${S.over.length} overdue tasks">${S.over.length} overdue \u2192</button>`:`<span class="chip">0 overdue</span>`}<span class="att">${S.open} open of ${S.its.length}</span></div>
-     <div class="att">${S.next?`<b>Next deadline:</b> ${esc(S.next.title)} &mdash; <b>${esc(firstSent(S.next.due))}</b>`:"No dated deadline on the list."}</div>
-     <div class="rows">${T.note?`<div><b>${esc(T.note)}</b></div>`:""}${(T.top8||[]).length?`<div><b>Call first: Tony\u2019s top ${T.top8.length}</b> &middot; starts with ${esc(T.top8[0].addr)}</div>`:""}${(T.emails||[]).length?`<div><b>${T.emails.length} emails from Tony</b> on the list</div>`:""}</div>`,"Open Tony\u2019s tasks"),
-   waiting:card("waiting","wide","Waiting on Josh",`<div class="att"><b>${W.length} decisions and replies</b> need you${wt?` &middot; <span class="${W.some(x=>x.tony&&/^\*\*Overdue/.test(x.what))?"urgtxt":""}">${wt} for Tony</span>`:""}</div><div class="att">Next: ${esc(boldPart((W[0]||{}).what||""))}</div>`,"See what needs you"),
-   permits:card("permits","","Collin Sale Permits",`<div class="att"><b>${P.length} permits</b> &middot; ${P.filter(x=>x.phone).length} with a phone &middot; ${P.filter(x=>x.estate).length} estate</div>${tp?`<div class="att">Top call: ${esc(tp.address)}</div>`:""}`,"Open permits"),
-   notes:card("notes","","NOTES Prospects",`<div class="att"><b>${N.length} prospects</b>${needs?` &middot; ${needs} need your Reply click`:""}</div><div class="att">${N.filter(x=>/^Emailed/.test(x.status)).length} emailed so far</div>`,"Open prospects"),
-   all:card("all","","All Lists &amp; Bots",`<div class="att"><b>${DATA.bots.length} bots</b> &middot; ${DATA.workstreams.length} lists</div><div class="att">${wsw?`${wsw} waiting on you`:"Nothing waiting on you"}</div>`,"Open lists and bots"),
-   reports:card("reports","","Reports &amp; Audits",`<div class="att"><b>${R.length} reports</b></div>${R[0]?`<div class="att">Newest: ${esc(R[0].updated.slice(5,10).replace("-","/"))} &middot; ${esc(R[0].bot)}</div>`:""}`,"Open reports")};
-  const rest=order.filter(id=>C[id]&&id!=="tony"&&id!=="waiting");
-  const n=new Date();const hr=n.getHours();
-  m.innerHTML=`<div class="hello"><h2>${hr<12?"Good morning":hr<17?"Good afternoon":"Good evening"}, Josh</h2><span>Amber means it\u2019s overdue. Tap any card to open it.</span></div>
-  <div class="home">${C.tony}${C.waiting}${rest.map(id=>C[id]).join("")}</div>
-  <div class="strip"><div class="mini" role="link" tabindex="0" data-go="pools"><div class="dot"></div><div><b>Green Pools</b><span>${(DATA.pools||[]).length} likely green or murky pools in the Plano 75023 test &middot; no phones yet</span></div><div style="margin-left:auto;color:var(--acc);font-weight:700">\u2192</div></div>
-  <div class="qa"><b>\uD83D\uDCA1 Idea?</b><input id="qa-in" type="text" placeholder="Type it and press Enter" enterkeyhint="done" aria-label="New idea"><button id="qa-b" type="button">Add</button><a href="#ideas" data-go="ideas">All ideas</a><span class="st" id="qa-st"></span></div></div>`;
-  m.querySelectorAll("[data-go]").forEach(el=>{const go=e=>{if(e.target.closest("a:not([data-go]),[data-act],button"))return;e.preventDefault();window.__show(el.dataset.go)};el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")go(e)})});
-  m.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();ACT[b.dataset.act]()}));
-  const qi=$("#qa-in"),qs=$("#qa-st");
-  const add=async()=>{const t=qi.value.trim();if(!t||!window.DEE_IDEAS)return;const it=DEE_IDEAS.newIdea(t,"Josh");qi.value="";qs.textContent="Saving...";
-    try{await DEE_IDEAS.queue(it);const r=await DEE_IDEAS.sync("Josh");qs.textContent=r&&r.error==="nosync"?"Saved on this device. Turn on syncing in Ideas.":r&&r.error?"Saved on this device; will sync later.":"Saved and synced."}catch(e){qs.textContent="Saved on this device; will sync later."}};
-  $("#qa-b").onclick=add;qi.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();add()}});
-}
-function tabWaiting(m){
-  const w=DATA.waiting,n=w.filter(x=>x.tony).length;
-  m.innerHTML=`<h2>Waiting on Josh</h2>${n?`<div class="banner"><b>${n}</b> things for Tony are listed first. Tony comes first.</div>`:""}<div class="ctl"><input type="search" id="wq" placeholder="Search"><select id="wf"><option value="all">All</option><option value="tony">Tony only</option><option value="other">Everything else</option></select>${hideTg("waiting")}</div><div id="wl"></div>`;
-  const draw=()=>{const q=$("#wq").value.toLowerCase(),f=$("#wf").value;
-    $("#wl").innerHTML=waitSorted().filter(x=>!(hidden("waiting")&&isDone(wkey(x)))).filter(x=>(f==="all"||(f==="tony")===x.tony)&&(x.what+x.frm).toLowerCase().includes(q)).map(x=>{const [t,b]=splitItem(x);return `<div class="card w wrow ${x.tony&&/^\*\*Overdue/.test(x.what)?"tony":""}${isDone(wkey(x))?" done":""}">${ckBtn(wkey(x))}<small>${esc(x.frm)}</small><div class="wt">${esc(t)}</div>${b?`<div class="kv">${linkText(b)}</div>`:""}<div class="acts">${acts(itemActs(x))}</div></div>`}).join("")||'<div class="card">Nothing matches.</div>';
-    $("#wl").querySelectorAll(".wrow").forEach(r=>r.addEventListener("click",e=>{if(e.target.closest("a,button"))return;const f=r.querySelector(".acts a");f&&f.click()}))};
-  $("#wl").__draw=draw;$("#wq").oninput=draw;$("#wf").onchange=draw;draw();
-}
-function tabTony(m){
-  const T=DATA.tony,its=T.items;const cnt=s=>its.filter(i=>i.status===s).length;
-  const t8k=r=>"c:"+r.addr,t8list=L=>{let a=L.filter(r=>!isDone(t8k(r)));const d=L.filter(r=>isDone(t8k(r)));return hidden("calls")?a:a.concat(d)};
-  const t8row=r=>`<div class="kv t8${isDone(t8k(r))?" done":""}" style="margin-top:10px">${ckBtn(t8k(r))}<a class="t8a" href="${r.map}" target="_blank"><b>${esc(r.addr)}</b></a> <small>map</small><br><b>Call:</b> ${esc(r.who)}<br><b>Phones:</b> ${r.phones.length?r.phones.map(p=>`<a class="tel" href="tel:+1${digits(p).slice(0,10)}">${esc(p)}</a>`).join(' &middot; '):'No clean phone in HighLevel'}<br><b>Back taxes:</b> ${esc(r.tax)} &nbsp; <b>MAO light:</b> ${esc(r.mao)}<br>${esc(r.why)}</div>`;m.innerHTML=`<h2>Tony's Tasks</h2>${(T.top8||[]).length?`<div class="card" style="border-left:5px solid var(--acc)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Call first: Tony's top 8 off-market houses</b>${hideTg("calls")}</div><div class="kv">From <a href="${T.top8_email}" target="_blank">Tony's 11/25 email</a>, loaded in his HighLevel. Phones are the clean ones only (Do Not Call numbers left out). Tony's HighLevel notes say Do Not Disturb is on until he gives the OK, so call Tony first (<a class="tel" href="tel:+1${digits(T.contacts[0][1]).slice(-10)}">${esc(T.contacts[0][1])}</a>). Same list in <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a>.</div>${t8list(T.top8).map(t8row).join('')}</div>`:''}${(T.hl_more||[]).length?`<details class="card"><summary><b>${T.hl_more.length} more leads in the same HighLevel stage</b></summary>${t8list(T.hl_more).map(t8row).join('')}</details>`:''}<div class="banner"><b>Top priority.</b> ${md(T.why||"")}<div class="kv" style="color:#fff">${(T.contacts||[]).map(c=>esc(c[0])+": <a style='color:var(--acc)' class='tel' href='tel:+1"+digits(c[1]).slice(-10)+"'>"+esc(c[1])+"</a>").join(" &nbsp; ")}</div></div>${T.calls_sheet?`<div class="card"><b>Every call Tony needs you to make, in one sheet:</b> <a href="${T.calls_sheet}" target="_blank">Tony - ALL Calls Josh Needs To Make</a></div>`:""}${(T.emails||[]).length?`<div class="card"><b>Tony's emails waiting on an answer</b>${T.emails.map(e=>`<div class="kv" style="margin-top:8px"><a href="${e.link}" target="_blank"><b>${esc(e.subject)}</b></a> <small>${esc(e.date)}</small><br>${esc(e.ask)}</div>`).join("")}</div>`:""}<div class="metrics" id="tm"></div><details class="card" open><summary><b>Biggest risks</b></summary><div style="margin-top:6px">${T.risks.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details><div id="tt"></div><details class="card"><summary><b>What I could not check</b></summary><div style="margin-top:6px">${T.limits.split("\n").filter(Boolean).map(l=>`<div class="kv">${linkText(l)}</div>`).join("")}</div></details>`;
-  const st=["Overdue","In Progress","Not Started","Unclear","Answered","Done"];
-  let tb;
-  const mm=$("#tm");mm.innerHTML=st.map(s=>`<button class="m" data-s="${s}"><b>${cnt(s)}</b><span>${s}</span></button>`).join("");
-  mm.querySelectorAll("button").forEach(b=>b.onclick=()=>{const on=b.classList.contains("on");mm.querySelectorAll("button").forEach(x=>x.classList.remove("on"));if(!on)b.classList.add("on");tb.setFilter(on?"all":b.dataset.s)});
-  tb=table($("#tt"),its,[
-    {k:"rank",h:"Priority",r:i=>pill(i.status),v:i=>i.rank},
-    {k:"title",h:"Task",main:true,r:i=>esc(i.title)},
-    {k:"due",h:"Due",r:i=>esc((i.due||"").slice(0,80))},
-    {k:"asked",h:"Asked",r:i=>esc((i.asked||"").split(/\.\s/)[0].replace(/\.$/,""))},
-    {k:"owner",h:"Owner",r:i=>esc((i.owner||"").slice(0,60))}],
-   {filter:{label:"Status",get:i=>i.status,options:st},sort:"rank",
-    check:i=>"t:"+i.id,hideKey:"tony",search:i=>[i.title,i.words,i.detail,i.next,i.owner,i.due].join(" "),
-    detail:i=>`${i.words?`<div class="kv"><b>Tony's words:</b> ${linkText(i.words)}</div>`:""}<div class="kv"><b>Status:</b> ${linkText(i.detail)}</div><div class="kv"><b>Next step:</b> ${linkText(i.next)}</div><div class="kv"><b>Asked:</b> ${linkText(i.asked)}</div><div class="kv"><b>Owner:</b> ${esc(i.owner)}</div><div class="kv"><b>Due:</b> ${esc(i.due)}</div>`});
-  const h=document.createElement("div");h.className="cnt";h.textContent="Tap a task to open the details. "+(T.built?"List built "+T.built+".":"");$("#tt").prepend(h);
-}
-function tabPermits(m){
-  const P=DATA.permits;
-  const L=DATA.permit_links||{};
-  m.innerHTML=`<h2>Collin Sale Permits</h2><div class="lnk">${A(L.distress,"Open the distress check (Google Sheet)")}${A(L.sheet,"Open the permit list (Google Sheet)")}</div><div class="cnt">Tap a row for the distress details. Sorted by distress score, highest first.</div><div class="metrics"><div class="m"><b>${P.length}</b><span>Permits</span></div><div class="m"><b>${P.filter(x=>x.phone).length}</b><span>With a phone</span></div><div class="m"><b>${P.filter(x=>!x.phone).length}</b><span>No phone</span></div><div class="m"><b>${P.filter(x=>x.estate).length}</b><span>Estate</span></div></div><div id="pt"></div>`;
-  table($("#pt"),P,[{k:"score",h:"Distress",r:r=>r.score==null?"":`<b>${r.score}</b>`,v:r=>r.score==null?"":r.score},{k:"address",h:"Address",main:true,r:r=>A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r.address+", TX"),r.address)},{k:"person",h:"Person"},{k:"phone",h:"Phone",r:r=>tels(r.phone)},{k:"estate",h:"Estate",r:r=>r.estate?pill("Estate"):""}],
-   {filter:{label:"Show",get:r=>(r.phone?"Has phone":"No phone")+(r.estate?" / Estate":""),options:null},sort:"score",desc:true,check:r=>"p:"+r.address,hideKey:"permits",search:r=>[r.address,r.person,r.phone,r.distress].join(" "),
-    detail:r=>`<div class="kv"><b>Distress signals:</b> ${linkText(r.distress||"None found")}</div>`});
-}
-function tabPools(m){
-  const P=DATA.pools||[],I=DATA.pool_info||{};const c=I.conf||{};
-  m.innerHTML=`<h2>Green Pools (test run: Plano 75023)</h2><div class="banner"><b>Waiting on you:</b> ${esc(I.waiting||"")}</div><div class="lnk">${A(I.link,"Open the full list (Google Sheet)")}</div><div class="metrics"><div class="m"><b>${P.length}</b><span>Likely green or murky</span></div><div class="m"><b>${c.high||0}</b><span>High confidence</span></div><div class="m"><b>${c.medium||0}</b><span>Medium</span></div><div class="m"><b>${(I.found||0).toLocaleString()}</b><span>Pools checked</span></div></div><div class="cnt">From free aerial photos taken ${esc(I.photos||"")}, checked against ${(I.parcels||0).toLocaleString()} parcels. Tap a row for the owner's mailing address and what the photo showed.</div><div id="gp"></div>`;
-  table($("#gp"),P,[{k:"conf",h:"Confidence",r:r=>pill(r.conf),v:r=>({High:0,Medium:1,Low:2})[r.conf]},{k:"address",h:"Address",main:true,r:r=>A(r.map,r.address)},{k:"owner",h:"Owner"},{k:"built",h:"Built"},{k:"absentee",h:"Absentee"},{k:"sold",h:"Sold since photo"}],
-   {filter:{label:"Confidence",get:r=>r.conf,options:["High","Medium","Low"]},sort:"conf",search:r=>[r.address,r.owner,r.note,r.mailing].join(" "),
-    detail:r=>`<div class="kv"><b>Photo:</b> ${esc(r.note||"")}</div><div class="kv"><b>Owner mails to:</b> ${esc(r.mailing)}</div><div class="kv"><b>Last deed:</b> ${esc(r.last_deed||"")}${r.value?" &nbsp; <b>Value:</b> $"+esc(r.value):""}</div><div class="kv">${A(r.map,"See it on Google Maps")}</div>`});
-}
-function tabNotes(m){
-  const N=DATA.notes;
-  m.innerHTML=`<h2>NOTES Craigslist prospects</h2><div class="metrics"><div class="m"><b>${N.length}</b><span>Prospects</span></div><div class="m"><b>${N.filter(x=>/^Needs/.test(x.status)).length}</b><span>Need your Reply click</span></div><div class="m"><b>${N.filter(x=>/^Emailed/.test(x.status)).length}</b><span>Emailed</span></div><div class="m"><b>${N.filter(x=>/exted/.test(x.status)).length}</b><span>Texted</span></div></div><div id="nt"></div>`;
-  table($("#nt"),N,[{k:"desc",h:"Post",main:true,r:r=>r.url?A(r.url,r.desc||r.city):esc(r.desc)},{k:"city",h:"City"},{k:"status",h:"Status",r:r=>/^Needs/.test(r.status)?'<span class="pill p-warn">'+esc(r.status)+"</span>":esc(r.status)}],
-   {filter:{label:"Status",get:r=>r.status},search:r=>[r.desc,r.city,r.status].join(" ")});
-}
-function tabAll(m){
-  m.innerHTML=`<h2>All lists, bots and projects</h2><div id="wt"></div><h2 style="margin-top:20px">Cloud copies</h2><div id="lk"></div><h2 style="margin-top:20px">Bots</h2><div id="bt"></div>`;
-  table($("#wt"),DATA.workstreams,[{k:"name",h:"Workstream",main:true},{k:"status",h:"Status",r:r=>pill(r.status)},{k:"updated",h:"Last updated"},{k:"headline",h:"Latest numbers"},{k:"what",h:"What it is"},{k:"link",h:"File",r:r=>r.link&&r.link[1]?A(r.link[1],r.link[0]):""}],
-   {filter:{label:"Status",get:r=>r.status},sort:"updated",desc:true,search:r=>Object.values(r).join(" ")});
-  $("#lk").innerHTML=DATA.links.map(l=>`<div class="card"><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></div>`).join("");
-  table($("#bt"),DATA.bots,[{k:"bot",h:"Bot",main:true},{k:"does",h:"What it does"}],{search:r=>r.bot+r.does});
-}
-function tabReports(m){
-  m.innerHTML=`<h2>Recent reports and audits</h2><div id="rt"></div>`;
-  table($("#rt"),DATA.reports,[{k:"updated",h:"Updated",r:r=>esc(r.updated)},{k:"bot",h:"From"},{k:"title",h:"Report",main:true},{k:"link",h:"Open",r:r=>A(r.link,"Google Doc")}],
-   {filter:{label:"From",get:r=>r.bot},sort:"updated",desc:true,search:r=>r.title+" "+r.body+" "+r.file,
-    detail:r=>r.body?`<pre class="md">${esc(r.body)}</pre>`:(r.link?`<div class="kv">${A(r.link,"Open the full report (Google Doc)")}</div>`:`<div class="kv">Full text isn't published here.</div>`)});
 }
 (async()=>{ if(!(await tryStored())) $("#pw").focus(); })();
-</script></body></html>
+</script>
+</body>
+</html>

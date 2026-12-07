@@ -1,0 +1,178 @@
+{
+  "updated": "Mon Dec 7, 2026, 1:55 PM CT",
+  "updates": [
+    {
+      "title": "Leads hold before HighLevel",
+      "detail": "Every lead source holds before HighLevel. Vet for extra distress, rule out HOA foreclosures, and load only the best. HUNTER owns the vetting pipeline."
+    },
+    {
+      "title": "Dave's daily Collin permit auto-load is to stop"
+    },
+    {
+      "title": "99Offers notices aren't leads"
+    },
+    {
+      "title": "309 records bulk-loaded since Nov 30",
+      "date": "Since Nov 30",
+      "detail": "147 from Dave in JOSH PROSPECTING, tag \"ready to market\". 131 from Deal Analyzer in Off Market-DTS, tag \"GrokBot Lead Gen\". 31 other. These are not qualified leads. Target is 10 qualified leads a week."
+    },
+    {
+      "title": "JOSH SOCIAL",
+      "date": "Mon Dec 7, 2026",
+      "detail": "Today's post approved."
+    }
+  ],
+  "waiting": [
+    {
+      "title": "IRS letter",
+      "date": "Mail or upload by Wed Dec 9",
+      "detail": "Fix the date (it says Dec 5), pick which statements go in, both sign, and mail certified to Ogden by Wed Dec 9 or upload at IRS.gov/DUTReply. Pay $1,069 separately with the 1040-V.",
+      "href": "https://docs.google.com/document/d/1rc9n2oMD5qw6sNJg-E69qssyzYTu3Jy8xFYixMBQSC4/edit",
+      "link": "Open the letter"
+    },
+    {
+      "title": "HUNTER's 115 held records",
+      "detail": "Run only the top ~16 after checking HOA vs bank?"
+    },
+    {
+      "title": "Flagstone showing access",
+      "detail": "Get showing access from the short-sale agent."
+    },
+    {
+      "title": "Howe and Arlington old offers",
+      "detail": "Keep, kill, or re-offer?"
+    },
+    {
+      "title": "Galaxy Grant draft",
+      "detail": "Tell GRANTS to start the Galaxy Grant draft."
+    }
+  ],
+  "callsIntro": "Nothing approved yet.",
+  "calls": [
+    {
+      "title": "828 Via Altos, Mesquite",
+      "detail": "Probate. 1980 deed. Letters issued Nov 30.",
+      "status": "candidate - not vetted"
+    },
+    {
+      "title": "9157 Donnybrook, Dallas",
+      "detail": "Absentee, no homestead, posted before.",
+      "status": "candidate - not vetted"
+    },
+    {
+      "title": "1811 E Collins, Richardson",
+      "detail": "Owner mails from Hawaii.",
+      "status": "candidate - not vetted"
+    },
+    {
+      "title": "4454 Champion Hill, Grand Prairie",
+      "detail": "Estate, no homestead.",
+      "status": "candidate - not vetted"
+    },
+    {
+      "title": "905 Golden Trophy, Dallas",
+      "detail": "Estate, no homestead.",
+      "status": "candidate - not vetted"
+    }
+  ],
+  "tony": [],
+  "pulls": [
+    {
+      "id": "foreclosures",
+      "label": "Foreclosures",
+      "count": 113,
+      "status": "HOLD",
+      "source": "HUNTER",
+      "items": [
+        {"title": "Dallas County, Jan 5 sale"},
+        {"title": "About 16 look strong"},
+        {"title": "62 are bare foreclosures"},
+        {"title": "HOA vs bank unknown"}
+      ]
+    },
+    {
+      "id": "probate",
+      "label": "Probate",
+      "count": 2,
+      "status": "HOLD",
+      "source": "HUNTER",
+      "items": [
+        {"title": "2 from HUNTER, on hold"},
+        {"title": "Deal Analyzer obituary pulls are in HighLevel", "detail": "Count not split out."}
+      ]
+    },
+    {
+      "id": "permits",
+      "label": "Permits",
+      "countLabel": "part of the 147",
+      "status": "loaded",
+      "source": "Dave",
+      "items": [
+        {"title": "Collin sale permits, loaded to HighLevel", "detail": "Part of the 147."},
+        {"title": "Auto-load is stopping"}
+      ]
+    },
+    {
+      "id": "green-pools",
+      "label": "Green Pools",
+      "countLabel": "part of the 147",
+      "status": "loaded",
+      "source": "Dave",
+      "items": [
+        {"title": "Loaded to HighLevel", "detail": "Part of the 147."}
+      ]
+    },
+    {
+      "id": "estate-sales",
+      "label": "Estate Sales",
+      "countLabel": "part of the 147",
+      "status": "loaded",
+      "source": "Dave",
+      "items": [
+        {"title": "Loaded to HighLevel", "detail": "Part of the 147."}
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "count": 131,
+      "status": "loaded",
+      "source": "Deal Analyzer",
+      "items": [
+        {"title": "Loaded to Off Market-DTS"},
+        {"title": "Tags da-, obit-, and d4d-"}
+      ]
+    }
+  ],
+  "deals": [
+    {
+      "title": "3rd St",
+      "date": "Amendment signed Dec 6",
+      "detail": "At title. The new price is $103K.",
+      "next": "At title."
+    },
+    {
+      "title": "137 Ryan St, Anna",
+      "date": "Fri Dec 11, noon",
+      "detail": "The owner's son lets them in.",
+      "next": "Walkthrough Fri Dec 11 at noon."
+    },
+    {
+      "title": "13127 Flagstone Ln, Dallas",
+      "detail": "Short sale, Josh buying. Buyer at $400-420K with $50K down. Plan: buy cash, sell owner-financed, sell the note.",
+      "next": "Agent access."
+    },
+    {
+      "title": "Howe",
+      "date": "Offer from July",
+      "detail": "$76,330 offer, unsigned. Stale.",
+      "next": "Keep, kill, or re-offer."
+    },
+    {
+      "title": "Arlington",
+      "date": "Sent Aug 31",
+      "detail": "$184,930 sent by Nick Sicilian. Stale.",
+      "next": "Keep, kill, or re-offer."
+    }
+  ]
+}
