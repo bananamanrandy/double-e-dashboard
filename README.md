@@ -4,11 +4,21 @@ Private page for Josh Dees, Double E Investment Properties LLC (dba North Texas 
 
 The password gate is unchanged. The browser still derives a key with PBKDF2-SHA256 and decrypts `payload.enc.json` (AES-GCM). Remembered devices keep that key in `localStorage` under `dee_k1`. Do not replace `payload.enc.json` unless you encrypt it with the same password. The password is not stored in this repo.
 
-After the gate opens, the page fetches `data.json` and shows only what Josh has to act on: Waiting on Josh, Leads, each deal's next step, and the Call List. It ignores `updates`, `callsIntro`, `tony`, and `pulls` when those keys are present. A refresh is an edit to `data.json` only.
+After the gate opens, the page decrypts `data.enc.json` with that same key and shows only what Josh has to act on: Waiting on Josh, Leads, each deal's next step, and the Call List. It ignores `updates`, `callsIntro`, `tony`, and `pulls` when those keys are present. A remembered device uses the stored `dee_k1` key for both files.
 
 Pipeline: RECORD means no contact yet. PROSPECT means contacted, with no positive reply. LEAD means they said yes and are interested in selling. A LEAD becomes a DEAL once the seller signs.
 
-## data.json
+## How to update
+
+Edit the dashboard as a local plaintext JSON file. Never commit that file. `data.json` and `*.plain.json` are gitignored.
+
+From the repo root, with `payload.enc.json` in this folder:
+
+```
+DEE_DASH_PASSWORD=... node scripts/encrypt-data.mjs <plaintext.json>
+```
+
+The script checks the password by decrypting `payload.enc.json` (PBKDF2-SHA256, that file's salt and iteration count, AES-GCM). A wrong password prints `wrong password`, exits non-zero, and writes nothing. A good password writes `data.enc.json` in the same envelope, with a new random IV each run. Commit `data.enc.json` only.
 
 `updated` is the timestamp shown at the top, including the `CT` zone label.
 

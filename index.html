@@ -133,6 +133,7 @@ const hex=u=>[...u].map(x=>x.toString(16).padStart(2,"0")).join("");
 const unhex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
 const KEYNAME="dee_k1";
 let ENC=null;
+let KEY=null;
 async function deriveHex(pw,p){
   const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
   const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b2u(p.salt),iterations:p.iter},base,256);
@@ -146,13 +147,14 @@ async function decrypt(keyHex,p){
 async function load(){ if(!ENC){const r=await fetch("payload.enc.json?"+Date.now(),{cache:"no-store"});ENC=await r.json();} return ENC; }
 async function tryStored(){
   const k=localStorage.getItem(KEYNAME); if(!k) return false;
-  try{ const p=await load(); await decrypt(k,p); start(); return true;}catch(e){ localStorage.removeItem(KEYNAME); return false;}
+  try{ const p=await load(); await decrypt(k,p); KEY=k; start(); return true;}catch(e){ localStorage.removeItem(KEYNAME); return false;}
 }
 $("#lf").addEventListener("submit",async e=>{
   e.preventDefault(); $("#err").textContent="Checking...";
   try{
     const p=await load(); const kh=await deriveHex($("#pw").value,p);
     await decrypt(kh,p);
+    KEY=kh;
     if($("#rem").checked) localStorage.setItem(KEYNAME,kh);
     $("#pw").value=""; start();
   }catch(x){ $("#err").textContent="Wrong password."; }
@@ -361,9 +363,9 @@ async function start(){
   $("#lock").classList.add("hide"); $("#app").classList.remove("hide");
   fitSticky();
   try{
-    const r=await fetch("data.json?"+Date.now(),{cache:"no-store"});
+    const r=await fetch("data.enc.json?"+Date.now(),{cache:"no-store"});
     if(!r.ok) throw new Error(String(r.status));
-    render(await r.json());
+    render(await decrypt(KEY, await r.json()));
   }catch(e){
     $("#upd").textContent="";
     $("#main").innerHTML='<p class="empty">Could not load the latest update.</p>';
