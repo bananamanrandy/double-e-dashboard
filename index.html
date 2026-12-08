@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#14213d">
 <title>Double E Command Center</title>
 <style>
-:root{--bg:#f3f5f8;--card:#fff;--ink:#142033;--mut:#3e4d61;--line:#d5dce6;--brand:#14213d;--acc:#f0a202;--hold-bg:#fff4d6;--hold:#6b4300;--ok-bg:#e3f6e8;--ok:#0f6b32;--vet-bg:#e7f0fb;--vet:#0d47a1;--neutral-bg:#e8edf3;--sticky:7.6rem}
+:root{--bg:#f3f5f8;--card:#fff;--ink:#142033;--mut:#3e4d61;--line:#d5dce6;--brand:#14213d;--acc:#f0a202;--hold-bg:#fff4d6;--hold:#6b4300;--ok-bg:#e3f6e8;--ok:#0f6b32;--vet-bg:#e7f0fb;--vet:#0d47a1;--neutral-bg:#e8edf3;--sticky:12rem}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -27,63 +27,58 @@ header{position:sticky;top:0;z-index:10;background:var(--brand);color:#fff;paddi
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
 header h1{margin:0;font-size:1.15rem;line-height:1.25}
 #upd{margin:4px 0 0;font-size:.95rem;line-height:1.3;color:#d5e2f5}
-#out{background:transparent;color:#fff;border:1px solid #ffffff80;border-radius:8px;padding:8px 12px;font:inherit;min-height:44px;flex:0 0 auto}
+#out,#show-done{background:transparent;color:#fff;border:1px solid #ffffff80;border-radius:8px;padding:8px 12px;font:inherit;min-height:44px}
+#out{flex:0 0 auto}
+#show-done{margin-top:8px;font-size:.92rem;border-radius:999px;min-height:40px}
 nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:0 0 auto;color:#fff;text-decoration:none;background:#ffffff1f;border-radius:999px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 nav a.on{background:var(--acc);color:#14213d;font-weight:700}
-main{max-width:40rem;margin:0 auto;padding:12px 12px 48px}
+main{max-width:40rem;margin:0 auto;padding:12px 12px 96px}
 section{scroll-margin-top:var(--sticky);margin:0 0 18px}
 h2{margin:4px 0 8px;font-size:1.25rem}
+#waiting h2{font-size:1.45rem}
+#waiting .card{border-color:#e4c36a}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 8px;overflow-wrap:anywhere}
 .card h3{margin:0 0 4px;font-size:1.05rem;line-height:1.3}
 .card p{margin:4px 0}
 .meta{color:var(--mut);font-size:.92rem;font-weight:600}
 .next{margin-top:6px}
 .empty{margin:0;color:var(--mut)}
-.intro{margin:0 0 8px}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.85rem;font-weight:700;background:var(--neutral-bg);color:var(--ink)}
 .pill.hold{background:var(--hold-bg);color:var(--hold)}
 .pill.loaded{background:var(--ok-bg);color:var(--ok)}
 .pill.vetted{background:var(--vet-bg);color:var(--vet)}
 .tel{font-weight:700;text-decoration:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:0 0 auto;font:inherit;min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.chips button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
-details.pull{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
-details.pull.off{display:none}
-details.pull summary{cursor:pointer;padding:12px;min-height:48px;list-style:none}
-details.pull summary::-webkit-details-marker{display:none}
-.sum{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-.sum::before{content:"\25B8";color:var(--mut)}
-details.pull[open] .sum::before{content:"\25BE"}
-.sum b{font-size:1.02rem}
-.src{color:var(--mut);font-size:.92rem}
-.plist{padding:0 12px 12px}
-.plist .card{margin:0 0 8px}
-.plist .card:last-child{margin:0}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 2px;font-weight:700;cursor:pointer;white-space:nowrap}
+.check input{width:1.35rem;height:1.35rem;margin:0;accent-color:var(--brand)}
+article.item.is-done,tr.item.is-done{display:none}
+#app.show-done article.item.is-done{display:block;background:#eef1f5}
+#app.show-done tr.item.is-done{display:table-row}
+#app.show-done tr.item.is-done td{background:#eef1f5}
 .desk{display:none}
-table.data tr.off{display:none}
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);background:var(--brand);color:#fff;border-radius:999px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px #00000040}
+.toast button{font:inherit;font-weight:700;background:var(--acc);color:#14213d;border:0;border-radius:999px;min-height:40px;padding:8px 14px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media(max-width:420px){:root{--sticky:8.2rem}}
+@media(max-width:420px){:root{--sticky:13.5rem}}
 @media(min-width:1280px){
   :root{--sticky:16px}
   #app{display:grid;grid-template-columns:252px minmax(0,1fr);align-items:start}
   #app header{position:-webkit-sticky;position:sticky;top:0;align-self:start;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:visible;padding:20px 16px 16px}
   #app .bar{flex-direction:column;align-items:stretch;gap:12px}
   #app header h1{font-size:1.35rem}
-  #app #out{margin-top:auto}
+  #app #show-done{margin-top:auto;text-align:left}
+  #app #out{margin-top:8px}
   #app nav{flex-direction:column;overflow:visible;padding:16px 0 0;gap:6px}
   #app nav a{white-space:normal;border-radius:10px;min-height:44px}
   #app main{max-width:none;padding:20px 24px calc(100vh - 8rem)}
   #main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;row-gap:8px;align-items:start}
-  #updates{grid-column:1;grid-row:1}
-  #waiting{grid-column:2;grid-row:1}
-  #deals{grid-column:3;grid-row:1}
-  #calls{grid-column:1 / -1;grid-row:2}
-  #tony{grid-column:1 / -1;grid-row:3}
-  #pulls{grid-column:1 / -1;grid-row:4}
+  #main>section{min-width:0}
+  #waiting{grid-column:1 / -1}
+  #deals{grid-column:1 / -1}
+  #calls{grid-column:1 / -1}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+  .cards .card{margin:0}
   .desk{display:block}
   .phone{display:none}
   .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;max-width:100%}
@@ -91,10 +86,9 @@ table.data tr.off{display:none}
   table.data th,table.data td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
   table.data th{font-size:.92rem;color:var(--mut);background:#eef2f6;font-weight:700}
   table.data tr:last-child td{border-bottom:0}
-  table.data.call td:nth-child(1){width:24%}
-  table.data.call td:nth-child(3){width:36%}
-  table.data.pulls td:nth-child(2){width:16%}
-  table.data.pulls td:nth-child(5){width:42%}
+  table.data.call td:nth-child(1){width:7rem;white-space:nowrap}
+  table.data.call td:nth-child(2){width:22%}
+  table.data.call td:nth-child(4){width:32%}
 }
 </style>
 </head>
@@ -117,16 +111,15 @@ table.data tr.off{display:none}
  </div>
  <p class="sub" id="upd"></p>
  <nav id="nav" aria-label="Sections">
-  <a href="#updates">Updates</a>
   <a href="#waiting">Waiting on Josh</a>
-  <a href="#calls">Call List</a>
-  <a href="#tony">Tony's Messages</a>
-  <a href="#pulls">Pulls</a>
   <a href="#deals">Deals</a>
+  <a href="#calls">Call List</a>
  </nav>
+ <button id="show-done" type="button" aria-pressed="false">Show completed (0)</button>
 </header>
 <main id="main"></main>
 </div>
+<div id="toast" class="toast hide" role="status" aria-live="polite"><span id="toast-msg">Done.</span> <button id="undo" type="button">Undo</button></div>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -162,6 +155,32 @@ $("#lf").addEventListener("submit",async e=>{
 $("#out").onclick=()=>{localStorage.removeItem(KEYNAME);location.reload();};
 
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DONEKEY="dee_done";
+let DONE=new Set();
+let SHOW=false;
+let undoId=null;
+let undoTimer=0;
+let painting=false;
+function loadDone(){
+  try{
+    const a=JSON.parse(localStorage.getItem(DONEKEY)||"[]");
+    if(!Array.isArray(a)) return new Set();
+    return new Set(a.filter(x=>typeof x==="string"&&x));
+  }catch(e){ return new Set(); }
+}
+function saveDone(){
+  try{ localStorage.setItem(DONEKEY, JSON.stringify([...DONE])); }catch(e){}
+}
+/* Stable id: explicit id, otherwise FNV-1a of section plus title (call title is the address). */
+function fnv(s){
+  let h=0x811c9dc5;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193); }
+  return (h>>>0).toString(16).padStart(8,"0");
+}
+function itemId(section, it){
+  if(it&&it.id!=null&&String(it.id)!=="") return String(it.id);
+  return section+":"+fnv(section+"\n"+String((it&&it.title)||""));
+}
 function safeUrl(u){
   try{ const x=new URL(u); if(x.protocol==="https:"||x.protocol==="http:") return x.href; }catch(e){}
   return "";
@@ -176,75 +195,88 @@ function phoneHtml(p){
   const link=phoneLink(p);
   return link?`<p>${link}</p>`:"";
 }
-function callTable(calls){
-  const rows=calls.map(it=>`<tr><td>${esc(it.title||"")}</td><td>${esc(it.name||"")}</td><td>${esc(it.detail||"")}</td><td>${phoneLink(it.phone)}</td><td>${pill(it.status)}</td></tr>`).join("");
-  return `<div class="desk table-wrap"><table class="data call"><thead><tr><th>Address</th><th>Name</th><th>Why it is distressed</th><th>Phone</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-function pullTable(which){
-  const rows=PULLS.map(p=>{
-    const off=which!=="all"&&p.id!==which;
-    const notes=(p.items&&p.items.length)?p.items.map(it=>esc(it.title||"")+(it.detail?" — "+esc(it.detail):"")).join("<br>"):"Nothing yet";
-    return `<tr class="${off?"off":""}" data-pull="${esc(p.id)}"><td>${esc(p.label||p.id||"")}</td><td>${esc(countText(p))}</td><td>${pill(p.status)}</td><td>${esc(p.source||"")}</td><td>${notes}</td></tr>`;
-  }).join("");
-  return `<div class="desk table-wrap"><table class="data pulls"><thead><tr><th>List</th><th>Count</th><th>Status</th><th>Source</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
 function pill(s){
   if(!s) return "";
   const k=String(s).toLowerCase();
   const cls=k.includes("hold")?"hold":(k.includes("loaded")?"loaded":(k.includes("vetted")&&!k.includes("not")?"vetted":""));
   return `<span class="pill ${cls}">${esc(s)}</span>`;
 }
-function lines(it){
+function check(on){
+  return `<label class="check"><input type="checkbox" autocomplete="off"${on?" checked":""}> Done</label>`;
+}
+function actionCard(section, it, inner){
+  const id=itemId(section, it);
+  const on=DONE.has(id);
+  return `<article class="card item${on?" is-done":""}" data-id="${esc(id)}">${check(on)}${inner}</article>`;
+}
+function waitingBody(it){
   const date=it.date?`<div class="meta">${esc(it.date)}</div>`:"";
-  const name=it.name?`<p>${esc(it.name)}</p>`:"";
   const detail=it.detail?`<p>${esc(it.detail)}</p>`:"";
-  const next=it.next?`<p class="next"><b>Next:</b> ${esc(it.next)}</p>`:"";
   const href=safeUrl(it.href);
   const link=href?`<p><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.link||"Open")}</a></p>`:"";
-  return date+name+detail+next+phoneHtml(it.phone)+link+(it.status?`<p>${pill(it.status)}</p>`:"");
+  return `<h3>${esc(it.title||"")}</h3>${date}${detail}${link}`;
 }
-function cards(arr){
+function cards(section, arr, body){
   if(!arr||!arr.length) return '<p class="empty">Nothing yet</p>';
-  return arr.map(it=>`<article class="card"><h3>${esc(it.title||"")}</h3>${lines(it)}</article>`).join("");
+  return `<div class="cards">${arr.map(it=>actionCard(section, it, body(it))).join("")}</div>`;
 }
-function countText(p){
-  if(p.count!=null&&p.count!=="") return String(p.count);
-  return p.countLabel||"—";
+function callCard(it){
+  const name=it.name?`<p>${esc(it.name)}</p>`:"";
+  const detail=it.detail?`<p>${esc(it.detail)}</p>`:"";
+  const status=it.status?`<p>${pill(it.status)}</p>`:"";
+  return actionCard("calls", it, `<h3>${esc(it.title||"")}</h3>${name}${detail}${phoneHtml(it.phone)}${status}`);
 }
-let PULLS=[];
-function drawPulls(which){
-  const host=$("#pull-list"); if(!host) return;
-  if(!PULLS.length){ host.innerHTML='<p class="empty">Nothing yet</p>'; return; }
-  const phone=PULLS.map(p=>{
-    const items=(p.items&&p.items.length)?p.items.map(it=>`<article class="card"><h3>${esc(it.title||"")}</h3>${it.detail?`<p>${esc(it.detail)}</p>`:""}</article>`).join(""):'<p class="empty">Nothing yet</p>';
-    const off=which!=="all"&&p.id!==which?" off":"";
-    const open=which!=="all"&&p.id===which?" open":"";
-    return `<details class="pull${off}" data-pull="${esc(p.id)}"${open}><summary><span class="sum"><b>${esc(p.label||p.id)}</b><span>${esc(countText(p))}</span>${pill(p.status)}<span class="src">${esc(p.source||"")}</span></span></summary><div class="plist">${items}</div></details>`;
+function callTable(calls){
+  const rows=calls.map(it=>{
+    const id=itemId("calls", it);
+    const on=DONE.has(id);
+    return `<tr class="item${on?" is-done":""}" data-id="${esc(id)}"><td>${check(on)}</td><td>${esc(it.title||"")}</td><td>${esc(it.name||"")}</td><td>${esc(it.detail||"")}</td><td>${phoneLink(it.phone)}</td><td>${pill(it.status)}</td></tr>`;
   }).join("");
-  host.innerHTML=`<div class="phone">${phone}</div>${pullTable(which)}`;
+  return `<div class="desk table-wrap"><table class="data call"><thead><tr><th>Done</th><th>Address</th><th>Name</th><th>Why it is distressed</th><th>Phone</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function paint(){
+  painting=true;
+  const seen=new Set();
+  document.querySelectorAll("#main [data-id]").forEach(el=>{
+    const id=el.getAttribute("data-id");
+    const on=DONE.has(id);
+    el.classList.toggle("is-done", on);
+    const box=el.querySelector('input[type=checkbox]');
+    if(box) box.checked=on;
+    if(on) seen.add(id);
+  });
+  const btn=$("#show-done");
+  btn.textContent=(SHOW?"Hide completed":"Show completed")+" ("+seen.size+")";
+  btn.setAttribute("aria-pressed", SHOW?"true":"false");
+  $("#app").classList.toggle("show-done", SHOW);
+  painting=false;
+}
+function hideUndo(){
+  clearTimeout(undoTimer);
+  undoId=null;
+  $("#toast").classList.add("hide");
+}
+function showUndo(id){
+  undoId=id;
+  $("#toast-msg").textContent="Done.";
+  $("#toast").classList.remove("hide");
+  clearTimeout(undoTimer);
+  undoTimer=setTimeout(hideUndo, 6000);
 }
 function render(data){
   data=data||{};
+  DONE=loadDone();
   $("#upd").innerHTML="Last updated:<br>"+esc(data.updated||"");
+  const waiting=data.waiting||[];
+  const deals=(data.deals||[]).filter(it=>it&&it.next);
   const calls=data.calls||[];
-  const callList=calls.length?`<div class="phone">${cards(calls)}</div>${callTable(calls)}`:"";
-  const callBody=!calls.length&&!data.callsIntro?'<p class="empty">Nothing yet</p>':`${data.callsIntro?`<p class="intro">${esc(data.callsIntro)}</p>`:""}${callList}`;
-  PULLS=data.pulls||[];
-  const chips=['<button type="button" data-pull="all" aria-pressed="true">All</button>'].concat(PULLS.map(p=>`<button type="button" data-pull="${esc(p.id)}">${esc(p.label||p.id)}</button>`)).join("");
+  const callList=calls.length?`<div class="phone">${calls.map(callCard).join("")}</div>${callTable(calls)}`:'<p class="empty">Nothing yet</p>';
   $("#main").innerHTML=`
-  <section id="updates"><h2>Updates</h2>${cards(data.updates)}</section>
-  <section id="waiting"><h2>Waiting on Josh</h2>${cards(data.waiting)}</section>
-  <section id="calls"><h2>Call List</h2>${callBody}</section>
-  <section id="tony"><h2>Tony's Messages</h2>${cards(data.tony)}</section>
-  <section id="pulls"><h2>Pulls</h2><div class="chips" id="pull-chips">${chips}</div><div id="pull-list"></div></section>
-  <section id="deals"><h2>Deals</h2>${cards(data.deals)}</section>`;
-  drawPulls("all");
+  <section id="waiting"><h2>Waiting on Josh</h2>${cards("waiting", waiting, waitingBody)}</section>
+  <section id="deals"><h2>Deals</h2>${cards("deals", deals, it=>`<h3>${esc(it.next)}</h3><p class="meta">${esc(it.title||"")}</p>`)}</section>
+  <section id="calls"><h2>Call List</h2>${callList}</section>`;
+  paint();
   fitSticky();
-  $("#pull-chips").addEventListener("click",e=>{
-    const b=e.target.closest("button"); if(!b) return;
-    $("#pull-chips").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-    drawPulls(b.dataset.pull);
-  });
   markTab();
   const id=(location.hash||"").slice(1);
   const el=id&&document.getElementById(id);
@@ -252,7 +284,7 @@ function render(data){
 }
 window.DEE_RENDER=render;
 function markTab(){
-  const id=(location.hash||"#updates").slice(1);
+  const id=(location.hash||"#waiting").slice(1);
   const nav=document.querySelector("#nav");
   document.querySelectorAll("#nav a").forEach(a=>{
     const on=a.getAttribute("href")==="#"+id;
@@ -270,6 +302,25 @@ function fitSticky(){
   if(h && !$("#app").classList.contains("hide")) document.documentElement.style.setProperty("--sticky",(h.offsetHeight+8)+"px");
 }
 window.addEventListener("resize",fitSticky);
+document.addEventListener("change",e=>{
+  if(painting) return;
+  const box=e.target;
+  if(!box.matches||!box.matches("#main input[type=checkbox]")) return;
+  const el=box.closest("[data-id]");
+  if(!el) return;
+  const id=el.getAttribute("data-id");
+  if(box.checked){ DONE.add(id); saveDone(); SHOW=false; paint(); showUndo(id); }
+  else { DONE.delete(id); saveDone(); paint(); if(undoId===id) hideUndo(); }
+});
+$("#show-done").onclick=()=>{ SHOW=!SHOW; paint(); };
+$("#undo").onclick=()=>{
+  if(!undoId) return;
+  DONE.delete(undoId);
+  saveDone();
+  paint();
+  hideUndo();
+};
+window.addEventListener("pageshow",()=>{ if(!$("#app").classList.contains("hide")&&$("#main").children.length){ DONE=loadDone(); paint(); } });
 async function start(){
   $("#lock").classList.add("hide"); $("#app").classList.remove("hide");
   fitSticky();
