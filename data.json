@@ -1,5 +1,5 @@
 {
-  "updated": "Tue Dec 8, 2026, 11:00 AM CT",
+  "updated": "Tue Dec 8, 2026, 11:43 AM CT",
   "updates": [],
   "waiting": [
     {
@@ -47,31 +47,43 @@
     {
       "id": "call-3465-pacesetter",
       "title": "3465 Pacesetter",
-      "detail": "Vetted keeper.",
-      "status": "no answer - texted & emailed"
+      "detail": "",
+      "status": "no answer - texted & emailed",
+      "stage": "PROSPECT"
     },
     {
       "id": "call-2219-michigan",
       "title": "2219 Michigan",
-      "detail": "Vetted keeper.",
-      "status": "email only - no phone"
+      "detail": "",
+      "status": "email only - no phone",
+      "stage": "PROSPECT"
     },
     {
       "id": "call-4454-champion-hill",
       "title": "4454 Champion Hill, Grand Prairie",
       "detail": "Estate, no homestead.",
-      "status": "finding estate rep"
+      "status": "finding estate rep",
+      "stage": "RECORD"
     }
   ],
   "tony": [],
   "pulls": [],
+  "leads": [
+    {
+      "id": "lead-5606-marblehead",
+      "owner": "",
+      "address": "5606 Marblehead Dr, Dallas 75232",
+      "temp": "",
+      "status": "NEW LEAD",
+      "next": "Follow-up call around Dec 14, then set the recon appointment."
+    }
+  ],
   "deals": [
     {
-      "id": "deal-332-s-3rd-wylie",
+      "id": "deal-332-s-3rd-st-wylie",
       "title": "332 S 3rd St, Wylie",
-      "detail": "Under contract and sold to a buyer. At Independent Texas Title; amendment signed Dec 6 sets the price at $103K.",
-      "next": "Waiting on closing. When funds land, pay the IRS (ADMIN will remind you and confirm the amount).",
-      "date": "Dec 8"
+      "stage": "TITLE WORK",
+      "next": "Waiting on closing at Independent Texas Title. $103K amendment signed Dec 6."
     }
   ]
 }
