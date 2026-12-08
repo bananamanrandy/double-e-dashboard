@@ -63,8 +63,39 @@ details.pull[open] .sum::before{content:"\25BE"}
 .plist{padding:0 12px 12px}
 .plist .card{margin:0 0 8px}
 .plist .card:last-child{margin:0}
+.desk{display:none}
+table.data tr.off{display:none}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:420px){:root{--sticky:8.2rem}}
+@media(min-width:1280px){
+  :root{--sticky:16px}
+  #app{display:grid;grid-template-columns:252px minmax(0,1fr);align-items:start}
+  #app header{position:-webkit-sticky;position:sticky;top:0;align-self:start;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:visible;padding:20px 16px 16px}
+  #app .bar{flex-direction:column;align-items:stretch;gap:12px}
+  #app header h1{font-size:1.35rem}
+  #app #out{margin-top:auto}
+  #app nav{flex-direction:column;overflow:visible;padding:16px 0 0;gap:6px}
+  #app nav a{white-space:normal;border-radius:10px;min-height:44px}
+  #app main{max-width:none;padding:20px 24px calc(100vh - 8rem)}
+  #main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;row-gap:8px;align-items:start}
+  #updates{grid-column:1;grid-row:1}
+  #waiting{grid-column:2;grid-row:1}
+  #deals{grid-column:3;grid-row:1}
+  #calls{grid-column:1 / -1;grid-row:2}
+  #tony{grid-column:1 / -1;grid-row:3}
+  #pulls{grid-column:1 / -1;grid-row:4}
+  .desk{display:block}
+  .phone{display:none}
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;max-width:100%}
+  table.data{width:100%;border-collapse:collapse}
+  table.data th,table.data td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  table.data th{font-size:.92rem;color:var(--mut);background:#eef2f6;font-weight:700}
+  table.data tr:last-child td{border-bottom:0}
+  table.data.call td:nth-child(1){width:24%}
+  table.data.call td:nth-child(3){width:36%}
+  table.data.pulls td:nth-child(2){width:16%}
+  table.data.pulls td:nth-child(5){width:42%}
+}
 </style>
 </head>
 <body>
@@ -135,11 +166,27 @@ function safeUrl(u){
   try{ const x=new URL(u); if(x.protocol==="https:"||x.protocol==="http:") return x.href; }catch(e){}
   return "";
 }
-function phoneHtml(p){
+function phoneLink(p){
   if(!p) return "";
   const d=String(p).replace(/\D/g,"");
-  if(d.length<10) return `<p><b>Phone:</b> ${esc(p)}</p>`;
-  return `<p><a class="tel" href="tel:+1${d.slice(-10)}">${esc(p)}</a></p>`;
+  if(d.length<10) return esc(p);
+  return `<a class="tel" href="tel:+1${d.slice(-10)}">${esc(p)}</a>`;
+}
+function phoneHtml(p){
+  const link=phoneLink(p);
+  return link?`<p>${link}</p>`:"";
+}
+function callTable(calls){
+  const rows=calls.map(it=>`<tr><td>${esc(it.title||"")}</td><td>${esc(it.name||"")}</td><td>${esc(it.detail||"")}</td><td>${phoneLink(it.phone)}</td><td>${pill(it.status)}</td></tr>`).join("");
+  return `<div class="desk table-wrap"><table class="data call"><thead><tr><th>Address</th><th>Name</th><th>Why it is distressed</th><th>Phone</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function pullTable(which){
+  const rows=PULLS.map(p=>{
+    const off=which!=="all"&&p.id!==which;
+    const notes=(p.items&&p.items.length)?p.items.map(it=>esc(it.title||"")+(it.detail?" — "+esc(it.detail):"")).join("<br>"):"Nothing yet";
+    return `<tr class="${off?"off":""}" data-pull="${esc(p.id)}"><td>${esc(p.label||p.id||"")}</td><td>${esc(countText(p))}</td><td>${pill(p.status)}</td><td>${esc(p.source||"")}</td><td>${notes}</td></tr>`;
+  }).join("");
+  return `<div class="desk table-wrap"><table class="data pulls"><thead><tr><th>List</th><th>Count</th><th>Status</th><th>Source</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function pill(s){
   if(!s) return "";
@@ -167,18 +214,21 @@ function countText(p){
 let PULLS=[];
 function drawPulls(which){
   const host=$("#pull-list"); if(!host) return;
-  host.innerHTML=PULLS.map(p=>{
+  if(!PULLS.length){ host.innerHTML='<p class="empty">Nothing yet</p>'; return; }
+  const phone=PULLS.map(p=>{
     const items=(p.items&&p.items.length)?p.items.map(it=>`<article class="card"><h3>${esc(it.title||"")}</h3>${it.detail?`<p>${esc(it.detail)}</p>`:""}</article>`).join(""):'<p class="empty">Nothing yet</p>';
     const off=which!=="all"&&p.id!==which?" off":"";
     const open=which!=="all"&&p.id===which?" open":"";
     return `<details class="pull${off}" data-pull="${esc(p.id)}"${open}><summary><span class="sum"><b>${esc(p.label||p.id)}</b><span>${esc(countText(p))}</span>${pill(p.status)}<span class="src">${esc(p.source||"")}</span></span></summary><div class="plist">${items}</div></details>`;
-  }).join("")||'<p class="empty">Nothing yet</p>';
+  }).join("");
+  host.innerHTML=`<div class="phone">${phone}</div>${pullTable(which)}`;
 }
 function render(data){
   data=data||{};
   $("#upd").innerHTML="Last updated:<br>"+esc(data.updated||"");
   const calls=data.calls||[];
-  const callBody=!calls.length&&!data.callsIntro?'<p class="empty">Nothing yet</p>':`${data.callsIntro?`<p class="intro">${esc(data.callsIntro)}</p>`:""}${calls.length?cards(calls):""}`;
+  const callList=calls.length?`<div class="phone">${cards(calls)}</div>${callTable(calls)}`:"";
+  const callBody=!calls.length&&!data.callsIntro?'<p class="empty">Nothing yet</p>':`${data.callsIntro?`<p class="intro">${esc(data.callsIntro)}</p>`:""}${callList}`;
   PULLS=data.pulls||[];
   const chips=['<button type="button" data-pull="all" aria-pressed="true">All</button>'].concat(PULLS.map(p=>`<button type="button" data-pull="${esc(p.id)}">${esc(p.label||p.id)}</button>`)).join("");
   $("#main").innerHTML=`
@@ -212,6 +262,10 @@ function markTab(){
 }
 window.addEventListener("hashchange",markTab);
 function fitSticky(){
+  if(window.matchMedia("(min-width: 1280px)").matches){
+    document.documentElement.style.setProperty("--sticky","16px");
+    return;
+  }
   const h=document.querySelector("#app header");
   if(h && !$("#app").classList.contains("hide")) document.documentElement.style.setProperty("--sticky",(h.offsetHeight+8)+"px");
 }
