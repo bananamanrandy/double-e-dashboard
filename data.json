@@ -1,0 +1,94 @@
+{
+  "updated": "Tue Dec 8, 2026, 11:50 AM CT",
+  "updates": [],
+  "waiting": [
+    {
+      "id": "wait-flagstone-access",
+      "title": "13127 Flagstone Ln: get showing access",
+      "detail": "Short sale. Need the short-sale agent to open it up for your buyer ($400-420K, $50K down)."
+    },
+    {
+      "id": "wait-quickpath-relay",
+      "title": "QuickPath pitch: send NOTES the Craigslist relay",
+      "detail": "Click Reply on the Cape Coral post and paste the relay email in NOTES. Discard the website email card.",
+      "href": "https://www.craigslist.org/view/d/cape-coral-gulf-access-pool-home-dock/sAGKuetWXcmCuykYtbMN6c",
+      "link": "Cape Coral post"
+    },
+    {
+      "id": "wait-chase-2025-statements",
+      "title": "Drop 2025 Chase statements for 2861, 2820, 7051 in Drive",
+      "detail": "ADMIN needs them to trace about $32,347 of 2025 income."
+    },
+    {
+      "id": "wait-settlement-balances",
+      "title": "Send ADMIN the other card balances",
+      "detail": "4995/5414, Barclays, Navy FCU and Kohl's, for the Chase settlement worksheet."
+    },
+    {
+      "id": "wait-hunter-permits",
+      "title": "OK HUNTER's 20 held permit leads",
+      "detail": "On the Permits tab of HUNTER Prospects.",
+      "href": "https://docs.google.com/spreadsheets/d/1mXjgTyikRQ4KeCwLGposskZ89BeKOlvFavDUpOpVi_c/edit",
+      "link": "HUNTER Prospects"
+    },
+    {
+      "id": "wait-debc-notes",
+      "title": "Watch DEBC STUDIO's 7 recut videos and send notes",
+      "detail": "All 7 are in Drive. One list of notes per episode."
+    },
+    {
+      "id": "wait-elisa-posts",
+      "title": "Elisa: approve 18 Christmas posts",
+      "detail": "ELISA SOCIAL is holding them until she OKs."
+    }
+  ],
+  "callsIntro": "Dave builds this every weekday morning from HUNTER's vetted leads.",
+  "calls": [
+    {
+      "id": "call-3465-pacesetter",
+      "title": "3465 Pacesetter Dr, Dallas, TX 75241",
+      "detail": "Foreclosure: trustee sale Jan 5, 2027.",
+      "status": "no answer - texted & emailed",
+      "stage": "PROSPECT",
+      "name": "Shontrice Williams",
+      "phone": "(214) 254-5934"
+    },
+    {
+      "id": "call-2219-michigan",
+      "title": "2219 Michigan Ave, Dallas, TX 75216",
+      "detail": "Foreclosure: trustee sale Jan 5, 2027. No homestead, likely not owner-occupied.",
+      "status": "email only - no phone",
+      "stage": "PROSPECT",
+      "name": "Carlos Laborico"
+    },
+    {
+      "id": "call-4454-champion-hill",
+      "title": "4454 Champion Hill Dr, Grand Prairie, TX 75052",
+      "detail": "Foreclosure: trustee sale Jan 5, 2027. Owner Ladonna Stevenson died 2017; likely heirs Craig Stevenson Jr. and Makiyah Stevenson. No homestead.",
+      "status": "finding estate rep",
+      "stage": "RECORD",
+      "name": "Estate of Ladonna Stevenson"
+    }
+  ],
+  "tony": [],
+  "pulls": [],
+  "leads": [
+    {
+      "id": "lead-5606-marblehead",
+      "owner": "Rubye Leadon",
+      "address": "5606 Marblehead Dr, Dallas 75232",
+      "temp": "",
+      "status": "NEW LEAD",
+      "next": "Follow-up call around Dec 14, then set the recon appointment. Foreclosure sale Jan 5; about $307K value, about $50K owed.",
+      "phone": "(214) 371-3353"
+    }
+  ],
+  "deals": [
+    {
+      "id": "deal-332-s-3rd-st-wylie",
+      "title": "332 S 3rd St, Wylie",
+      "stage": "TITLE WORK",
+      "next": "Waiting on closing at Independent Texas Title. $103K amendment signed Dec 6."
+    }
+  ]
+}

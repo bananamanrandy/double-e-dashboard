@@ -2,49 +2,40 @@
 
 Private page for Josh Dees, Double E Investment Properties LLC (dba North Texas Homebuyers). GitHub Pages serves this folder from `main`. There is no server.
 
-The password gate is unchanged. The browser still derives a key with PBKDF2-SHA256 and decrypts `payload.enc.json` (AES-GCM). Remembered devices keep that key in `localStorage` under `dee_k1`. Do not replace `payload.enc.json` unless you encrypt it with the same password. The password is not stored in this repo.
+The password gate is a screen. The browser still derives a key with PBKDF2-SHA256 and checks it by decrypting `payload.enc.json` (AES-GCM) before showing the page. Remembered devices keep that key in `localStorage` under `dee_k1`. Lock clears it. The password is not stored in this repo. Replace `payload.enc.json` only when it is encrypted with the same password. `data.json` is plain JSON. The Ideas Parking Lot (`ideas.js` / `ideas.enc.json`) still uses that gate-derived key.
 
-After the gate opens, the page decrypts `data.enc.json` with that same key and shows only what Josh has to act on: Waiting on Josh, Leads, each deal's next step, and the Call List. It ignores `updates`, `callsIntro`, `tony`, and `pulls` when those keys are present. A remembered device uses the stored `dee_k1` key for both files.
+After the gate opens, the page reads `data.json` and shows Waiting on Josh, Leads, each deal's next step, and the Call List. `updates`, `callsIntro`, `tony`, and `pulls` stay in the file for the sync and are not drawn on the page.
 
 Pipeline: RECORD means no contact yet. PROSPECT means contacted, with no positive reply. LEAD means they said yes and are interested in selling. A LEAD becomes a DEAL once the seller signs.
 
-## How to update
+## Updating the data
 
-Edit the dashboard as a local plaintext JSON file. Never commit that file. `data.json` and `*.plain.json` are gitignored.
+The page reads `data.json` (plain JSON). Any agent, including Dave's daily call-list sync, edits `data.json` directly and commits to `main`. No password or script is needed.
 
-From the repo root, with `payload.enc.json` in this folder:
+`updated` is the timestamp shown at the top, including the `CT` zone label. Leave a list as `[]` and the page shows "Nothing yet".
 
-```
-DEE_DASH_PASSWORD=... node scripts/encrypt-data.mjs <plaintext.json>
-```
+Checked-off rows are stored on this device under `dee_done` and key on each item's `id`. Ids must stay stable across edits. A changed id shows up unchecked.
 
-The script checks the password by decrypting `payload.enc.json` (PBKDF2-SHA256, that file's salt and iteration count, AES-GCM). A wrong password prints `wrong password`, exits non-zero, and writes nothing. A good password writes `data.enc.json` in the same envelope, with a new random IV each run. Commit `data.enc.json` only.
-
-`updated` is the timestamp shown at the top, including the `CT` zone label.
-
-Each list item is short: `title`, then `detail` (one or two lines). Optional `date`, `href` (http or https only), and `link` (the link label). Leave a list as `[]` and the page shows "Nothing yet".
-
-| Field | What it is |
+| Key | What it is |
 | --- | --- |
-| `updates` | Company updates. |
-| `waiting` | Questions for Josh. This section's anchor is `#waiting`. |
-| `callsIntro` | Optional line. The page does not show it. |
-| `calls` | Who to call. `title` is the address, `detail` is why it's distressed, `name` and `phone` only when you have them, `status` when you have one. Optional `stage` is `RECORD` or `PROSPECT`, shown as a tag. Rendered only after the gate opens. |
-| `tony` | One email summary per item. `title` is the subject, `date` is the date. |
-| `pulls` | Lead pulls. One object per chip, in the order they should appear. |
-| `leads` | Sellers who said yes. `owner`, `address`, `temp` (`HOT`, `WARM`, or `COLD`; blank shows "not set"), `status` (`NEW LEAD`, `APPOINTMENT-RECON`, or `CONTRACT`, shown as a tag), `next`, and `phone` only when you have it. A blank owner shows as an em dash. This section's anchor is `#leads`. |
-| `deals` | One deal per item. `next` is the next step. The page shows that next step with the deal title. Optional `stage` is `DISPO`, `TITLE WORK`, `C2C`, or `CLOSED`, shown as a tag. |
+| `updated` | Timestamp string shown at the top. |
+| `updates` | Company updates. Stored only. |
+| `waiting` | Questions for Josh. Anchor `#waiting`. |
+| `callsIntro` | Optional line above the call list. Stored only. |
+| `calls` | Who to call. Anchor `#calls`. |
+| `tony` | Email summaries. Stored only. |
+| `pulls` | Lead pulls. Stored only. |
+| `leads` | Sellers who said yes. Anchor `#leads`. |
+| `deals` | One deal per item. Anchor `#deals`. |
 
-Waiting items, leads, deals, and call rows may include an optional `id`. Checked-off items are stored on this device as those ids only. With no `id`, the page hashes the section name plus the title, or the address when there is no title (the call row's title is the address), so a rewrite that keeps the same title or address stays checked off.
+`waiting` items: `id`, `title`, `detail`. Optional `date`, `href` (http or https only), and `link` (the link label).
 
-A pull object:
+`calls` items: `id`, `title` (the address), `detail` (why it is distressed), `name`, `phone` when you have it, and `status` when you have one. `stage` is `RECORD` or `PROSPECT`, shown as a tag.
 
-| Field | What it is |
-| --- | --- |
-| `id` | Chip id. Use `foreclosures`, `probate`, `permits`, `green-pools`, `estate-sales`, or `other`. |
-| `label` | Chip and heading text. |
-| `count` | Number, when the count is known. Otherwise omit it. |
-| `countLabel` | Short count text when there is no single number, such as `part of the 147`. |
-| `status` | `HOLD`, `vetted`, or `loaded`. |
-| `source` | Bot or person the pull came from. |
-| `items` | Short lines inside the collapsible list. `title`, optional `detail`. `[]` shows "Nothing yet". |
+`leads` items: `id`, `owner`, `address`, `temp` (`HOT`, `WARM`, or `COLD`; blank shows "not set"), `status` (`NEW LEAD`, `APPOINTMENT-RECON`, or `CONTRACT`, shown as a tag), `next`, and `phone` when you have it. A blank owner shows as an em dash.
+
+`deals` items: `id`, `title`, and `next` (the next step; the page shows that next step with the deal title). `stage` is `DISPO`, `TITLE WORK`, `C2C`, or `CLOSED`, shown as a tag. A deal with no `next` is omitted.
+
+`updates` and `tony` items, when present: `title` and `detail`. Optional `date`, `href`, and `link`. A `tony` item's `title` is the subject and `date` is the date.
+
+`pulls` items, when present: `id` (`foreclosures`, `probate`, `permits`, `green-pools`, `estate-sales`, or `other`), `label`, optional `count`, optional `countLabel`, `status` (`HOLD`, `vetted`, or `loaded`), `source`, and `items` (`title`, optional `detail`).
