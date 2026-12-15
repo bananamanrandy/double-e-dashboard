@@ -1,5 +1,5 @@
 {
-  "updated": "Tue Dec 8, 2026, 11:50 AM CT",
+  "updated": "Tue Dec 15, 2026, 7:15 AM CT",
   "updates": [],
   "waiting": [
     {
@@ -66,6 +66,27 @@
       "stage": "PROSPECT"
     },
     {
+      "id": "call-3747-shady-hill",
+      "title": "3747 Shady Hill Dr, Dallas",
+      "detail": "Foreclosure, sale 1/5; $1.06M value vs $358K original loan",
+      "status": "Not called",
+      "stage": "RECORD"
+    },
+    {
+      "id": "call-2448-sweeping-meadows",
+      "title": "2448 Sweeping Meadows Ln, Cedar Hill",
+      "detail": "Foreclosure, sale 1/5; original owners 24 yrs, over 65",
+      "status": "Not called",
+      "stage": "RECORD"
+    },
+    {
+      "id": "call-2913-bobtown",
+      "title": "2913 Bobtown Rd, Garland",
+      "detail": "Foreclosure, sale 1/5 (unverified); owned 15 yrs",
+      "status": "Not called",
+      "stage": "RECORD"
+    },
+    {
       "id": "call-3410-briarcliff",
       "title": "3410 Briarcliff Dr, Prosper",
       "detail": "Bank foreclosure, sale 1/5, $10K back taxes",
@@ -73,9 +94,23 @@
       "stage": "PROSPECT"
     },
     {
-      "id": "call-4943-county-rd-957",
-      "title": "4943 County Rd 957, Princeton",
-      "detail": "Bank foreclosure, sale 1/5, absentee owner",
+      "id": "call-3105-voltaire",
+      "title": "3105 Voltaire Blvd, McKinney",
+      "detail": "Bank foreclosure, sale 2/2",
+      "status": "Not called",
+      "stage": "RECORD"
+    },
+    {
+      "id": "call-9013-mcmullen",
+      "title": "9013 McMullen Dr, Plano",
+      "detail": "Bank foreclosure, sale 2/2, no homestead",
+      "status": "Not called",
+      "stage": "RECORD"
+    },
+    {
+      "id": "call-5312-tuskegee",
+      "title": "5312 Tuskegee Trl, McKinney",
+      "detail": "Bank foreclosure, sale 1/5",
       "status": "Not called",
       "stage": "RECORD"
     },
@@ -83,13 +118,6 @@
       "id": "call-5943-brushy-creek",
       "title": "5943 Brushy Creek Trl, Dallas",
       "detail": "Bank foreclosure, sale 1/5, no homestead",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-3747-shady-hill",
-      "title": "3747 Shady Hill Dr, Dallas",
-      "detail": "Foreclosure, sale 1/5; $1.06M value vs $358K original loan",
       "status": "Not called",
       "stage": "RECORD"
     },
@@ -108,27 +136,6 @@
       "stage": "RECORD"
     },
     {
-      "id": "call-2448-sweeping-meadows",
-      "title": "2448 Sweeping Meadows Ln, Cedar Hill",
-      "detail": "Foreclosure, sale 1/5; original owners 24 yrs, over 65",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-5312-tuskegee",
-      "title": "5312 Tuskegee Trl, McKinney",
-      "detail": "Bank foreclosure, sale 1/5",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-9013-mcmullen",
-      "title": "9013 McMullen Dr, Plano",
-      "detail": "Bank foreclosure, sale 2/2, no homestead",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
       "id": "call-1105-grounds",
       "title": "1105 Grounds Rd, Cedar Hill",
       "detail": "Foreclosure, sale 2/2; absentee landlord 24 yrs",
@@ -143,9 +150,9 @@
       "stage": "PROSPECT"
     },
     {
-      "id": "call-1108-hill",
-      "title": "1108 Hill St, McKinney",
-      "detail": "Court-ordered home-equity foreclosure, sale 1/5",
+      "id": "call-4943-county-rd-957",
+      "title": "4943 County Rd 957, Princeton",
+      "detail": "Bank foreclosure, sale 1/5, absentee owner",
       "status": "Not called",
       "stage": "RECORD"
     },
@@ -157,23 +164,9 @@
       "stage": "RECORD"
     },
     {
-      "id": "call-2913-bobtown",
-      "title": "2913 Bobtown Rd, Garland",
-      "detail": "Foreclosure, sale 1/5 (unverified); owned 15 yrs",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-1124-roman",
-      "title": "1124 Roman Dr, Princeton",
-      "detail": "Bank foreclosure, sale 1/5",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-3105-voltaire",
-      "title": "3105 Voltaire Blvd, McKinney",
-      "detail": "Bank foreclosure, sale 2/2",
+      "id": "call-1108-hill",
+      "title": "1108 Hill St, McKinney",
+      "detail": "Court-ordered home-equity foreclosure, sale 1/5",
       "status": "Not called",
       "stage": "RECORD"
     },
@@ -190,118 +183,6 @@
       "detail": "Trustee sale 1/5",
       "status": "Callback: no answer 12/7 and 12/8",
       "stage": "PROSPECT"
-    },
-    {
-      "id": "call-2811-middleton",
-      "title": "2811 Middleton Dr, Melissa",
-      "detail": "Bank foreclosure, sale 1/5, absentee owner",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-805-turnbuckle",
-      "title": "805 Turnbuckle Ct, Royse City",
-      "detail": "Bank foreclosure, sale 1/5",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-481-stonebrook",
-      "title": "481 Stonebrook Dr, Fairview",
-      "detail": "Bank foreclosure, sale 1/5, reposted after Oct postponement",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-1815-pilot-point",
-      "title": "1815 Pilot Point Way, Princeton",
-      "detail": "Bank foreclosure, sale 1/5",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-3101-townbluff",
-      "title": "3101 Townbluff Dr #213, Plano",
-      "detail": "Bank foreclosure, sale 2/2; condo",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-2810-deerborn",
-      "title": "2810 Deerborn St, Wylie",
-      "detail": "Bank foreclosure, sale 1/5",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-1409-middleton",
-      "title": "1409 Middleton St, Plano",
-      "detail": "Bank foreclosure, sale 2/2",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-308-sparrow-hawk",
-      "title": "308 Sparrow Hawk, McKinney",
-      "detail": "Bank foreclosure, sale 2/2",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-712-andersonville",
-      "title": "712 Andersonville Ln, Wylie",
-      "detail": "Bank foreclosure, sale 1/5",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-2746-boulder-creek",
-      "title": "2746 Boulder Creek St, Prosper",
-      "detail": "Bank foreclosure, sale 2/2",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-2913-teak",
-      "title": "2913 Teak Dr, Melissa",
-      "detail": "Bank foreclosure, sale 2/2",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-432-silent-pond",
-      "title": "432 Silent Pond Park, Lavon",
-      "detail": "Bank foreclosure, sale 2/2",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-510-crestridge",
-      "title": "510 Crestridge Dr, Lavon",
-      "detail": "Bank foreclosure, sale 2/2",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-2000-monterrey",
-      "title": "2000 Monterrey St, Allen",
-      "detail": "Bank foreclosure, sale 2/2",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-1508-skyview",
-      "title": "1508 Skyview Dr, Irving",
-      "detail": "Foreclosure 1/5 unconfirmed; owned 32 yrs",
-      "status": "Not called",
-      "stage": "RECORD"
-    },
-    {
-      "id": "call-8990-highpoint",
-      "title": "8990 Highpoint Dr, Prosper",
-      "detail": "Bank foreclosure, sale 4/6; owners deceased",
-      "status": "Not called",
-      "stage": "RECORD"
     }
   ],
   "tony": [],
